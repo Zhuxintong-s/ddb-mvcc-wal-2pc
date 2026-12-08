@@ -66,6 +66,22 @@ def load_json(path: Path) -> Any:
 SUMMARY = load_json(EVIDENCE / "summary.json")
 RESULTS = {f"E{i:02d}": load_json(EVIDENCE / f"E{i:02d}" / "result.json") for i in range(11)}
 CODE_LINES = load_json(EVIDENCE / "code_lines.json")
+E7_MEDIAN = RESULTS["E07"].get("median", {})
+E7_BASE_FSYNC = E7_MEDIAN.get(
+    "baseline_fsync", RESULTS["E07"]["baseline"]["wal_metrics"]["fsync_count"])
+E7_GROUP_FSYNC = E7_MEDIAN.get(
+    "grouped_fsync", RESULTS["E07"]["group_commit"]["wal_metrics"]["fsync_count"])
+E7_BASE_WAIT = E7_MEDIAN.get(
+    "baseline_average_sync_wait_ms",
+    RESULTS["E07"]["baseline"]["wal_metrics"]["average_sync_wait_ms"])
+E7_GROUP_WAIT = E7_MEDIAN.get(
+    "grouped_average_sync_wait_ms",
+    RESULTS["E07"]["group_commit"]["wal_metrics"]["average_sync_wait_ms"])
+E7_RATIO = 100 * (1 - E7_GROUP_FSYNC / E7_BASE_FSYNC)
+LINE_SUMMARY = CODE_LINES.get("_summary", {})
+LINE_TOTAL = LINE_SUMMARY.get("total_nonblank_noncomment", 2077)
+LINE_CORE = LINE_SUMMARY.get("core_nonblank_noncomment", 1730)
+LINE_ENTRY = LINE_SUMMARY.get("entry_and_tests", LINE_TOTAL - LINE_CORE)
 if not SUMMARY.get("all_passed") or not all(RESULTS[f"E{i:02d}"]["passed"] for i in range(1, 11)):
     raise RuntimeError("evidence 中存在未通过实验，停止生成最终报告")
 
@@ -363,6 +379,18 @@ def build_blocks(figures: dict[str, Path]) -> Blocks:
     e1, e2, e3 = RESULTS["E01"], RESULTS["E02"], RESULTS["E03"]
     e4, e5, e6, e7 = RESULTS["E04"], RESULTS["E05"], RESULTS["E06"], RESULTS["E07"]
     e8, e9, e10 = RESULTS["E08"], RESULTS["E09"], RESULTS["E10"]
+    e7_median = e7.get("median", {})
+    e7_base_fsync = e7_median.get(
+        "baseline_fsync", e7["baseline"]["wal_metrics"]["fsync_count"])
+    e7_group_fsync = e7_median.get(
+        "grouped_fsync", e7["group_commit"]["wal_metrics"]["fsync_count"])
+    e7_base_wait = e7_median.get(
+        "baseline_average_sync_wait_ms",
+        e7["baseline"]["wal_metrics"]["average_sync_wait_ms"])
+    e7_group_wait = e7_median.get(
+        "grouped_average_sync_wait_ms",
+        e7["group_commit"]["wal_metrics"]["average_sync_wait_ms"])
+    e7_ratio = 100 * (1 - e7_group_fsync / e7_base_fsync)
 
     b.heading(1, "第 1 章  引言")
     b.heading(2, "1.1 选题动机")
@@ -482,7 +510,7 @@ def build_blocks(figures: dict[str, Path]) -> Blocks:
     b.code(source_lines("src/mvccdb/twopc.py", 106, 117))
     b.code(source_lines("src/mvccdb/twopc.py", 294, 314))
     b.heading(2, "3.3 系统运行方式")
-    b.p("核心运行时仅使用 Python 标准库。在项目根目录执行 python run.py --demo 即可运行 7 个单元测试与 E01–E10；2PC 自动选择空闲端口，不需要评审者手工配置环境。按人独立复现命令如下。")
+    b.p("核心运行时仅使用 Python 标准库。在项目根目录执行 python run.py --demo 即可运行 11 个单元测试与 E01–E10；2PC 自动选择空闲端口，不需要评审者手工配置环境。按人独立复现命令如下。")
     b.table(["范围", "命令", "输出"], [
         ["全组", "python run.py --demo", "E00–E10 与 evidence 汇总"],
         ["组员1（组长）", "python run.py --only E04,E05,E06,E07", "崩溃矩阵、CLR、AS OF、组提交"],
@@ -592,16 +620,17 @@ docs/                          # 分工表、答辩清单、逐条自查表""")
     grouped = e7["group_commit"]
     bm = baseline["wal_metrics"]
     gm = grouped["wal_metrics"]
-    b.table(["指标", "逐条同步提交", "组提交"], [
+    med = e7.get("median", {})
+    b.table(["指标（5 次重复中位数）", "逐条同步提交", "组提交"], [
         ["提交数 / 最终键数", f"{baseline['commits']} / {baseline['state_count']}", f"{grouped['commits']} / {grouped['state_count']}"],
-        ["fsync 次数", bm["fsync_count"], gm["fsync_count"]],
-        ["最大 / 平均批次", "—", f"{gm['max_batch']} / {fmt(gm['average_batch'], 1)}"],
-        ["吞吐（commits/s）", fmt(baseline["commits_per_second"]), fmt(grouped["commits_per_second"])],
-        ["平均同步等待（ms）", fmt(bm["average_sync_wait_ms"]), fmt(gm["average_sync_wait_ms"])],
-        ["总耗时（s）", fmt(baseline["elapsed_seconds"], 6), fmt(grouped["elapsed_seconds"], 6)],
+        ["fsync 次数", E7_BASE_FSYNC, E7_GROUP_FSYNC],
+        ["最大 / 平均批次", "—", f"{fmt(med.get('grouped_max_batch', gm['max_batch']), 1)} / {fmt(med.get('grouped_average_batch', gm['average_batch']), 1)}"],
+        ["吞吐（commits/s）", fmt(med.get("baseline_commits_per_second", baseline["commits_per_second"])), fmt(med.get("grouped_commits_per_second", grouped["commits_per_second"]))],
+        ["平均同步等待（ms）", fmt(E7_BASE_WAIT), fmt(E7_GROUP_WAIT)],
+        ["总耗时（s）", fmt(med.get("baseline_elapsed_seconds", baseline["elapsed_seconds"]), 6), fmt(med.get("grouped_elapsed_seconds", grouped["elapsed_seconds"]), 6)],
     ], [5.3, 5.5, 5.6])
     b.image(figures["e07_chart"], "图 4-5  E07 组提交的 fsync、吞吐与同步等待实测", 7.0)
-    b.p(f"本次两组均完成 48 个提交且 48 个键全部可见，组提交把 fsync 从 {bm['fsync_count']} 次降为 {gm['fsync_count']} 次，减少 {e7['fsync_reduction_ratio'] * 100:.1f}%；最大批次为 {gm['max_batch']}。吞吐由 {fmt(baseline['commits_per_second'])} 增至 {fmt(grouped['commits_per_second'])} commits/s，但平均同步等待也由 {fmt(bm['average_sync_wait_ms'])} ms 增至 {fmt(gm['average_sync_wait_ms'])} ms。结论只能是“本环境本次测量中 fsync 合并且吞吐上升、等待延迟增加”，不能概括为组提交必然降低所有延迟或在其他磁盘上必然提速。")
+    b.p(f"5 次重复中，两组每次都完成 48 个提交且 48 个键全部可见；fsync 中位数由 {E7_BASE_FSYNC:.0f} 次降为 {E7_GROUP_FSYNC:.0f} 次，中位减少 {E7_RATIO:.1f}%，5 次范围见 result.json 的 range 字段。吞吐中位数由 {fmt(med.get('baseline_commits_per_second', baseline['commits_per_second']))} 增至 {fmt(med.get('grouped_commits_per_second', grouped['commits_per_second']))} commits/s，但平均同步等待中位数也由 {fmt(E7_BASE_WAIT)} ms 增至 {fmt(E7_GROUP_WAIT)} ms。单次调度可能让 fsync 次数在 6–8 间波动，因此报告只把中位数当作代表值；结论只能是“本环境本次测量中 fsync 合并且吞吐上升、等待延迟增加”，不能概括为组提交必然降低所有延迟或在其他磁盘上必然提速。")
 
     b.heading(2, "4.8 E08：2PC 正常提交、中止与多节点一致性")
     committed = e8["committed_transaction"]
@@ -630,13 +659,13 @@ docs/                          # 分工表、答辩清单、逐条自查表""")
     b.image(EVIDENCE / "E10" / "screenshot.png", "图 4-7  E10 参与者 YES 后硬崩溃、重启与决定补交", 8.5)
 
     b.heading(2, "4.10 测试结论与未覆盖范围")
-    b.p("本地最终运行中 E00 的 7 个单元测试及 E01–E10 全部 PASS。方向三的四个崩溃点、写偏差与锁修复、CLR 重入、6 个 AS OF 对拍点均满足预设判据；两个扩展也有正常与故障路径证据。每个数值都可回到相应 result.json，原始 WAL 和恢复轨迹位于 artifacts。")
+    b.p("本地最终运行中 E00 的 11 个单元测试及 E01–E10 全部 PASS。方向三的四个崩溃点、写偏差与锁修复、CLR 重入、6 个 AS OF 对拍点均满足预设判据；两个扩展也有正常与故障路径证据。每个数值都可回到相应 result.json，原始 WAL 和恢复轨迹位于 artifacts。")
     b.p("这些结果不覆盖整机断电、文件系统错误、磁盘物理损坏、网络分区与丢包的系统级注入、多节点时钟偏移、长期运行 GC、稳定寻址和生产级重试。E10 的 TCP 连接失败与进程硬终止证明了指定场景，不替代完整网络分区矩阵。课程原创性条款也要求三位成员本人复核设计与判读，不能用本报告的 PASS 代替个人答辩准备。")
 
     b.heading(1, "第 5 章  总结与展望")
     b.heading(2, "5.1 项目完成情况")
     b.p("项目完成了方向三全部必做功能：多版本 put/delete/墓碑、RC/SI 与快照读、读不阻塞写、写偏差复现和显式锁修复、WAL/LSN/检查点、分析/重做/撤销、CLR 可重入恢复以及按 LSN/时间点的 AS OF。三类必做破坏实验全部覆盖，其中崩溃点枚举四项均实际执行硬终止。")
-    b.p("两项扩展均以可运行代码交付：2PC 使用真实独立 TCP 参与者与协调者日志恢复；组提交保持逐调用者持久化等待并合并 fsync。最终代码规模为 2077 个非空非纯注释行（含手写入口和公共测试，不含第三方库与生成代码），三人分别有独立实验、证据和答辩清单。")
+    b.p(f"两项扩展均以可运行代码交付：2PC 使用真实独立 TCP 参与者与协调者日志恢复；组提交保持逐调用者持久化等待并合并 fsync。最终代码规模为 {LINE_TOTAL} 个非空非纯注释行（核心 {LINE_CORE} + 入口/公共测试 {LINE_ENTRY}，含手写入口和公共测试，不含第三方库与生成代码），三人分别有独立实验、证据和答辩清单。")
     b.heading(2, "5.2 系统不足")
     b.p("当前实现以教学清晰和可复现为先：WAL 与版本链未做压缩和垃圾回收，检查点不接受活动事务，恢复是单线程原型；SI 的约束锁需要应用显式声明；2PC 保留阻塞与部分可见窗口，动态端口路由属于实验简化；时间戳只来自单节点 wall clock。性能实验规模较小且只在一种本机环境测量，存在偶然性。")
     b.heading(2, "5.3 后续扩展方向")
@@ -750,14 +779,14 @@ def add_pdf_front(story: list[Any], styles: dict[str, ParagraphStyle], toc: Tabl
 
     story.append(Paragraph("摘  要", styles["FrontTitle"]))
     story.append(Paragraph(esc("本项目实现了一个以 MVCC 与 WAL 为核心的事务型存储原型，并完成 2PC 跨节点事务与组提交两项扩展。系统支持 put/get/delete、墓碑、读已提交、快照隔离和读不阻塞写；WAL 记录包含 LSN、事务链与 CRC，恢复覆盖分析、重做、撤销三阶段，使用 CLR 保证撤销中再崩溃后的可重入性；AS OF 查询按 COMMIT 的 LSN 或时间戳保证事务原子可见。2PC 使用两个真实独立 TCP 参与者进程，组提交在保持逐调用者持久化等待的前提下合并 fsync。"), styles["Body"]))
-    story.append(Paragraph(esc(f"最终一键运行中，7 个单元测试与 E01–E10 全部通过。四个指定崩溃点均未出现半提交；写偏差在无锁时破坏值班约束、显式约束锁后恢复；6 个 AS OF 截止点均与独立日志推算一致。组提交实验中，48 个提交的 fsync 次数由 {RESULTS['E07']['baseline']['wal_metrics']['fsync_count']} 降为 {RESULTS['E07']['group_commit']['wal_metrics']['fsync_count']}，减少 87.5%，同时平均同步等待由 {fmt(RESULTS['E07']['baseline']['wal_metrics']['average_sync_wait_ms'])} ms 增至 {fmt(RESULTS['E07']['group_commit']['wal_metrics']['average_sync_wait_ms'])} ms。报告同时给出 2PC 阻塞、部分可见窗口及其他已知失效边界。所有实验数字均可追溯到 evidence 目录。"), styles["Body"]))
+    story.append(Paragraph(esc(f"最终一键运行中，11 个单元测试与 E01–E10 全部通过。四个指定崩溃点均未出现半提交；写偏差在无锁时破坏值班约束、显式约束锁后恢复；6 个 AS OF 截止点均与独立日志推算一致。组提交实验中，48 个提交的 fsync 次数中位数由 {e7_base_fsync:.0f} 降为 {e7_group_fsync:.0f}，减少 {e7_ratio:.1f}%，同时平均同步等待中位数由 {fmt(e7_base_wait)} ms 增至 {fmt(e7_group_wait)} ms。报告同时给出 2PC 阻塞、部分可见窗口及其他已知失效边界。所有实验数字均可追溯到 evidence 目录。"), styles["Body"]))
     story.append(Paragraph("关键词：MVCC；预写日志；崩溃恢复；两阶段提交；组提交", styles["BodyNoIndent"]))
     story.append(PageBreak())
 
     story.append(Paragraph(esc(EN_TITLE), styles["FrontTitle"]))
     story.append(Paragraph("Abstract", styles["FrontTitle"]))
     story.append(Paragraph("This project implements a transactional storage prototype centered on MVCC and write-ahead logging, with two extensions: two-phase commit across nodes and group commit. It supports put/get/delete, tombstones, read committed, snapshot isolation, and non-blocking snapshot reads. The WAL contains LSNs, transaction links, and checksums. Recovery performs analysis, redo, and undo, while compensation log records make recovery restartable after a crash during undo. AS OF queries use commit LSNs or timestamps to preserve transactional atomicity. The 2PC implementation uses two independent TCP participant processes, and group commit shares fsync operations without acknowledging any caller before durability.", styles["BodyNoIndent"]))
-    story.append(Paragraph("In the final local run, seven unit tests and experiments E01–E10 passed. All four required crash points recovered without half-committed states; the write-skew experiment reproduced the invariant violation and its explicit-lock repair; all six AS OF checks matched an independent log replay. For 48 commits, group commit reduced fsync operations from 48 to 6 while increasing average synchronous wait, showing both the benefit and the latency cost. Every reported measurement is linked to versioned evidence files.", styles["BodyNoIndent"]))
+    story.append(Paragraph(f"In the final local run, eleven unit tests and experiments E01–E10 passed. All four required crash points recovered without half-committed states; the write-skew experiment reproduced the invariant violation and its explicit-lock repair; all six AS OF checks matched an independent log replay. For 48 commits, group commit reduced median fsync operations from 48 to {e7_group_fsync:.0f} while increasing average synchronous wait, showing both the benefit and the latency cost. Every reported measurement is linked to versioned evidence files.", styles["BodyNoIndent"]))
     story.append(Paragraph("Key words: MVCC; write-ahead logging; crash recovery; two-phase commit; group commit", styles["BodyNoIndent"]))
     story.append(PageBreak())
 
@@ -983,11 +1012,11 @@ def add_docx_front(doc: Document, blocks: Blocks, heading_pages: dict[str, int])
     for title, paragraphs, keywords in (
         ("摘  要", [
             "本项目实现了一个以 MVCC 与 WAL 为核心的事务型存储原型，并完成 2PC 跨节点事务与组提交两项扩展。系统支持 put/get/delete、墓碑、读已提交、快照隔离和读不阻塞写；WAL 记录包含 LSN、事务链与 CRC，恢复覆盖分析、重做、撤销三阶段，使用 CLR 保证撤销中再崩溃后的可重入性；AS OF 查询按 COMMIT 的 LSN 或时间戳保证事务原子可见。2PC 使用两个真实独立 TCP 参与者进程，组提交在保持逐调用者持久化等待的前提下合并 fsync。",
-            f"最终一键运行中，7 个单元测试与 E01–E10 全部通过。四个指定崩溃点均未出现半提交；写偏差在无锁时破坏值班约束、显式约束锁后恢复；6 个 AS OF 截止点均与独立日志推算一致。组提交实验中，48 个提交的 fsync 次数由 48 降为 6，减少 87.5%，同时平均同步等待由 {fmt(RESULTS['E07']['baseline']['wal_metrics']['average_sync_wait_ms'])} ms 增至 {fmt(RESULTS['E07']['group_commit']['wal_metrics']['average_sync_wait_ms'])} ms。所有实验数字均可追溯到 evidence 目录。",
+            f"最终一键运行中，11 个单元测试与 E01–E10 全部通过。四个指定崩溃点均未出现半提交；写偏差在无锁时破坏值班约束、显式约束锁后恢复；6 个 AS OF 截止点均与独立日志推算一致。组提交实验中，48 个提交的 fsync 次数中位数由 {E7_BASE_FSYNC:.0f} 降为 {E7_GROUP_FSYNC:.0f}，减少 {E7_RATIO:.1f}%，同时平均同步等待中位数由 {fmt(E7_BASE_WAIT)} ms 增至 {fmt(E7_GROUP_WAIT)} ms。所有实验数字均可追溯到 evidence 目录。",
         ], "关键词：MVCC；预写日志；崩溃恢复；两阶段提交；组提交"),
         (EN_TITLE + "\nAbstract", [
             "This project implements a transactional storage prototype centered on MVCC and write-ahead logging, with two extensions: two-phase commit across nodes and group commit. It supports MVCC reads and writes, tombstones, read committed, snapshot isolation, restartable WAL recovery with CLR, and atomic AS OF queries. The 2PC implementation uses independent TCP participant processes, and group commit shares fsync operations without early acknowledgement.",
-            "In the final local run, seven unit tests and experiments E01–E10 passed. All four required crash points recovered without half-committed states, and all six AS OF checks matched independent log replay. For 48 commits, group commit reduced fsync operations from 48 to 6 while increasing average synchronous wait. Every reported measurement is linked to evidence files.",
+            "In the final local run, eleven unit tests and experiments E01–E10 passed. All four required crash points recovered without half-committed states, and all six AS OF checks matched independent log replay. For 48 commits, group commit reduced median fsync operations from 48 to " + f"{E7_GROUP_FSYNC:.0f}" + " while increasing average synchronous wait. Every reported measurement is linked to evidence files.",
         ], "Key words: MVCC; write-ahead logging; crash recovery; two-phase commit; group commit"),
     ):
         p = doc.add_paragraph()
@@ -1068,12 +1097,15 @@ def validate_outputs() -> dict[str, Any]:
     normalized_docx = "".join(docx_text.split())
     e7 = RESULTS["E07"]
     e7_group = e7["group_commit"]["wal_metrics"]
+    med = e7.get("median", {})
     required = [
         "摘要", "关键词", "Abstract", "Keywords", "目录",
         "第1章引言", "第2章系统设计", "第3章系统实现", "第4章测试与实验", "第5章总结与展望",
         "参考文献", "WAL记录格式", "一条完整恢复轨迹", "已知失效边界", "E10",
-        fmt(e7["baseline"]["commits_per_second"]), fmt(e7["group_commit"]["commits_per_second"]),
-        fmt(e7_group["average_sync_wait_ms"]), f"{e7['fsync_reduction_ratio'] * 100:.1f}%",
+        fmt(med.get("baseline_commits_per_second", e7["baseline"]["commits_per_second"])),
+        fmt(med.get("grouped_commits_per_second", e7["group_commit"]["commits_per_second"])),
+        fmt(E7_BASE_WAIT), fmt(E7_GROUP_WAIT),
+        f"{E7_RATIO:.1f}%", f"from48to{E7_GROUP_FSYNC:.0f}",
     ]
     checks = {marker: marker in normalized_pdf and marker in normalized_docx for marker in required}
     file_checks = {
