@@ -64,7 +64,8 @@ def visible_state(image: dict[str, list[dict[str, Any]]], *,
                       and (lsn is None or v["commit_lsn"] <= lsn)]
         if not candidates:
             continue
-        latest = max(candidates, key=lambda v: v["commit_lsn"])
+        latest = max(candidates, key=lambda v: (v["commit_lsn"],
+                                            v["update_lsn"]))
         if not latest["tombstone"]:
             state[key] = latest["value"]
     return state
@@ -130,6 +131,16 @@ def recover(path: str | Path, *, crash_point: str | None = None,
                                 and version["update_lsn"] == update_lsn):
                             version["commit_lsn"] = lsn
                             version["commit_ts"] = record["ts"]
+            # 防御旧版 checkpoint：镜像里可能留有本事务未回填 commit_lsn
+            # 的版本（检查点与提交交错的旧缺陷）。COMMIT 已 durable，按
+            # txid 一并补标记；新检查点路径下这里不会命中。
+            for versions in image.values():
+                for version in versions:
+                    if (version["txid"] == txid
+                            and version["commit_lsn"] is None
+                            and version["update_lsn"] <= lsn):
+                        version["commit_lsn"] = lsn
+                        version["commit_ts"] = record["ts"]
             metrics["redo_commits"] += 1
             trace.append({"phase": "REDO", "lsn": lsn, "txid": txid,
                           "action": "mark all versions committed"})

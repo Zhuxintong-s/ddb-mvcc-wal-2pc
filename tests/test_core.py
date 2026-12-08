@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from mvccdb.storage import LocalDB, WriteConflict
+from mvccdb.storage import LocalDB, TransactionError, WriteConflict
 from mvccdb.recovery import recover
-from mvccdb.wal import WAL, read_records
+from mvccdb.wal import CorruptionError, WAL, read_records
 
 
 class CoreTest(unittest.TestCase):
@@ -103,6 +103,91 @@ class CoreTest(unittest.TestCase):
         wal.append("SYSTEM", "CHECKPOINT_BEGIN", sync=True)
         wal.close()
         self.assertFalse(read_records(self.wal)[2])
+
+    def test_same_key_written_twice_uses_last_version(self):
+        db = LocalDB(self.wal)
+        tx = db.begin("RC")
+        db.put(tx, "k", "v1")
+        db.put(tx, "k", "v2")
+        db.commit(tx)
+        self.assertEqual(db.latest("k"), "v2")
+        reader = db.begin("RC")
+        self.assertEqual(db.get(reader, "k"), "v2")
+        # 同一事务里 delete 后再 put，也必须取 update_lsn 最大的版本。
+        db.put(reader, "k", "v3")
+        db.delete(reader, "k")
+        db.put(reader, "k", "v4")
+        db.commit(reader)
+        self.assertEqual(db.latest("k"), "v4")
+        db.close()
+        self.assertEqual(recover(self.wal).visible_state(), {"k": "v4"})
+
+    def test_txid_does_not_reuse_after_reopen(self):
+        db = LocalDB(self.wal)
+        first = db.begin("RC")
+        first_id = first.txid
+        db.put(first, "a", 1)
+        db.commit(first)
+        db.close()
+        db = LocalDB(self.wal)
+        second = db.begin("RC")
+        self.assertNotEqual(second.txid, first_id)
+        db.put(second, "b", 2)
+        db.commit(second)
+        db.close()
+        self.assertEqual(recover(self.wal).visible_state(), {"a": 1, "b": 2})
+
+    def test_checkpoint_rejects_commit_in_flight(self):
+        db = LocalDB(self.wal)
+        tx = db.begin("RC")
+        db.put(tx, "k", "v")
+        reached, release = threading.Event(), threading.Event()
+        original = db.wal.append
+
+        def blocked(txid, record_type, **kwargs):
+            if record_type == "COMMIT":
+                reached.set()
+                release.wait(5)
+            return original(txid, record_type, **kwargs)
+
+        db.wal.append = blocked
+        errors = []
+        thread = threading.Thread(
+            target=lambda: self._commit_capture(db, tx, errors))
+        thread.start()
+        self.assertTrue(reached.wait(5))
+        with self.assertRaises(TransactionError):
+            db.checkpoint()
+        release.set()
+        thread.join(5)
+        self.assertFalse(thread.is_alive())
+        self.assertFalse(errors, errors)
+        self.assertEqual(db.latest("k"), "v")
+        db.close()
+        self.assertEqual(recover(self.wal).visible_state(), {"k": "v"})
+
+    @staticmethod
+    def _commit_capture(db, tx, errors):
+        try:
+            db.commit(tx)
+        except Exception as exc:  # pragma: no cover - 失败时给断言用
+            errors.append(exc)
+
+    def test_middle_record_corruption_raises(self):
+        wal = WAL(self.wal)
+        wal.append("t", "BEGIN")
+        wal.append("t", "UPDATE", key="k", value="v")
+        wal.append("t", "COMMIT", sync=True)
+        wal.close()
+        lines = self.wal.read_text(encoding="utf-8").splitlines()
+        middle = json.loads(lines[1])
+        middle["value"] = "tampered"
+        lines[1] = json.dumps(middle, ensure_ascii=False)
+        self.wal.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        with self.assertRaises(CorruptionError):
+            read_records(self.wal)
+        with self.assertRaises(CorruptionError):
+            WAL(self.wal)
 
     def test_group_commit_preserves_all_commits(self):
         db = LocalDB(self.wal, group_commit=True, batch_delay_ms=5, max_batch=8)

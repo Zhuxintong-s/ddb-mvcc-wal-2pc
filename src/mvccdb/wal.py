@@ -23,30 +23,39 @@ def _checksum(record: dict[str, Any]) -> str:
     return hashlib.sha256(_canonical(record)).hexdigest()
 
 
+class CorruptionError(RuntimeError):
+    """WAL 中间记录损坏；不能当作崩溃尾行静默截断。"""
+
+
 def read_records(path: str | Path) -> tuple[list[dict[str, Any]], int, bool]:
     """读取全部完整记录；返回 (records, valid_bytes, torn_tail)。
 
-    最后一行不完整或 CRC 不符时停止读取，把它视为崩溃留下的撕裂尾记录。
+    只有“最后一行”可以是不完整/CRC 不符的撕裂尾；中间任何一行损坏都抛
+    CorruptionError，避免把后续已提交记录一起静默丢掉。
     """
     path = Path(path)
     if not path.exists():
         return [], 0, False
+    raw_lines = path.read_bytes().splitlines(keepends=True)
     records: list[dict[str, Any]] = []
     valid_bytes = 0
     torn = False
-    with path.open("rb") as handle:
-        for raw in handle:
-            try:
-                record = json.loads(raw.decode("utf-8"))
-                supplied = record.pop("crc")
-                if supplied != _checksum(record):
-                    raise ValueError("CRC mismatch")
-                record["crc"] = supplied
-            except (ValueError, KeyError, UnicodeDecodeError, json.JSONDecodeError):
-                torn = True
-                break
-            records.append(record)
-            valid_bytes += len(raw)
+    for index, raw in enumerate(raw_lines):
+        try:
+            record = json.loads(raw.decode("utf-8"))
+            supplied = record.pop("crc")
+            if supplied != _checksum(record):
+                raise ValueError("CRC mismatch")
+            record["crc"] = supplied
+        except (ValueError, KeyError, UnicodeDecodeError, json.JSONDecodeError):
+            if index != len(raw_lines) - 1:
+                raise CorruptionError(
+                    f"WAL record {index + 1} is corrupt; only the last line "
+                    f"may be a torn tail: {path}") from None
+            torn = True
+            break
+        records.append(record)
+        valid_bytes += len(raw)
     return records, valid_bytes, torn
 
 
