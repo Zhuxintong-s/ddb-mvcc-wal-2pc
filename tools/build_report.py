@@ -778,7 +778,7 @@ def add_pdf_front(story: list[Any], styles: dict[str, ParagraphStyle], toc: Tabl
     story.append(cover)
     story.append(Spacer(1, 0.8 * cm))
     story.append(Paragraph("计算机信息工程学院", styles["Subtitle"]))
-    story.append(Paragraph("2026 年 11 月", styles["Subtitle"]))
+    story.append(Paragraph("2026 年 12 月", styles["Subtitle"]))
     story.append(PageBreak())
 
     story.append(Paragraph("摘  要", styles["FrontTitle"]))
@@ -1008,7 +1008,7 @@ def add_docx_front(doc: Document, blocks: Blocks, heading_pages: dict[str, int])
     docx_table(doc, ["项目", "内容"], cover_rows, [4.4, 11.2])
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = p.add_run("计算机信息工程学院\n2026 年 11 月")
+    run = p.add_run("计算机信息工程学院\n2026 年 12 月")
     set_run_font(run, "宋体")
     run.font.size = Pt(14)
     p.add_run().add_break(WD_BREAK.PAGE)
