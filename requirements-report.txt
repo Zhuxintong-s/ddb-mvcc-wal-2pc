@@ -1,0 +1,7 @@
+# Only needed to rebuild the final report (python tools/build_report.py).
+# Runtime -- including run.py --demo and all E01-E10 -- uses the standard
+# library only. Versions below are the ones used for the checked-in evidence.
+python-docx==1.2.0
+reportlab==5.1.0
+Pillow==13.0.0
+pypdf==7.1.1

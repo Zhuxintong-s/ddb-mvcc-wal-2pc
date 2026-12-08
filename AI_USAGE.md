@@ -13,12 +13,27 @@
 | Trae / Kimi | 阅读作业 PDF 与 DOCX 模板 | 提取方向三、三条硬要求、团队/AI 条款、报告章节和提交物清单 | 采纳为检查清单 | 用脚本完整提取 5 页 PDF 和模板全部段落/表格；见 `docs/要求逐条自查表.md` |
 | Trae / Kimi | 方案比较 | 比较方向三单独做深、加方向四、加 2PC+组提交的工作量与风险 | 部分采纳 | 小组最终明确选择方向三+2PC+组提交；没有加入 Saga 或方向四全部验收 |
 | Trae / Kimi | 架构与协议状态机草案 | MVCC 版本链、WAL 记录格式、三阶段恢复、CLR、2PC 状态机、组提交队列 | 作为可运行草案采纳，须本人复核 | E01–E10 覆盖正常路径和故障路径；每人还须按答辩清单口头推演并现场修改 |
-| Trae / Kimi | 核心代码 | `storage.py`、`wal.py`、`recovery.py`、`twopc.py` 的初版实现 | 采纳后经实际运行修正 | `python run.py --demo`；7 个单元测试和 10 个实验全部通过；原始结果在 evidence |
+| Trae / Kimi | 核心代码 | `storage.py`、`wal.py`、`recovery.py`、`twopc.py` 的初版实现 | 采纳后经实际运行修正 | `python run.py --demo`；11 个单元测试和 10 个实验全部通过；原始结果在 evidence |
 | Trae / Kimi | 破坏实验草案 | 四个崩溃点、写偏差、撤销中再崩溃、协调者/参与者崩溃的脚本与判据 | 采纳为实验基线，结论须本人复核 | 使用真实子进程 `Popen.kill()`；观测 marker、WAL、恢复状态和幂等性，不凭代码推测 |
 | Trae / Kimi | 调试 | 修复节点输出目录未创建、动态端口重启后路由未更新、旧实验数据未清理 | 采纳 | E08/E10 失败后重跑；E10 在清洁目录复现并验证 N2 PREPARE 恢复与决定补交 |
 | Trae / Kimi | 报告与文档 | 报告文字、图表、README、分工表、答辩清单、自查表草稿 | 采纳为草稿 | 所有实验数字从 `evidence/*/result.json` 读取；性能不外推；已知边界单独列出 |
 | Python/pypdf/python-docx | 附件文本提取 | 非 AI 代码库，用于读取要求与模板 | 采纳 | 提取结果完整阅读；不作为项目运行时依赖 |
 | reportlab/python-docx/Pillow | PDF/DOCX/截图生成 | 非 AI 代码库，用于交付物排版 | 采纳 | 生成后重新提取 PDF 文本并检查页数、章节与关键项 |
+
+## 2026-12-08 核查后修复记录（AI 执行，待本人复核）
+
+以下修复由 AI 助手在核查后执行，目的是消除可复现的正确性缺陷和证据漂移；它们**不替代**本人复核、本人新增实验和现场改写。三位负责人必须逐项复跑并在本节末尾补“已复核/签名”。
+
+| 文件 | 修复 | 验证 | 本人复核 |
+|---|---|---|---|
+| `src/mvccdb/storage.py` | 同一事务同键多次写按 `(commit_lsn, update_lsn)` 取最后版本；COMMIT durable 后才移出 active；checkpoint 全程持状态锁；重启后 txid 从既有 WAL 继续 | `tests/test_core.py` 的 same-key、checkpoint-in-flight、txid-reuse 用例 | 待填 |
+| `src/mvccdb/recovery.py` | 可见性同键平局按 update_lsn；COMMIT 重做时防御性回填旧检查点漏标的版本 | 单元测试 + E04/E05 重跑 | 待填 |
+| `src/mvccdb/wal.py` | 只有最后一行可截断；中间记录 CRC 不符抛 `CorruptionError`，不再静默丢后续记录 | `test_middle_record_corruption_raises` | 待填 |
+| `experiments/e07_group_commit.py` | 5 次重复，报告中位数与范围，避免单次 fsync 6/7 漂移被写死 | E07 重跑；`median`/`range` 字段 | 待填 |
+| `run.py` | `--only` 合并旧 summary；E00 生成 manifest；截图标注“渲染非截屏”；行数统计加总 | `--demo`、`--only E01`、`evidence/E00/manifest.json` | 待填 |
+| `tools/build_report.py` | 摘要/英文摘要改为从 E07 median 计算，不再写死 87.5% / 6；单测数改 11 | `py_compile`；报告重建待执行 | 待填 |
+
+复核人（签名/日期）：____________________、____________________、____________________
 
 ## 未由 AI 替代、必须由小组成员完成的事项
 

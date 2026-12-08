@@ -1,0 +1,6 @@
+# Runtime dependencies: none.
+# Python 3.10+ standard library only (verified on Python 3.12).
+# Do not add third-party runtime packages: run.py --demo must work in a clean
+# Python installation without Docker, a database server, or pip install.
+#
+# Report/PDF tooling is separate and pinned in requirements-report.txt.
