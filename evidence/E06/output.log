@@ -1,26 +1,26 @@
-$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e06_time_travel.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E06\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E06\result.json
+$ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\experiments\e06_time_travel.py --artifacts C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E06\artifacts --result C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E06\result.json
 
 [stdout]
 {
   "experiment": "E06",
-  "owner": "组员1",
+  "owner": "��Ա1",
   "passed": true,
   "commit_points": [
     {
       "lsn": 3,
-      "ts": 1795444088.1022086
+      "ts": 1796715181.8708737
     },
     {
       "lsn": 6,
-      "ts": 1795444088.134969
+      "ts": 1796715181.9012573
     },
     {
       "lsn": 11,
-      "ts": 1795444088.1764326
+      "ts": 1796715181.933943
     },
     {
       "lsn": 14,
-      "ts": 1795444088.2045882
+      "ts": 1796715181.9612107
     }
   ],
   "checks": [
@@ -92,7 +92,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
     },
     {
       "kind": "TIMESTAMP",
-      "cutoff": 1795444088.1022086,
+      "cutoff": 1796715181.8708737,
       "actual": {
         "k": "v1"
       },
@@ -106,7 +106,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
     },
     {
       "kind": "TIMESTAMP",
-      "cutoff": 1795444088.1764326,
+      "cutoff": 1796715181.933943,
       "actual": {
         "x": 10
       },
@@ -121,7 +121,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
       "match": true
     }
   ],
-  "judgement": "4 个 LSN 截止点与 2 个时间点均和独立 UPDATE/COMMIT 推算逐键相等"
+  "judgement": "4 �� LSN ��ֹ���� 2 ��ʱ�����Ͷ��� UPDATE/COMMIT ����������"
 }
 
 [stderr]

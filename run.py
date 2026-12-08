@@ -31,6 +31,22 @@ EXPERIMENTS = [
     ("E10", "e10_participant_crash.py", "参与者 YES 后崩溃", "组员2"),
 ]
 
+# 判定标准在实验执行前由 run.py 写入 manifest；docs/实验判据.md 是同一份
+# 判据的可读版本。改判据必须先改这里和文档，再重跑 evidence。
+CRITERIA = {
+    "E00": {"pass": "unittest 全部通过，退出码 0，无 FAIL/ERROR"},
+    "E01": {"pass": "RC 读最新、SI 快照稳定、墓碑生效、读己之写"},
+    "E02": {"pass": "无锁时约束被破坏；加锁后至少一例 ABORTED 且不变量恢复"},
+    "E03": {"pass": "写者在旧快照读未结束时完成 durable commit；旧读者仍读旧值"},
+    "E04": {"pass": "四崩溃点均无半提交；每例连续两次恢复状态一致且不重复写"},
+    "E05": {"pass": "首条 CLR 后重启跳过已撤销 UPDATE；不重复回滚；第三遍无恢复写"},
+    "E06": {"pass": "AS OF 结果与独立 manual_replay 在全部截止点逐键一致"},
+    "E07": {"pass": "每次重复 48 事务均可见；fsync 均下降；报告取重复中位数"},
+    "E08": {"pass": "提交分支总额守恒；中止分支无可见更新且无 prepared 残留"},
+    "E09": {"pass": "决定前崩溃补 GLOBAL_ABORT；GLOBAL_COMMIT durable 后重发提交；两节点一致"},
+    "E10": {"pass": "参与者重启保留 PREPARE；协调者重发决定后完成；不可达窗口被记录"},
+}
+
 
 def iso_now() -> str:
     return datetime.now().astimezone().isoformat(timespec="milliseconds")
@@ -47,7 +63,10 @@ def sha256(path: Path) -> str:
 def make_screenshot(text: str, destination: Path, title: str) -> None:
     """将本次真实终端输出渲染为 PNG；无 Pillow 时降级为 SVG，不阻塞实验。"""
     lines = (text.splitlines() or ["(no output)"])[-55:]
-    content = [title, f"full raw output: {destination.parent / 'output.log'}", ""] + lines
+    content = [title,
+               f"full raw output: {destination.parent / 'output.log'}",
+               "source: captured stdout rendered as PNG (not a screen capture)",
+               ""] + lines
     try:
         from PIL import Image, ImageDraw, ImageFont
         font_path = Path("C:/Windows/Fonts/msyh.ttc")
@@ -106,11 +125,17 @@ def write_line_counts() -> None:
             files[name] = {"physical_lines": len(lines), "nonblank_noncomment": effective}
         result[owner] = {"files": files,
                          "nonblank_noncomment_total": sum(f["nonblank_noncomment"] for f in files.values())}
+    total = sum(value["nonblank_noncomment_total"] for value in result.values())
+    core = sum(result[owner]["nonblank_noncomment_total"]
+               for owner in ("组员1", "组员2", "组员3"))
+    result["_summary"] = {"total_nonblank_noncomment": total,
+                          "core_nonblank_noncomment": core,
+                          "entry_and_tests": total - core}
     (EVIDENCE / "code_lines.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def run_one(item, selected_only=False) -> dict:
+def run_one(item) -> dict:
     experiment_id, script, title, owner = item
     directory = EVIDENCE / experiment_id
     if directory.exists():
@@ -156,7 +181,9 @@ def run_one(item, selected_only=False) -> dict:
     manifest = {"experiment": experiment_id, "title": title, "owner": owner,
                 "command": command_text, "local_start": start_iso, "local_end": end_iso,
                 "duration_seconds": duration, "exit_code": exit_code,
-                "timed_out": timed_out, "passed": passed, "sha256": files}
+                "timed_out": timed_out, "passed": passed, "sha256": files,
+                "criteria": CRITERIA.get(experiment_id, {}),
+                "criteria_version": "2026-12-08"}
     (directory / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     return manifest
@@ -175,18 +202,32 @@ def run_unit_tests() -> dict:
     started = time.perf_counter()
     completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
                                encoding="utf-8", errors="replace", timeout=120)
+    duration = time.perf_counter() - started
     raw = f"$ {command_text}\n\n[stdout]\n{completed.stdout}\n[stderr]\n{completed.stderr}\n[exit_code] {completed.returncode}\n"
     (directory / "output.log").write_text(raw, encoding="utf-8")
-    (directory / "result.json").write_text(json.dumps(
-        {"experiment": "E00", "passed": completed.returncode == 0}, indent=2), encoding="utf-8")
+    result = {"experiment": "E00", "passed": completed.returncode == 0,
+              "criteria": CRITERIA["E00"],
+              "criteria_version": "2026-12-08"}
+    (directory / "result.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    end = iso_now()
     (directory / "timestamp.txt").write_text(
-        f"local_start={start}\nlocal_end={iso_now()}\nduration_seconds={time.perf_counter()-started:.6f}\n",
+        f"local_start={start}\nlocal_end={end}\nduration_seconds={duration:.6f}\n",
         encoding="utf-8")
     make_screenshot(raw, directory / "screenshot.png", f"E00 | unit tests | {start}")
-    return {"experiment": "E00", "title": item[2], "owner": "公共",
-            "command": command_text, "local_start": start,
-            "duration_seconds": time.perf_counter() - started,
-            "exit_code": completed.returncode, "passed": completed.returncode == 0}
+    files = {}
+    for path in sorted(directory.rglob("*")):
+        if path.is_file() and path.name != "manifest.json":
+            files[str(path.relative_to(directory))] = sha256(path)
+    manifest = {"experiment": "E00", "title": item[2], "owner": "公共",
+                "command": command_text, "local_start": start, "local_end": end,
+                "duration_seconds": duration, "exit_code": completed.returncode,
+                "timed_out": False, "passed": completed.returncode == 0,
+                "sha256": files, "criteria": CRITERIA["E00"],
+                "criteria_version": "2026-12-08"}
+    (directory / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    return manifest
 
 
 def main() -> None:
@@ -216,10 +257,27 @@ def main() -> None:
         print(f"{item[0]}: {'PASS' if manifest['passed'] else 'FAIL'} "
               f"({manifest['duration_seconds']:.3f}s)", flush=True)
     write_line_counts()
+    summary_path = EVIDENCE / "summary.json"
+    previous: dict[str, dict] = {}
+    if not args.demo and summary_path.exists():
+        try:
+            old = json.loads(summary_path.read_text(encoding="utf-8"))
+            previous = {item["experiment"]: item
+                        for item in old.get("experiments", [])}
+        except (OSError, ValueError):
+            previous = {}
+    merged = dict(previous)
+    for item in manifests:
+        merged[item["experiment"]] = item
+    ordered_ids = ["E00"] + [item[0] for item in EXPERIMENTS]
+    ordered = [merged[experiment_id] for experiment_id in ordered_ids
+               if experiment_id in merged]
     summary = {"generated_at": iso_now(), "python": sys.version,
-               "platform": sys.platform, "experiments": manifests,
-               "all_passed": all(item["passed"] for item in manifests)}
-    (EVIDENCE / "summary.json").write_text(
+               "platform": sys.platform, "mode": "full" if args.demo else "partial",
+               "selected": [item["experiment"] for item in manifests],
+               "experiments": ordered,
+               "all_passed": all(item["passed"] for item in ordered)}
+    summary_path.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\n===== SUMMARY =====")
     for item in manifests:

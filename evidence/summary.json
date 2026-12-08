@@ -1,88 +1,127 @@
 {
-  "generated_at": "2026-11-23T22:28:19.724+08:00",
+  "generated_at": "2026-12-08T15:33:08.523+08:00",
   "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
   "platform": "win32",
+  "mode": "full",
+  "selected": [
+    "E00",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10"
+  ],
   "experiments": [
     {
       "experiment": "E00",
       "title": "标准库 unittest 核心回归",
       "owner": "公共",
       "command": "D:\\anaconda\\python.exe -m unittest discover -s tests -v",
-      "local_start": "2026-11-23T22:28:01.551+08:00",
-      "duration_seconds": 1.0031467999797314,
+      "local_start": "2026-12-08T15:32:59.426+08:00",
+      "local_end": "2026-12-08T15:32:59.908+08:00",
+      "duration_seconds": 0.4807199999995646,
       "exit_code": 0,
-      "passed": true
+      "timed_out": false,
+      "passed": true,
+      "sha256": {
+        "command.txt": "b133a201cdab91824f027fbabb8a763ccbd49f4f11cf62ee6e00ade215e9333f",
+        "output.log": "f03c5aaf042e8b3543e48f9d3e452d3ace3db81631f672f437d9a9661fc05d7b",
+        "result.json": "f3fb692376eab8796f398b51e9daff5cc6190d9859e23bb5bba22b7a40f32ba5",
+        "screenshot.png": "2c8cf7cc0a456c9b4ad53b3c423e598f4eac0b731ff0a6d53a707599fe2901ec",
+        "timestamp.txt": "3370e075aba49b8c4e2049a1be3b5a9bdd6b00af02d01403d63ff289f808b44b"
+      },
+      "criteria": {
+        "pass": "unittest 全部通过，退出码 0，无 FAIL/ERROR"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E01",
       "title": "MVCC 基础、墓碑、RC/SI",
       "owner": "组员3",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e01_mvcc_basic.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E01\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E01\\result.json",
-      "local_start": "2026-11-23T22:28:02.585+08:00",
-      "local_end": "2026-11-23T22:28:03.044+08:00",
-      "duration_seconds": 0.4590553001035005,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e01_mvcc_basic.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E01\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E01\\result.json",
+      "local_start": "2026-12-08T15:33:00.021+08:00",
+      "local_end": "2026-12-08T15:33:00.140+08:00",
+      "duration_seconds": 0.11948169999959646,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
-        "artifacts\\wal.jsonl": "88570df7db45518550bb28c168fca6535b592fc27db8f86f47454b9a63338bca",
-        "command.txt": "76aa8c26b4c0263b13fba31b0d762c4ea3697053402bd50bec9b7562bebd99e1",
-        "output.log": "a47a78a272583897251484de2fb140e838d5d3b39c9035c0504288d015334e8f",
+        "artifacts\\wal.jsonl": "2d99c314e618904ada548d50d644f7e23800a0bed2e97863fed2c76cdde16a99",
+        "command.txt": "aa9b5c6c9b14cd10c5a2cae44c11391c34170340276496c491ec47de2f1dc95a",
+        "output.log": "d7541547e6189aeb6515879e04aae766707560649175216fc6f5ac3942922a9d",
         "result.json": "a9da7887c7f00c26e9b76c03443f9dc7834c9717e511a2d2545de7c4ac752158",
-        "screenshot.png": "20678660ac92aec6f6aa8fa83932146d0341465df116966dd0b9f751df035d53",
-        "timestamp.txt": "cead2242b92e4b6a88aa09e2b6c785c7a51c17116b93940e962e67aa78118a8d"
-      }
+        "screenshot.png": "13ee3991edf9e3d15d139c1339b4203ddcffdbd939fee1f78ebe369601a485c9",
+        "timestamp.txt": "cdbfc1acda84d2d26d50ba11ff3b545994d7c9192f816f362eb916c4afe3c703"
+      },
+      "criteria": {
+        "pass": "RC 读最新、SI 快照稳定、墓碑生效、读己之写"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E02",
       "title": "写偏差与显式锁修复",
       "owner": "组员3",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e02_write_skew.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E02\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E02\\result.json",
-      "local_start": "2026-11-23T22:28:03.202+08:00",
-      "local_end": "2026-11-23T22:28:03.593+08:00",
-      "duration_seconds": 0.39067510003224015,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e02_write_skew.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E02\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E02\\result.json",
+      "local_start": "2026-12-08T15:33:00.231+08:00",
+      "local_end": "2026-12-08T15:33:00.352+08:00",
+      "duration_seconds": 0.12214079999830574,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
         "artifacts\\dependency_graph.json": "8f7a08a9e868a1580d796fdd36ad156d8bc15943e72865a3fd10b6ce4682b423",
-        "artifacts\\guarded\\wal.jsonl": "39745d67ed45f28304dd5fc8998ca558d8463f7afbf15a7ea44034081b9bb8d7",
-        "artifacts\\unguarded\\wal.jsonl": "dd7f8088c098557fe723dec16535c696ea007694e40a0e86a731696bd5326792",
-        "command.txt": "c351384a3c6c4d5a0dff9f4dc2883a38482be57c816f2e6aa94441f9989b8a63",
-        "output.log": "ab6a45427e3498e05dc000c88994a318f7b2e419bd85df41603d17c7585ecbd3",
+        "artifacts\\guarded\\wal.jsonl": "911d4a16d7ab89f81c4ec140029aabdc92955be8900b088a596cefcda8849fc6",
+        "artifacts\\unguarded\\wal.jsonl": "cc1e8fc95fdd9ac5f67265409f5b4375e33c2e80467727b07012a24a6b562951",
+        "command.txt": "3ceff44f12a93f22f28f976987d2cbce28dbcdb25fdaf85792e4fa37a64ca7e1",
+        "output.log": "dfe18e1786b100a6d270101a9c462a6398c5573c482fb11f0a306207558cfb9f",
         "result.json": "3df1b9f327dd31c030456ed5c5f7b6242c7b27c254cb94ff3a623a630c5d80ef",
-        "screenshot.png": "1f88939c67f68b8a68df55dab19ea9df62c6ea59c45dd078dc803e0b1f7afc45",
-        "timestamp.txt": "addaeb1fe487a639950ed7a895c1bb30a7dd022ddde22ab42652b8e835520c7b"
-      }
+        "screenshot.png": "bccc1c688d08934ce156703ef684c8a6f5402840644588ee9f8a6055d08b0bc6",
+        "timestamp.txt": "ef2b58806d9b5e4b6c1101790a3d0ee60ab36cbd72caf6fb5dc5249e01578d65"
+      },
+      "criteria": {
+        "pass": "无锁时约束被破坏；加锁后至少一例 ABORTED 且不变量恢复"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E03",
       "title": "快照读不阻塞写",
       "owner": "组员3",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e03_read_nonblocking.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E03\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E03\\result.json",
-      "local_start": "2026-11-23T22:28:03.786+08:00",
-      "local_end": "2026-11-23T22:28:04.179+08:00",
-      "duration_seconds": 0.39326609997078776,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e03_read_nonblocking.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E03\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E03\\result.json",
+      "local_start": "2026-12-08T15:33:00.486+08:00",
+      "local_end": "2026-12-08T15:33:00.602+08:00",
+      "duration_seconds": 0.1142502999973658,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
-        "artifacts\\wal.jsonl": "60051d8b4150d91a60e4f67018c0a5217fc0a40ed2cb9f847ec070cc2c5dc4ca",
-        "command.txt": "548d9ed6e60adb0ebb7f68f1ffed70e85630407319ce760e96a859e607f1f562",
-        "output.log": "6b3dedd98a17783ad05e2883ca236c0fdf8eb02f6d3341996086faf26c6af532",
-        "result.json": "35b545b3d1b30bf46d95e14facd294be85d946431842d1b847a114552a59ae2b",
-        "screenshot.png": "d889cfb0dce5645881f534fb728aebe8eeae6053970ea89b11dfa5164c42712f",
-        "timestamp.txt": "70115ca8bd08e2dbd4d63c69b12dad2923c886138c2cd34de149e6de69e90037"
-      }
+        "artifacts\\wal.jsonl": "ac08fb26e5f83c3243c0cbf0f61a2c76543cf77c739e5555075c63802ce86135",
+        "command.txt": "851a85b44147a37a3dfce2f53e20b3a7c0985adc035bf8397a3da600b4c3701c",
+        "output.log": "bac1bcb1be7821414c212198c14a9bc6d8784fc680a248b5dfc10c2a1c1a12a2",
+        "result.json": "3fe1aeabf6b1a1caac3a00cf51ebe739ac676fbb3ee7191ed65f2e8986d4dd55",
+        "screenshot.png": "f73a42313786c45dfb7e7bd4d41367be3724d4e70110bcbd8938c02e8438408d",
+        "timestamp.txt": "8924d35505e8192f9292ec56ae4197975e477304a10b64184d37c0c79a597a6f"
+      },
+      "criteria": {
+        "pass": "写者在旧快照读未结束时完成 durable commit；旧读者仍读旧值"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E04",
       "title": "四崩溃点枚举",
       "owner": "组员1",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e04_crash_matrix.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\result.json",
-      "local_start": "2026-11-23T22:28:04.379+08:00",
-      "local_end": "2026-11-23T22:28:06.472+08:00",
-      "duration_seconds": 2.0931367999874055,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e04_crash_matrix.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E04\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E04\\result.json",
+      "local_start": "2026-12-08T15:33:00.690+08:00",
+      "local_end": "2026-12-08T15:33:01.358+08:00",
+      "duration_seconds": 0.6676702000004298,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
@@ -90,38 +129,42 @@
         "artifacts\\after_commit\\ready_to_kill.json": "28682d26b5fbb0a269c6ba2324d656f376ace485c6120f7069f24ca65d86a64f",
         "artifacts\\after_commit\\recovery_pass_1.json": "c73ae01b8d2ac7b9562cb914126e6da160dfb77c90eb6d6bc0ba765345ff617a",
         "artifacts\\after_commit\\recovery_pass_2.json": "c73ae01b8d2ac7b9562cb914126e6da160dfb77c90eb6d6bc0ba765345ff617a",
-        "artifacts\\after_commit\\wal.jsonl": "b0b899ff9f3fb2f7df6f5507b003360c8bd49151faed242cc38213beb0c33920",
+        "artifacts\\after_commit\\wal.jsonl": "27d78eac033af6a0628260fd1952a3852882e12faa0baea855f748a884d0308a",
         "artifacts\\after_commit\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "artifacts\\before_commit\\ready_to_kill.json": "ca16e6dc689d22c6b0de38e91f2157d29e53fd996a4d4385a5a0954bc9fd767a",
         "artifacts\\before_commit\\recovery_pass_1.json": "11b913066f8b089dfbe66e7cd351894884195ebe60ed7c568bdaebce841ba555",
         "artifacts\\before_commit\\recovery_pass_2.json": "e2e0b38e6171d6989f69d90e2fbc5063401943887aeb3eb662b073a86589ebda",
-        "artifacts\\before_commit\\wal.jsonl": "fc73e79aad8f491c39b8c8a8c943240936f3358b781c4eeda593447f813fb0c6",
+        "artifacts\\before_commit\\wal.jsonl": "ba57c88dda13cc6c00044ad24c82db05ae4db2de2f964bd05b9d8113ae9da33c",
         "artifacts\\before_commit\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "artifacts\\during_checkpoint\\ready_to_kill.json": "0122dda98b9772c1a22efe81c6f4d703ca875b9d817eeac562f6571863b08eb4",
         "artifacts\\during_checkpoint\\recovery_pass_1.json": "ca467774ae784d38528ca27ba27dfed9005fbd4f727af3621c22b0024eff843a",
         "artifacts\\during_checkpoint\\recovery_pass_2.json": "ca467774ae784d38528ca27ba27dfed9005fbd4f727af3621c22b0024eff843a",
-        "artifacts\\during_checkpoint\\wal.jsonl": "935a97a2ff84861c0785c609b21dcf8ba43f8ef0904a226900b28eec09fa84e1",
+        "artifacts\\during_checkpoint\\wal.jsonl": "f2a9963d99e6d7425cf62a2561755b5b52cc6f2188b293f70c091eb654aa8c59",
         "artifacts\\during_checkpoint\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "artifacts\\during_redo\\ready_to_kill.json": "693d1d734aaab13fd0fc1d2cc92f5340548548a47d4406dcf0485241ab8aa8c2",
         "artifacts\\during_redo\\recovery_pass_1.json": "b9e52b76361847dd40ae462aab16e0a84b2f2567cd36f57fcc88dbf9b256e39f",
         "artifacts\\during_redo\\recovery_pass_2.json": "b9e52b76361847dd40ae462aab16e0a84b2f2567cd36f57fcc88dbf9b256e39f",
-        "artifacts\\during_redo\\wal.jsonl": "4701f5e61b95745a3199efd595d20c1c2e5c2198b9eef8ba24f5a8013e693abb",
+        "artifacts\\during_redo\\wal.jsonl": "a347130bca024c488fdd2aacdcdcd833733ace522b0e74429e8ba6720f40a219",
         "artifacts\\during_redo\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "command.txt": "7ce1641c838f2b133628770b18a0fe9e61452f7fde26980434ae6fdbbc201e99",
-        "output.log": "a590814e08b0db74bc2c332e8c45bc37a66853e1d995817cd4d7c0d0d615d748",
-        "result.json": "91a74fd989e18baee77b4e695c8b9ea34f287ecc07b176c9cdd6f923b15af16b",
-        "screenshot.png": "d2e1c4ce263741daddcf7897eea2d11219416cc2c9e778bcea8cd3a6e4772e15",
-        "timestamp.txt": "be13494dc09387c2d46f6a4ea825bf2dfd9cf38cc5ab12dc2755fc9fe25836c8"
-      }
+        "command.txt": "e174789d3f6a18f66eebcf9a8ccbccaae007f75d0f876037d14d8515b4556c6b",
+        "output.log": "d1b8f59906346d601aa2bc26c324d7145c12798be47699606ab5e944543dc084",
+        "result.json": "6000a8204ec271ad3e9a525ab33ef31faef9300726741f5c7d9c2aacea48a450",
+        "screenshot.png": "6aa2cf78f241b85188df7322cbbcd1c859b954150f93e80efa07b696d4d7ddfe",
+        "timestamp.txt": "a281bac6ffa16711ea2802eadf93c94000352a9e1104ccf18a8ced02a51822ab"
+      },
+      "criteria": {
+        "pass": "四崩溃点均无半提交；每例连续两次恢复状态一致且不重复写"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E05",
       "title": "CLR 与撤销中再崩溃",
       "owner": "组员1",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e05_undo_recrash.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\result.json",
-      "local_start": "2026-11-23T22:28:06.712+08:00",
-      "local_end": "2026-11-23T22:28:07.573+08:00",
-      "duration_seconds": 0.860587100032717,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e05_undo_recrash.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\result.json",
+      "local_start": "2026-12-08T15:33:01.431+08:00",
+      "local_end": "2026-12-08T15:33:01.692+08:00",
+      "duration_seconds": 0.26093570000011823,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
@@ -129,138 +172,170 @@
         "artifacts\\ready_to_kill.json": "545001f082b99c818beea8157e02dbef6b0a2e83855a6fc73991db376700b838",
         "artifacts\\recovery_after_undo_crash.json": "f664174d809908d7acbc6d1ce9a20374017ecf216dfe13b36422831fd0914585",
         "artifacts\\recovery_repeated.json": "171527a4d563fcfd0a08c0d373b18c12cc9b65151e5a7c8f35ba0690b0d294d8",
-        "artifacts\\wal.jsonl": "2407c0b51b21cd4c8858ded30b2dec12b6bc04fe704b9df864b77cff61399452",
+        "artifacts\\wal.jsonl": "8efd43324d47893799a5f33d94f56bd2c08dbbb618118788206a0e8f43e7265f",
         "artifacts\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "command.txt": "e8470197b830f36f633ff7104d1b6190c5b87b3abcd2ed8ea47e3de7e9912b0b",
-        "output.log": "6befaedaed8587d8996d85fa862125e31f2a3a5ac7f684e46a359f60c95eb2d3",
-        "result.json": "66cc91f642cc411292e0b34f1b39b2a7a8fbecf3df039e3aa25eaa225f0014d3",
-        "screenshot.png": "cdf32d90bae658b52af2eb2e05fb5a907eeb9b6cedf27550239c12a231cbbca8",
-        "timestamp.txt": "6f38a3fb59c16dbdacd142d16b908846dc424d222d713ae520fef02d3b2e7c8c"
-      }
+        "command.txt": "28cad16dee514adb8cb9f2a9dea5877f70746c0bd8337ae360536bf708587aa6",
+        "output.log": "ceb92dcac8353e938475ee4b966271f861fe5b7a8d3e1c6723d0164a3dc180f6",
+        "result.json": "52c250a01430f021411d54d48d39caf6750f6b1eb7116174aa75b0dfbc42dad3",
+        "screenshot.png": "ce9fb550cf002502a4e9d9f9e8f1a443e2eb25265e3cb1277ecb30011a6b8ff4",
+        "timestamp.txt": "595fba179b1d0ae3c264646ec79394a27979e00e06e83c8cc4f70ec99e2ec583"
+      },
+      "criteria": {
+        "pass": "首条 CLR 后重启跳过已撤销 UPDATE；不重复回滚；第三遍无恢复写"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E06",
       "title": "AS OF 与日志推算对拍",
       "owner": "组员1",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e06_time_travel.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E06\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E06\\result.json",
-      "local_start": "2026-11-23T22:28:07.754+08:00",
-      "local_end": "2026-11-23T22:28:08.279+08:00",
-      "duration_seconds": 0.5253009999869391,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e06_time_travel.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E06\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E06\\result.json",
+      "local_start": "2026-12-08T15:33:01.781+08:00",
+      "local_end": "2026-12-08T15:33:02.019+08:00",
+      "duration_seconds": 0.23813689999951748,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
-        "artifacts\\manual_derivation.md": "2470fafc9d5cc3ea063d8620967ed02e0eca5249b060d9b49a806e06d9bf38d3",
-        "artifacts\\wal.jsonl": "00e6a0dc30b1cab02fda7919df276187b9b48c1273705f9f712bf4d36eecdc5f",
-        "command.txt": "a0f6e3ab74f1cdd80f8023cbe19baa4ee51621cb364d68fced329a4d9d5ef8e5",
-        "output.log": "eaaf392dee3e6cfc6c5c1fef0943c6af39684c57b909a7beb7a4fd34436a6eab",
-        "result.json": "9d5dabb0124b601cdb219629dc976bb6377587ac59ede0a27aa9c8b170bc12c0",
-        "screenshot.png": "dd9eed859e0437ba770edcaaceb35c2b782074fcc66651a09a9224bd7a0fe310",
-        "timestamp.txt": "94e2f437070b318708a62df5276b11006263cce4d7db27180ad030aad9b39afa"
-      }
+        "artifacts\\manual_derivation.md": "5b0d4df956749a441b1dfbd24d1d2b3858e071f7c5ef06a60a08aa92f2c24e01",
+        "artifacts\\wal.jsonl": "408d7802c7c7588f001d1cf6e554dde0e451b13d8a28bd46c76dc92835fcadcd",
+        "command.txt": "460c14c6db600f97056420185550dbe67f9b52ed96ea4266bd3d0a24c3b5d9c4",
+        "output.log": "18984508a6db60fe7350c31357fa8bf3682542bd79ce089ca69226928e58cab8",
+        "result.json": "ab134c62ec0a86f22e93d1f5426a13b2867267f072f2e0135e589f5aa4aff8b9",
+        "screenshot.png": "f4905d2816f306932d778150db7cee0954e831727f5857137dab8d52228fde23",
+        "timestamp.txt": "0d9deb4cf579bda9bff9d1e12fe208ca03d3ef113ef826112c99521f236fa36b"
+      },
+      "criteria": {
+        "pass": "AS OF 结果与独立 manual_replay 在全部截止点逐键一致"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E07",
       "title": "组提交扩展",
       "owner": "组员1",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e07_group_commit.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E07\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E07\\result.json",
-      "local_start": "2026-11-23T22:28:08.436+08:00",
-      "local_end": "2026-11-23T22:28:09.068+08:00",
-      "duration_seconds": 0.6322575000813231,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e07_group_commit.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E07\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E07\\result.json",
+      "local_start": "2026-12-08T15:33:02.127+08:00",
+      "local_end": "2026-12-08T15:33:03.382+08:00",
+      "duration_seconds": 1.2548380000007455,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
-        "artifacts\\baseline_wal.jsonl": "2f3a0a8ced0f61717775861dda983d1eb587460227808a5d94f3543c535fccd1",
-        "artifacts\\grouped_wal.jsonl": "d43aa182984b9d60621054f713fb14b5767ddaf191464186250bf38e8312c96c",
-        "command.txt": "93edeeeeb9216a7039e4649732941121b063acb03692f5db6516d0e7508f95d2",
-        "output.log": "391948a68da40bdb74e880f455c9eb1f3474b80b3449c1f157605e17cdc63dbd",
-        "result.json": "01d0b5da232e2084a8b7a4824e417abdda63ad6d49f094d88bf2175d0d616e61",
-        "screenshot.png": "7472ecf90a5e2adcaefa7a73fef63de8a1ffe086bf78cbb07a2ec75c4c546d17",
-        "timestamp.txt": "f79c0456a2b08dd871f94769898550fe502152907218454e5bc75a25fd061e48"
-      }
+        "artifacts\\baseline_0.jsonl": "a9d3e23188b896ffa05094b673f92d88954cf7b82a26028b6d919d4e59bd83a4",
+        "artifacts\\baseline_1.jsonl": "50ce6cf0a41be83953ac61f4396d2721a75bc77108e0c708b780fd6efe15c456",
+        "artifacts\\baseline_2.jsonl": "0fc4fe3d046d1b6843f45366e0786e756182eb3ad2284ea6f0a20d0ee6e57929",
+        "artifacts\\baseline_3.jsonl": "e2f3cbfeb5555414f685287a1c8799f9f3655e02da1953184daf36570bfd0d1e",
+        "artifacts\\baseline_4.jsonl": "af623d393b9f9c28f4504673bf4c74f654571535beede06e780ccffdf05c0ff0",
+        "artifacts\\grouped_0.jsonl": "8f34950cec81e41ac45f6aa24a5c60207b145ed8f28a915e6bcc7725504f891b",
+        "artifacts\\grouped_1.jsonl": "ff4151f238d5d403d8303619dec8e2a2ede03db9d72d446432649d50f5830bb2",
+        "artifacts\\grouped_2.jsonl": "591c95f51c07ed571456fe3a436e30a5d242f93c516c462ed9b38cac79164009",
+        "artifacts\\grouped_3.jsonl": "b0f828d7b0abd0b002e2ca6b74b7836e52d53487ce403d74b63503ab26b313ac",
+        "artifacts\\grouped_4.jsonl": "273eae5fe0782f028b16b04b14fdf93a7087be1044813c70feed4407ce66616e",
+        "command.txt": "a8043ce032a23129bf31bd8825227bf9ba9528f0051063a2cbd8ccba44f34c02",
+        "output.log": "534642780ea97c54dffe9e415f8937c1579442fb30a4ca5de2386b8fcbaa2b30",
+        "result.json": "430e39914e6a8a11e20a379bbba151eca0f66d5cedd3d02f60c3279109a00d0a",
+        "screenshot.png": "6cd74113d56f66768d55ffb5c10905fe387894dbc05eddc110a27df8a98388e4",
+        "timestamp.txt": "0c47f82a798dd24a40aa27e7632b4ab1a93a48c2d09e08678c911dfbb4386a42"
+      },
+      "criteria": {
+        "pass": "每次重复 48 事务均可见；fsync 均下降；报告取重复中位数"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E08",
       "title": "2PC 提交/中止与多节点一致性",
       "owner": "组员2",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e08_2pc_atomicity.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E08\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E08\\result.json",
-      "local_start": "2026-11-23T22:28:09.264+08:00",
-      "local_end": "2026-11-23T22:28:11.001+08:00",
-      "duration_seconds": 1.737462899996899,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e08_2pc_atomicity.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E08\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E08\\result.json",
+      "local_start": "2026-12-08T15:33:03.829+08:00",
+      "local_end": "2026-12-08T15:33:04.668+08:00",
+      "duration_seconds": 0.8394611999974586,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
-        "artifacts\\coordinator\\wal.jsonl": "c342dc2338a5710ccecf164ccfec9ccac030fe393a2fb2c0cae7d7c3389974d3",
+        "artifacts\\coordinator\\wal.jsonl": "8714b1c5c49869fd771073086127f216dbd2b07ef26e0ebada42e1a6dcf144da",
         "artifacts\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\N1\\wal.jsonl": "993d294d104c0c3feed0497ec2fbd4816794260b133e87edc331251e0e01584d",
+        "artifacts\\N1\\wal.jsonl": "01e2224cf65dba505f9eb6f8bbfc3ce87c843dd70186c1f7e47e390a4b989bc0",
         "artifacts\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\N2\\wal.jsonl": "813db36bd92d56d1dd6d83cc0e63328f55b660f97fd367543b2048310850a5ed",
-        "command.txt": "e4bd722bdbe3293023c002def81b6c6d78851c4ad308213f2442c4410ad3fe15",
-        "output.log": "9b30c0eadf0d22472de0887c8c94170001e3f0acad01db2d3a7743bd062bec4b",
-        "result.json": "3c4f0a61b42c5192714b397882f3d6c662aa3f9cadb5989638f0876041e9b970",
-        "screenshot.png": "ac1bb6409943f6e8e9997c87532083dc20e329f177bef5e25ebcd349b5a631ed",
-        "timestamp.txt": "353edaeaf1fa4d5a40755e628dad52be734b07434bf393a5c13d2348fb35efd5"
-      }
+        "artifacts\\N2\\wal.jsonl": "05a02ce6cede14ee9fead34905d8ac5a1a9ef8d084ea85d26ed9cf9874dda13c",
+        "command.txt": "64fb53516bfaa2dba27f204b50bcf20a185e9bd5cbc04695bb4337e8694ba233",
+        "output.log": "7ed430cfb1ab18db3238471db538b476fe49cfa6ee50a34419a584aa7c87dbab",
+        "result.json": "7f6831af1b8d3d5582276e8b0e872f5e2a744638c29cc8ba1aa5503acd1216d1",
+        "screenshot.png": "565bfa548c289e87939be27b77851ed687eff034cad31babd3d60b9ef0f33b97",
+        "timestamp.txt": "e50f579dfc53fda028a01cfc294c215d3af9e2d385907e932e1d956dd461b0f6"
+      },
+      "criteria": {
+        "pass": "提交分支总额守恒；中止分支无可见更新且无 prepared 残留"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E09",
       "title": "协调者决定前后崩溃",
       "owner": "组员2",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e09_coordinator_crash.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\result.json",
-      "local_start": "2026-11-23T22:28:11.252+08:00",
-      "local_end": "2026-11-23T22:28:14.914+08:00",
-      "duration_seconds": 3.663036300102249,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e09_coordinator_crash.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E09\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E09\\result.json",
+      "local_start": "2026-12-08T15:33:04.962+08:00",
+      "local_end": "2026-12-08T15:33:06.639+08:00",
+      "duration_seconds": 1.677398899999389,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
-        "artifacts\\after_decision\\coordinator\\wal.jsonl": "edc482a24a988c26a80652de36a232b1c5c07ad9ac98c2e331696721fbba12f6",
+        "artifacts\\after_decision\\coordinator\\wal.jsonl": "a066f90f6debf664d738db18c18ff8bbde970d8943cf51ad7d63db6c9a2eef65",
         "artifacts\\after_decision\\coordinator_worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "artifacts\\after_decision\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\after_decision\\N1\\wal.jsonl": "3e14549d8df5789f7a077c5cc55f4af2cf9c25948a226db908847b2c0572047b",
+        "artifacts\\after_decision\\N1\\wal.jsonl": "99a00babf2250e747e6ee8f668a059542625f4fbc43daac462b8caece4751403",
         "artifacts\\after_decision\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\after_decision\\N2\\wal.jsonl": "d11e727ad8e5bfc7170bad34f552f505550fecaa44a92c1f808c4e572ab0ddc7",
+        "artifacts\\after_decision\\N2\\wal.jsonl": "6fdc9e88fc22074dbbf9f81dab913bb702bdbe2e86ee59fb4c80070d00426e36",
         "artifacts\\after_decision\\ready_to_kill.txt": "fee6e1efe04c47d026dc071686f3b46951a9fc57cc7576ce49e57de02a3541e0",
-        "artifacts\\before_decision\\coordinator\\wal.jsonl": "9dad3dddf6d801f515c8a8d2af56a12075d79b9596556cd43cd1e7a53f90c7f6",
+        "artifacts\\before_decision\\coordinator\\wal.jsonl": "ac1cb8e33478cc5febaa92d258cf2b085fa60890b0c7b51d930f24cc7d292e56",
         "artifacts\\before_decision\\coordinator_worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "artifacts\\before_decision\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\before_decision\\N1\\wal.jsonl": "e2e874acf2df3e708b3daaf9a2c3a571bf5ab87aed69f2cf05fd40a594538cbb",
+        "artifacts\\before_decision\\N1\\wal.jsonl": "929cf16081531fd7c15ef4b04914668c8db2b96aa60499aa2bc7b598536f5b59",
         "artifacts\\before_decision\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\before_decision\\N2\\wal.jsonl": "96b161e3a68a0c4641171e550c82120b5f191fed24a5ce1bb8dcea6544a29b8b",
+        "artifacts\\before_decision\\N2\\wal.jsonl": "2bb633c58d8099a8aae5e0e7d00fe8e172ece16b9dd14fd273cd2fff1edd9048",
         "artifacts\\before_decision\\ready_to_kill.txt": "b8a9e5066e1238418ea06d1ed1a888608a04bf51e034422440186b02bd2a3597",
-        "command.txt": "6622254a0ff15712264568aa9b68c593108496133a026310ebcf462c284a4ad3",
-        "output.log": "23d09129e53ccacffe0962e60c746c391013a328488b43dc6db6462109f6de7a",
-        "result.json": "65522caf3f92fe7ad8073abb1bb120a2b5d7c25ed2e17665446083ca3a31002e",
-        "screenshot.png": "55e3df07c4c0929dc453646c8824277b5cdeed37f38df3b39546161ef6e121f0",
-        "timestamp.txt": "608495ecfb8146196b44cc95a23c116d50154428664547cd74658b0d9246a226"
-      }
+        "command.txt": "83a28d0da0a99abf980cfc178328dba6eb18f3ef218b263782db8edd2e498649",
+        "output.log": "01b4379da992013c7f97d3a3e4d7adb0827fba993bd3612557043285bdf8d83a",
+        "result.json": "349ade80dc67fb976320fc4cf6b779bcf7723302392e2a0187bca66f0b3d618f",
+        "screenshot.png": "adc3f975291e5898878b0ab04bed46847c01e51d3b787a843655aec60bb04752",
+        "timestamp.txt": "c60d26cec1380252069689b5c9d2f97ea14b02847edcbb8b62c721041fab5408"
+      },
+      "criteria": {
+        "pass": "决定前崩溃补 GLOBAL_ABORT；GLOBAL_COMMIT durable 后重发提交；两节点一致"
+      },
+      "criteria_version": "2026-12-08"
     },
     {
       "experiment": "E10",
       "title": "参与者 YES 后崩溃",
       "owner": "组员2",
-      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e10_participant_crash.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E10\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E10\\result.json",
-      "local_start": "2026-11-23T22:28:15.172+08:00",
-      "local_end": "2026-11-23T22:28:19.531+08:00",
-      "duration_seconds": 4.359395799925551,
+      "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e10_participant_crash.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E10\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E10\\result.json",
+      "local_start": "2026-12-08T15:33:07.042+08:00",
+      "local_end": "2026-12-08T15:33:08.250+08:00",
+      "duration_seconds": 1.2071862000011606,
       "exit_code": 0,
       "timed_out": false,
       "passed": true,
       "sha256": {
-        "artifacts\\coordinator\\wal.jsonl": "7489360b4cbaa1711c4b0b574d2294cb8059edc04dd489b6c7f62977163b14d6",
+        "artifacts\\coordinator\\wal.jsonl": "004efe168ec5fc7789f2d69417b628133a9ccc8f641653f63fc8c97f1590d487",
         "artifacts\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\N1\\wal.jsonl": "9bb8c579bc796de288de5e0f36814e84fb8001b64bc253a7819f5f910bdf26f9",
+        "artifacts\\N1\\wal.jsonl": "f149ef06076bbd8338037403ca0033a4a3467f56ac76c7dc5b7cc554763aea92",
         "artifacts\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "artifacts\\N2\\wal.jsonl": "bf930bb7fc9031282b08351473d0303256c6f60c9bfa933f6b24bc626ddc984a",
+        "artifacts\\N2\\wal.jsonl": "cca100d545e8746e56245dc9aa3f83637140c7af123e8dcb48347095d1506015",
         "artifacts\\N2_yes_sent.txt": "0e623c101b54ef6e47f5af63a58ca6819ef52f1da24aeb65cb32d4c05a43e007",
-        "command.txt": "c22aed1221d0799548a82234ae85a71c25de33ffac5c9bc44a3999bd4b527472",
-        "output.log": "dc389e8fde80f3bdb224f47dbb8400ac0ee9e14ac3e39280631c78f2a746727a",
-        "result.json": "b0d5c2cd806632d9f8830c097157fd9ecaa2c67454aacaf5a6f39d242c946a0a",
-        "screenshot.png": "909de65ff820fc69449eb5962e37a26e316ecd6d2eb289590e5a1e2e70f6217f",
-        "timestamp.txt": "17cb74accfbe9ddbcd1b07fbe544c346992116fbcf8ef20fcdfab1a95410d4f7"
-      }
+        "command.txt": "c4d912c20d4ba1ecc3f65390216a2c38153e9fb647b6d1293dd0a25d2687d154",
+        "output.log": "de0edefb39f6a88140ccc69d350b8bec7ccfe40ede7deaa7c59c5e69428ba835",
+        "result.json": "0e067f2cc05d9dd9d3e7c65ab67868a700e8da27511febe568f7149abba73972",
+        "screenshot.png": "939f68d9655c77391fc6168e47c92e37dd678207d4a5397385730aa384253834",
+        "timestamp.txt": "5ac77b65f8ea2de21abab78f78a1c9a1f643d9a6652c4868a9a7af80b12c8ac2"
+      },
+      "criteria": {
+        "pass": "参与者重启保留 PREPARE；协调者重发决定后完成；不可达窗口被记录"
+      },
+      "criteria_version": "2026-12-08"
     }
   ],
   "all_passed": true

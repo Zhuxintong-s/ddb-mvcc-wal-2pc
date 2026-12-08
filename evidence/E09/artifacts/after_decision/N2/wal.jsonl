@@ -1,8 +1,8 @@
-{"crc": "65f360701845774162b8f82684877efedd73cd65977b8562042d0a5995cf13f8", "data": {"deltas": {"B": 100}}, "lsn": 1, "prev_lsn": null, "ts": 1795444094.1649606, "txid": "seed-N2", "type": "BEGIN"}
-{"crc": "c99b3180cd4824c3fb6680d76d50ddc3d50e28afb1c59e9ccae5598c77f59b56", "data": {"before": 0, "delta": 100}, "key": "B", "lsn": 2, "prev_lsn": 1, "ts": 1795444094.1649606, "txid": "seed-N2", "type": "UPDATE", "value": 100}
-{"crc": "133c604cc0f78e40d01ebb357896efb4d1c7bfcae1190742ec880d5c4e2b5b22", "data": {"deltas": {"B": 100}}, "lsn": 3, "prev_lsn": 2, "ts": 1795444094.1649606, "txid": "seed-N2", "type": "PREPARE"}
-{"crc": "bd480903249d5a4d21502ad21c9fedbaea7b8252a7d3fdd55d741fa4fff0f073", "lsn": 4, "prev_lsn": 3, "ts": 1795444094.1686587, "txid": "seed-N2", "type": "COMMIT"}
-{"crc": "d58524c50f7ce2d3cccf08ac9da745423acc7cceb28e89491a08c6aa29807ea8", "data": {"deltas": {"B": 30}}, "lsn": 5, "prev_lsn": null, "ts": 1795444094.763603, "txid": "crash-after_decision", "type": "BEGIN"}
-{"crc": "967e6cab668fdeb8872f16a32f1cd54afd204d64d8cd44d7e08dc66644eb4445", "data": {"before": 100, "delta": 30}, "key": "B", "lsn": 6, "prev_lsn": 5, "ts": 1795444094.763603, "txid": "crash-after_decision", "type": "UPDATE", "value": 130}
-{"crc": "2461cfebb6160d6b9bc76ec57699b6f014a340bba04d65fb48c5b31e430d4d60", "data": {"deltas": {"B": 30}}, "lsn": 7, "prev_lsn": 6, "ts": 1795444094.763603, "txid": "crash-after_decision", "type": "PREPARE"}
-{"crc": "53067e093b713cc4bcad0a0bccc97f5a7f52bbfb27867dc76043415165b516e5", "lsn": 8, "prev_lsn": 7, "ts": 1795444094.8578804, "txid": "crash-after_decision", "type": "COMMIT"}
+{"crc": "5f5f12c69e49de4176084580154bf88192cc931f3f9bbd3ebe10464565d1f467", "data": {"deltas": {"B": 100}}, "lsn": 1, "prev_lsn": null, "ts": 1796715186.2277741, "txid": "seed-N2", "type": "BEGIN"}
+{"crc": "2b399fed1597bc8708ad3cb13c066143019cd3365aa0cb14b1adfb9a7c482ac7", "data": {"before": 0, "delta": 100}, "key": "B", "lsn": 2, "prev_lsn": 1, "ts": 1796715186.2277741, "txid": "seed-N2", "type": "UPDATE", "value": 100}
+{"crc": "45cf8bf5d5cb6b599e2b6fca4e298a2227fbc3d368f02b511d50886348d318b4", "data": {"deltas": {"B": 100}}, "lsn": 3, "prev_lsn": 2, "ts": 1796715186.2277741, "txid": "seed-N2", "type": "PREPARE"}
+{"crc": "547dfc7e1e9191c5e30e2653e3e32c0b8132fd38fbeebbc4163b6bc085782b9d", "lsn": 4, "prev_lsn": 3, "ts": 1796715186.2307074, "txid": "seed-N2", "type": "COMMIT"}
+{"crc": "6192f17bfe66db5533f062cc45c9148c23b4840ddfd04c233b9f6af7595afadd", "data": {"deltas": {"B": 30}}, "lsn": 5, "prev_lsn": null, "ts": 1796715186.5426552, "txid": "crash-after_decision", "type": "BEGIN"}
+{"crc": "26da743542f291c5af55ffa377bfdf661c98ec8f0a258fb03c359b59538070e3", "data": {"before": 100, "delta": 30}, "key": "B", "lsn": 6, "prev_lsn": 5, "ts": 1796715186.5426552, "txid": "crash-after_decision", "type": "UPDATE", "value": 130}
+{"crc": "758d2a87191f1f2478b32a4196ee225611d1b39dbc849ed6c054fcb58a6b7736", "data": {"deltas": {"B": 30}}, "lsn": 7, "prev_lsn": 6, "ts": 1796715186.5426552, "txid": "crash-after_decision", "type": "PREPARE"}
+{"crc": "60ab50611fa64a87561b2195720a7c2e463b6eaead4d12bdc4fd71cc17f30103", "lsn": 8, "prev_lsn": 7, "ts": 1796715186.6035507, "txid": "crash-after_decision", "type": "COMMIT"}

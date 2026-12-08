@@ -1,11 +1,11 @@
-$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e05_undo_recrash.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E05\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E05\result.json
+$ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\experiments\e05_undo_recrash.py --artifacts C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E05\artifacts --result C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E05\result.json
 
 [stdout]
 {
   "experiment": "E05",
-  "owner": "组员1",
+  "owner": "��Ա1",
   "passed": true,
-  "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\recovery_worker.py --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts\\wal.jsonl --point during_undo --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts\\ready_to_kill.json",
+  "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\������\\experiments\\recovery_worker.py --wal C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\������\\evidence\\E05\\artifacts\\wal.jsonl --point during_undo --marker C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\������\\evidence\\E05\\artifacts\\ready_to_kill.json",
   "ready_marker": {
     "ready_to_kill": true,
     "point": "during_undo",
@@ -44,7 +44,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
     },
     "final_records": 9
   },
-  "judgement": "第一条 CLR 后撤销进程被硬 kill；重启跳过该 UPDATE，仅撤销剩余一条，第三遍无恢复写入"
+  "judgement": "��һ�� CLR �������̱�Ӳ kill������������ UPDATE��������ʣ��һ�����������޻ָ�д��"
 }
 
 [stderr]

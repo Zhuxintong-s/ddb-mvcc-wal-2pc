@@ -2,8 +2,8 @@
   "组员3": {
     "files": {
       "src/mvccdb/storage.py": {
-        "physical_lines": 234,
-        "nonblank_noncomment": 202
+        "physical_lines": 263,
+        "nonblank_noncomment": 222
       },
       "experiments/e01_mvcc_basic.py": {
         "physical_lines": 73,
@@ -18,17 +18,17 @@
         "nonblank_noncomment": 63
       }
     },
-    "nonblank_noncomment_total": 426
+    "nonblank_noncomment_total": 446
   },
   "组员1": {
     "files": {
       "src/mvccdb/wal.py": {
-        "physical_lines": 232,
-        "nonblank_noncomment": 207
+        "physical_lines": 241,
+        "nonblank_noncomment": 214
       },
       "src/mvccdb/recovery.py": {
-        "physical_lines": 226,
-        "nonblank_noncomment": 198
+        "physical_lines": 237,
+        "nonblank_noncomment": 206
       },
       "experiments/crash_worker.py": {
         "physical_lines": 48,
@@ -51,11 +51,11 @@
         "nonblank_noncomment": 85
       },
       "experiments/e07_group_commit.py": {
-        "physical_lines": 77,
-        "nonblank_noncomment": 68
+        "physical_lines": 137,
+        "nonblank_noncomment": 126
       }
     },
-    "nonblank_noncomment_total": 785
+    "nonblank_noncomment_total": 858
   },
   "组员2": {
     "files": {
@@ -81,14 +81,19 @@
   "公共测试与入口": {
     "files": {
       "run.py": {
-        "physical_lines": 233,
-        "nonblank_noncomment": 214
+        "physical_lines": 291,
+        "nonblank_noncomment": 269
       },
       "tests/test_core.py": {
-        "physical_lines": 148,
-        "nonblank_noncomment": 133
+        "physical_lines": 233,
+        "nonblank_noncomment": 210
       }
     },
-    "nonblank_noncomment_total": 347
+    "nonblank_noncomment_total": 479
+  },
+  "_summary": {
+    "total_nonblank_noncomment": 2302,
+    "core_nonblank_noncomment": 1823,
+    "entry_and_tests": 479
   }
 }

@@ -22,7 +22,7 @@
       },
       "delivery": {
         "N1": "ACK",
-        "N2": "UNREACHABLE: ConnectionRefusedError"
+        "N2": "UNREACHABLE: ConnectionResetError"
       }
     }
   },

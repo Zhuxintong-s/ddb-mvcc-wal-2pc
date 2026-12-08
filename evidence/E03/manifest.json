@@ -2,19 +2,23 @@
   "experiment": "E03",
   "title": "快照读不阻塞写",
   "owner": "组员3",
-  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e03_read_nonblocking.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E03\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E03\\result.json",
-  "local_start": "2026-11-23T22:28:03.786+08:00",
-  "local_end": "2026-11-23T22:28:04.179+08:00",
-  "duration_seconds": 0.39326609997078776,
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e03_read_nonblocking.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E03\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E03\\result.json",
+  "local_start": "2026-12-08T15:33:00.486+08:00",
+  "local_end": "2026-12-08T15:33:00.602+08:00",
+  "duration_seconds": 0.1142502999973658,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\wal.jsonl": "60051d8b4150d91a60e4f67018c0a5217fc0a40ed2cb9f847ec070cc2c5dc4ca",
-    "command.txt": "548d9ed6e60adb0ebb7f68f1ffed70e85630407319ce760e96a859e607f1f562",
-    "output.log": "6b3dedd98a17783ad05e2883ca236c0fdf8eb02f6d3341996086faf26c6af532",
-    "result.json": "35b545b3d1b30bf46d95e14facd294be85d946431842d1b847a114552a59ae2b",
-    "screenshot.png": "d889cfb0dce5645881f534fb728aebe8eeae6053970ea89b11dfa5164c42712f",
-    "timestamp.txt": "70115ca8bd08e2dbd4d63c69b12dad2923c886138c2cd34de149e6de69e90037"
-  }
+    "artifacts\\wal.jsonl": "ac08fb26e5f83c3243c0cbf0f61a2c76543cf77c739e5555075c63802ce86135",
+    "command.txt": "851a85b44147a37a3dfce2f53e20b3a7c0985adc035bf8397a3da600b4c3701c",
+    "output.log": "bac1bcb1be7821414c212198c14a9bc6d8784fc680a248b5dfc10c2a1c1a12a2",
+    "result.json": "3fe1aeabf6b1a1caac3a00cf51ebe739ac676fbb3ee7191ed65f2e8986d4dd55",
+    "screenshot.png": "f73a42313786c45dfb7e7bd4d41367be3724d4e70110bcbd8938c02e8438408d",
+    "timestamp.txt": "8924d35505e8192f9292ec56ae4197975e477304a10b64184d37c0c79a597a6f"
+  },
+  "criteria": {
+    "pass": "写者在旧快照读未结束时完成 durable commit；旧读者仍读旧值"
+  },
+  "criteria_version": "2026-12-08"
 }

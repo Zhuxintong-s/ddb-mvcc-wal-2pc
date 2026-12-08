@@ -1,13 +1,13 @@
-$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e08_2pc_atomicity.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E08\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E08\result.json
+$ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\experiments\e08_2pc_atomicity.py --artifacts C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E08\artifacts --result C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E08\result.json
 
 [stdout]
 {
   "experiment": "E08",
-  "owner": "组员2",
+  "owner": "��Ա2",
   "passed": true,
   "participant_ports": {
-    "N1": 53192,
-    "N2": 53196
+    "N1": 60454,
+    "N2": 60457
   },
   "committed_transaction": {
     "txid": "transfer-commit",
@@ -77,7 +77,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
     "initial_sum": 200,
     "final_sum": 200
   },
-  "judgement": "正常转账两节点均提交且总额守恒；余额不足导致全局中止，两个节点均不保留 prepared 更新"
+  "judgement": "����ת�����ڵ���ύ���ܶ��غ㣻���㵼��ȫ����ֹ�������ڵ�������� prepared ����"
 }
 
 [stderr]

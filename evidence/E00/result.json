@@ -1,4 +1,8 @@
 {
   "experiment": "E00",
-  "passed": true
+  "passed": true,
+  "criteria": {
+    "pass": "unittest 全部通过，退出码 0，无 FAIL/ERROR"
+  },
+  "criteria_version": "2026-12-08"
 }

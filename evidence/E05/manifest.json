@@ -2,10 +2,10 @@
   "experiment": "E05",
   "title": "CLR 与撤销中再崩溃",
   "owner": "组员1",
-  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e05_undo_recrash.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\result.json",
-  "local_start": "2026-11-23T22:28:06.712+08:00",
-  "local_end": "2026-11-23T22:28:07.573+08:00",
-  "duration_seconds": 0.860587100032717,
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e05_undo_recrash.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\result.json",
+  "local_start": "2026-12-08T15:33:01.431+08:00",
+  "local_end": "2026-12-08T15:33:01.692+08:00",
+  "duration_seconds": 0.26093570000011823,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
@@ -13,12 +13,16 @@
     "artifacts\\ready_to_kill.json": "545001f082b99c818beea8157e02dbef6b0a2e83855a6fc73991db376700b838",
     "artifacts\\recovery_after_undo_crash.json": "f664174d809908d7acbc6d1ce9a20374017ecf216dfe13b36422831fd0914585",
     "artifacts\\recovery_repeated.json": "171527a4d563fcfd0a08c0d373b18c12cc9b65151e5a7c8f35ba0690b0d294d8",
-    "artifacts\\wal.jsonl": "2407c0b51b21cd4c8858ded30b2dec12b6bc04fe704b9df864b77cff61399452",
+    "artifacts\\wal.jsonl": "8efd43324d47893799a5f33d94f56bd2c08dbbb618118788206a0e8f43e7265f",
     "artifacts\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "command.txt": "e8470197b830f36f633ff7104d1b6190c5b87b3abcd2ed8ea47e3de7e9912b0b",
-    "output.log": "6befaedaed8587d8996d85fa862125e31f2a3a5ac7f684e46a359f60c95eb2d3",
-    "result.json": "66cc91f642cc411292e0b34f1b39b2a7a8fbecf3df039e3aa25eaa225f0014d3",
-    "screenshot.png": "cdf32d90bae658b52af2eb2e05fb5a907eeb9b6cedf27550239c12a231cbbca8",
-    "timestamp.txt": "6f38a3fb59c16dbdacd142d16b908846dc424d222d713ae520fef02d3b2e7c8c"
-  }
+    "command.txt": "28cad16dee514adb8cb9f2a9dea5877f70746c0bd8337ae360536bf708587aa6",
+    "output.log": "ceb92dcac8353e938475ee4b966271f861fe5b7a8d3e1c6723d0164a3dc180f6",
+    "result.json": "52c250a01430f021411d54d48d39caf6750f6b1eb7116174aa75b0dfbc42dad3",
+    "screenshot.png": "ce9fb550cf002502a4e9d9f9e8f1a443e2eb25265e3cb1277ecb30011a6b8ff4",
+    "timestamp.txt": "595fba179b1d0ae3c264646ec79394a27979e00e06e83c8cc4f70ec99e2ec583"
+  },
+  "criteria": {
+    "pass": "首条 CLR 后重启跳过已撤销 UPDATE；不重复回滚；第三遍无恢复写"
+  },
+  "criteria_version": "2026-12-08"
 }

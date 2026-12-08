@@ -1,15 +1,15 @@
-$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e07_group_commit.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E07\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E07\result.json
+$ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\experiments\e07_group_commit.py --artifacts C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E07\artifacts --result C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E07\result.json
 
 [stdout]
 {
   "experiment": "E07",
-  "owner": "组员1",
+  "owner": "��Ա1",
   "passed": true,
   "baseline": {
     "commits": 48,
     "state_count": 48,
-    "elapsed_seconds": 0.15109319996554404,
-    "commits_per_second": 317.6847138782297,
+    "elapsed_seconds": 0.10777640000014799,
+    "commits_per_second": 445.3665180868362,
     "wal_metrics": {
       "sync_commits": 48,
       "fsync_count": 48,
@@ -17,16 +17,16 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
       "max_batch": 0,
       "batch_sum": 0,
       "batch_samples": 0,
-      "total_sync_wait_ms": 343.8490997068584,
+      "total_sync_wait_ms": 241.4339999886579,
       "average_batch": 0.0,
-      "average_sync_wait_ms": 7.16352291055955
+      "average_sync_wait_ms": 5.029874999763706
     }
   },
   "group_commit": {
     "commits": 48,
     "state_count": 48,
-    "elapsed_seconds": 0.1026677000336349,
-    "commits_per_second": 467.5277617427365,
+    "elapsed_seconds": 0.17849629999909666,
+    "commits_per_second": 268.91313713641637,
     "wal_metrics": {
       "sync_commits": 48,
       "fsync_count": 6,
@@ -34,13 +34,215 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
       "max_batch": 8,
       "batch_sum": 48,
       "batch_samples": 6,
-      "total_sync_wait_ms": 777.3185996338725,
+      "total_sync_wait_ms": 1366.4211999930558,
       "average_batch": 8.0,
-      "average_sync_wait_ms": 16.194137492372345
+      "average_sync_wait_ms": 28.467108333188662
     }
   },
   "fsync_reduction_ratio": 0.875,
-  "judgement": "组提交不提前确认；48 个事务均可见，最大批次大于 1 且 fsync 次数下降。吞吐按实测报告，不预设必然提升"
+  "repeats": 5,
+  "baseline_runs": [
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.10777640000014799,
+      "commits_per_second": 445.3665180868362,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 48,
+        "group_fsync_count": 0,
+        "max_batch": 0,
+        "batch_sum": 0,
+        "batch_samples": 0,
+        "total_sync_wait_ms": 241.4339999886579,
+        "average_batch": 0.0,
+        "average_sync_wait_ms": 5.029874999763706
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.11220699999830686,
+      "commits_per_second": 427.7807979958852,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 48,
+        "group_fsync_count": 0,
+        "max_batch": 0,
+        "batch_sum": 0,
+        "batch_samples": 0,
+        "total_sync_wait_ms": 241.29090000133147,
+        "average_batch": 0.0,
+        "average_sync_wait_ms": 5.026893750027739
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.10748809999859077,
+      "commits_per_second": 446.5610611837897,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 48,
+        "group_fsync_count": 0,
+        "max_batch": 0,
+        "batch_sum": 0,
+        "batch_samples": 0,
+        "total_sync_wait_ms": 210.83789999829605,
+        "average_batch": 0.0,
+        "average_sync_wait_ms": 4.392456249964501
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.10538630000155536,
+      "commits_per_second": 455.4671717224306,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 48,
+        "group_fsync_count": 0,
+        "max_batch": 0,
+        "batch_sum": 0,
+        "batch_samples": 0,
+        "total_sync_wait_ms": 230.3489999831072,
+        "average_batch": 0.0,
+        "average_sync_wait_ms": 4.7989374996480665
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.11239239999849815,
+      "commits_per_second": 427.0751403176852,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 48,
+        "group_fsync_count": 0,
+        "max_batch": 0,
+        "batch_sum": 0,
+        "batch_samples": 0,
+        "total_sync_wait_ms": 230.98069999105064,
+        "average_batch": 0.0,
+        "average_sync_wait_ms": 4.812097916480222
+      }
+    }
+  ],
+  "group_commit_runs": [
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.17849629999909666,
+      "commits_per_second": 268.91313713641637,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 6,
+        "group_fsync_count": 6,
+        "max_batch": 8,
+        "batch_sum": 48,
+        "batch_samples": 6,
+        "total_sync_wait_ms": 1366.4211999930558,
+        "average_batch": 8.0,
+        "average_sync_wait_ms": 28.467108333188662
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.09491030000208411,
+      "commits_per_second": 505.740683560646,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 6,
+        "group_fsync_count": 6,
+        "max_batch": 8,
+        "batch_sum": 48,
+        "batch_samples": 6,
+        "total_sync_wait_ms": 698.8521999883233,
+        "average_batch": 8.0,
+        "average_sync_wait_ms": 14.559420833090067
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.09815050000179326,
+      "commits_per_second": 489.04488514193014,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 6,
+        "group_fsync_count": 6,
+        "max_batch": 8,
+        "batch_sum": 48,
+        "batch_samples": 6,
+        "total_sync_wait_ms": 717.0711999897321,
+        "average_batch": 8.0,
+        "average_sync_wait_ms": 14.938983333119419
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.10562990000107675,
+      "commits_per_second": 454.41678918100564,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 6,
+        "group_fsync_count": 6,
+        "max_batch": 8,
+        "batch_sum": 48,
+        "batch_samples": 6,
+        "total_sync_wait_ms": 795.2889000007417,
+        "average_batch": 8.0,
+        "average_sync_wait_ms": 16.568518750015453
+      }
+    },
+    {
+      "commits": 48,
+      "state_count": 48,
+      "elapsed_seconds": 0.10274049999861745,
+      "commits_per_second": 467.1964804594675,
+      "wal_metrics": {
+        "sync_commits": 48,
+        "fsync_count": 6,
+        "group_fsync_count": 6,
+        "max_batch": 8,
+        "batch_sum": 48,
+        "batch_samples": 6,
+        "total_sync_wait_ms": 776.0941999804345,
+        "average_batch": 8.0,
+        "average_sync_wait_ms": 16.168629166259052
+      }
+    }
+  ],
+  "median": {
+    "baseline_fsync": 48,
+    "grouped_fsync": 6,
+    "baseline_commits_per_second": 445.3665180868362,
+    "grouped_commits_per_second": 467.1964804594675,
+    "baseline_average_sync_wait_ms": 4.812097916480222,
+    "grouped_average_sync_wait_ms": 16.168629166259052,
+    "grouped_max_batch": 8,
+    "grouped_average_batch": 8.0,
+    "baseline_elapsed_seconds": 0.10777640000014799,
+    "grouped_elapsed_seconds": 0.10274049999861745,
+    "reduction_ratio": 0.875
+  },
+  "range": {
+    "baseline_fsync": [
+      48,
+      48
+    ],
+    "grouped_fsync": [
+      6,
+      6
+    ],
+    "reduction_ratio": [
+      0.875,
+      0.875
+    ]
+  },
+  "judgement": "���ύ����ǰȷ�ϣ�ÿ���ظ��� 48 ��������ɼ���������δ��� 1 �� fsync �����½�������ʹ���ظ���λ�������ѵ��ε��Ƚ������ȷ��ֵ"
 }
 
 [stderr]

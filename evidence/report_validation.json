@@ -1,5 +1,8 @@
 {
   "generated_at": "2026-11-23T22:28:19.724+08:00",
+  "stale": true,
+  "stale_reason": "2026-12-08 核查：根目录的 PDF/DOCX 不在仓库内；本记录是 2026-11-23 的历史结果，重建报告后由 tools/build_report.py 覆盖。",
+  "current_files_present": false,
   "pdf": {
     "path": "分布式数据库大作业报告_方向三.pdf",
     "bytes": 1543233,

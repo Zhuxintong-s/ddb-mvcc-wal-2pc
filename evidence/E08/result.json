@@ -3,8 +3,8 @@
   "owner": "组员2",
   "passed": true,
   "participant_ports": {
-    "N1": 53192,
-    "N2": 53196
+    "N1": 60454,
+    "N2": 60457
   },
   "committed_transaction": {
     "txid": "transfer-commit",

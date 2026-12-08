@@ -1,1 +1,1 @@
-D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e10_participant_crash.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E10\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E10\result.json
+D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\experiments\e10_participant_crash.py --artifacts C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E10\artifacts --result C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E10\result.json

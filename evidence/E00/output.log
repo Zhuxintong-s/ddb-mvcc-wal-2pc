@@ -4,15 +4,19 @@ $ D:\anaconda\python.exe -m unittest discover -s tests -v
 
 [stderr]
 test_checkpoint_and_incomplete_tail (test_core.CoreTest.test_checkpoint_and_incomplete_tail) ... ok
+test_checkpoint_rejects_commit_in_flight (test_core.CoreTest.test_checkpoint_rejects_commit_in_flight) ... ok
 test_first_updater_wins_conflict (test_core.CoreTest.test_first_updater_wins_conflict) ... ok
 test_group_commit_preserves_all_commits (test_core.CoreTest.test_group_commit_preserves_all_commits) ... ok
+test_middle_record_corruption_raises (test_core.CoreTest.test_middle_record_corruption_raises) ... ok
 test_mvcc_rc_si_delete_and_read_own_write (test_core.CoreTest.test_mvcc_rc_si_delete_and_read_own_write) ... ok
 test_recovery_undo_and_idempotence (test_core.CoreTest.test_recovery_undo_and_idempotence) ... ok
+test_same_key_written_twice_uses_last_version (test_core.CoreTest.test_same_key_written_twice_uses_last_version) ... ok
 test_time_travel_lsn (test_core.CoreTest.test_time_travel_lsn) ... ok
+test_txid_does_not_reuse_after_reopen (test_core.CoreTest.test_txid_does_not_reuse_after_reopen) ... ok
 test_wal_crc_detects_changed_record (test_core.CoreTest.test_wal_crc_detects_changed_record) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.304s
+Ran 11 tests in 0.379s
 
 OK
 

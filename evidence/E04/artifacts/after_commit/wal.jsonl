@@ -1,6 +1,6 @@
-{"crc": "4e5864e4066146b659177c0777772713762a3a09ffa0245a28c9b10c60292eca", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1795444085.5458019, "txid": "tx-1", "type": "BEGIN"}
-{"crc": "826ea7774aed5fd12794f0500716573e564df38f26140ea47954529f3a4d2f81", "key": "base", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1795444085.5458019, "txid": "tx-1", "type": "UPDATE", "value": "stable"}
-{"crc": "2782752a036a37deaf6c650043e5605f8a1d3a3784dbe202980e58780a4eac35", "lsn": 3, "prev_lsn": 2, "ts": 1795444085.5458019, "txid": "tx-1", "type": "COMMIT"}
-{"crc": "282c5af85568d3a09ee2586f13d91d9d889b961ee087e72bb18bfffb8cb29981", "isolation": "RC", "lsn": 4, "prev_lsn": null, "ts": 1795444085.552821, "txid": "tx-2", "type": "BEGIN"}
-{"crc": "78b625ac98ea47821d6f1487cc7a7599374d9cdf251e6c2284f95554386b9cfe", "key": "victim", "lsn": 5, "prev_lsn": 4, "tombstone": false, "ts": 1795444085.553836, "txid": "tx-2", "type": "UPDATE", "value": "candidate"}
-{"crc": "618b048ea94808f95c8a593db4284fad85bf75dbcad4171f8c08cb7a85ad7c76", "lsn": 6, "prev_lsn": 5, "ts": 1795444085.553836, "txid": "tx-2", "type": "COMMIT"}
+{"crc": "9673d89366c23cfd4cf780062d16e6173a1ad500b43e2d792a677577027f9d11", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1796715181.0279474, "txid": "tx-1", "type": "BEGIN"}
+{"crc": "4b94d77a6d3bdcfcc2b445c2a317fc6ed58b63a2f32525a02b034c2621653b44", "key": "base", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1796715181.0279474, "txid": "tx-1", "type": "UPDATE", "value": "stable"}
+{"crc": "a9b75f111929cff1fcd24cf871229f565f01d518e9f9e64f84bf767510e1ec82", "lsn": 3, "prev_lsn": 2, "ts": 1796715181.0279474, "txid": "tx-1", "type": "COMMIT"}
+{"crc": "0b2fc78145e27b5f33ba90c0780c29c4cd7f1bc6af2a92e7919a8e12c8050ed1", "isolation": "RC", "lsn": 4, "prev_lsn": null, "ts": 1796715181.0299509, "txid": "tx-2", "type": "BEGIN"}
+{"crc": "3694358fdadf8ef997d9cae1c996186f62dc74f54148860053b46d646bd5fdc8", "key": "victim", "lsn": 5, "prev_lsn": 4, "tombstone": false, "ts": 1796715181.0314553, "txid": "tx-2", "type": "UPDATE", "value": "candidate"}
+{"crc": "04d21779cfb24d23681016c35633ca4c072c4441178e4a415aae1c35787d2f03", "lsn": 6, "prev_lsn": 5, "ts": 1796715181.0314553, "txid": "tx-2", "type": "COMMIT"}

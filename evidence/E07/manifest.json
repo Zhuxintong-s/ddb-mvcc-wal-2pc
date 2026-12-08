@@ -2,20 +2,32 @@
   "experiment": "E07",
   "title": "组提交扩展",
   "owner": "组员1",
-  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e07_group_commit.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E07\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E07\\result.json",
-  "local_start": "2026-11-23T22:28:08.436+08:00",
-  "local_end": "2026-11-23T22:28:09.068+08:00",
-  "duration_seconds": 0.6322575000813231,
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e07_group_commit.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E07\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E07\\result.json",
+  "local_start": "2026-12-08T15:33:02.127+08:00",
+  "local_end": "2026-12-08T15:33:03.382+08:00",
+  "duration_seconds": 1.2548380000007455,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\baseline_wal.jsonl": "2f3a0a8ced0f61717775861dda983d1eb587460227808a5d94f3543c535fccd1",
-    "artifacts\\grouped_wal.jsonl": "d43aa182984b9d60621054f713fb14b5767ddaf191464186250bf38e8312c96c",
-    "command.txt": "93edeeeeb9216a7039e4649732941121b063acb03692f5db6516d0e7508f95d2",
-    "output.log": "391948a68da40bdb74e880f455c9eb1f3474b80b3449c1f157605e17cdc63dbd",
-    "result.json": "01d0b5da232e2084a8b7a4824e417abdda63ad6d49f094d88bf2175d0d616e61",
-    "screenshot.png": "7472ecf90a5e2adcaefa7a73fef63de8a1ffe086bf78cbb07a2ec75c4c546d17",
-    "timestamp.txt": "f79c0456a2b08dd871f94769898550fe502152907218454e5bc75a25fd061e48"
-  }
+    "artifacts\\baseline_0.jsonl": "a9d3e23188b896ffa05094b673f92d88954cf7b82a26028b6d919d4e59bd83a4",
+    "artifacts\\baseline_1.jsonl": "50ce6cf0a41be83953ac61f4396d2721a75bc77108e0c708b780fd6efe15c456",
+    "artifacts\\baseline_2.jsonl": "0fc4fe3d046d1b6843f45366e0786e756182eb3ad2284ea6f0a20d0ee6e57929",
+    "artifacts\\baseline_3.jsonl": "e2f3cbfeb5555414f685287a1c8799f9f3655e02da1953184daf36570bfd0d1e",
+    "artifacts\\baseline_4.jsonl": "af623d393b9f9c28f4504673bf4c74f654571535beede06e780ccffdf05c0ff0",
+    "artifacts\\grouped_0.jsonl": "8f34950cec81e41ac45f6aa24a5c60207b145ed8f28a915e6bcc7725504f891b",
+    "artifacts\\grouped_1.jsonl": "ff4151f238d5d403d8303619dec8e2a2ede03db9d72d446432649d50f5830bb2",
+    "artifacts\\grouped_2.jsonl": "591c95f51c07ed571456fe3a436e30a5d242f93c516c462ed9b38cac79164009",
+    "artifacts\\grouped_3.jsonl": "b0f828d7b0abd0b002e2ca6b74b7836e52d53487ce403d74b63503ab26b313ac",
+    "artifacts\\grouped_4.jsonl": "273eae5fe0782f028b16b04b14fdf93a7087be1044813c70feed4407ce66616e",
+    "command.txt": "a8043ce032a23129bf31bd8825227bf9ba9528f0051063a2cbd8ccba44f34c02",
+    "output.log": "534642780ea97c54dffe9e415f8937c1579442fb30a4ca5de2386b8fcbaa2b30",
+    "result.json": "430e39914e6a8a11e20a379bbba151eca0f66d5cedd3d02f60c3279109a00d0a",
+    "screenshot.png": "6cd74113d56f66768d55ffb5c10905fe387894dbc05eddc110a27df8a98388e4",
+    "timestamp.txt": "0c47f82a798dd24a40aa27e7632b4ab1a93a48c2d09e08678c911dfbb4386a42"
+  },
+  "criteria": {
+    "pass": "每次重复 48 事务均可见；fsync 均下降；报告取重复中位数"
+  },
+  "criteria_version": "2026-12-08"
 }

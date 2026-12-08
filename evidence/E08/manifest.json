@@ -2,23 +2,27 @@
   "experiment": "E08",
   "title": "2PC 提交/中止与多节点一致性",
   "owner": "组员2",
-  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e08_2pc_atomicity.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E08\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E08\\result.json",
-  "local_start": "2026-11-23T22:28:09.264+08:00",
-  "local_end": "2026-11-23T22:28:11.001+08:00",
-  "duration_seconds": 1.737462899996899,
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e08_2pc_atomicity.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E08\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E08\\result.json",
+  "local_start": "2026-12-08T15:33:03.829+08:00",
+  "local_end": "2026-12-08T15:33:04.668+08:00",
+  "duration_seconds": 0.8394611999974586,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\coordinator\\wal.jsonl": "c342dc2338a5710ccecf164ccfec9ccac030fe393a2fb2c0cae7d7c3389974d3",
+    "artifacts\\coordinator\\wal.jsonl": "8714b1c5c49869fd771073086127f216dbd2b07ef26e0ebada42e1a6dcf144da",
     "artifacts\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts\\N1\\wal.jsonl": "993d294d104c0c3feed0497ec2fbd4816794260b133e87edc331251e0e01584d",
+    "artifacts\\N1\\wal.jsonl": "01e2224cf65dba505f9eb6f8bbfc3ce87c843dd70186c1f7e47e390a4b989bc0",
     "artifacts\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts\\N2\\wal.jsonl": "813db36bd92d56d1dd6d83cc0e63328f55b660f97fd367543b2048310850a5ed",
-    "command.txt": "e4bd722bdbe3293023c002def81b6c6d78851c4ad308213f2442c4410ad3fe15",
-    "output.log": "9b30c0eadf0d22472de0887c8c94170001e3f0acad01db2d3a7743bd062bec4b",
-    "result.json": "3c4f0a61b42c5192714b397882f3d6c662aa3f9cadb5989638f0876041e9b970",
-    "screenshot.png": "ac1bb6409943f6e8e9997c87532083dc20e329f177bef5e25ebcd349b5a631ed",
-    "timestamp.txt": "353edaeaf1fa4d5a40755e628dad52be734b07434bf393a5c13d2348fb35efd5"
-  }
+    "artifacts\\N2\\wal.jsonl": "05a02ce6cede14ee9fead34905d8ac5a1a9ef8d084ea85d26ed9cf9874dda13c",
+    "command.txt": "64fb53516bfaa2dba27f204b50bcf20a185e9bd5cbc04695bb4337e8694ba233",
+    "output.log": "7ed430cfb1ab18db3238471db538b476fe49cfa6ee50a34419a584aa7c87dbab",
+    "result.json": "7f6831af1b8d3d5582276e8b0e872f5e2a744638c29cc8ba1aa5503acd1216d1",
+    "screenshot.png": "565bfa548c289e87939be27b77851ed687eff034cad31babd3d60b9ef0f33b97",
+    "timestamp.txt": "e50f579dfc53fda028a01cfc294c215d3af9e2d385907e932e1d956dd461b0f6"
+  },
+  "criteria": {
+    "pass": "提交分支总额守恒；中止分支无可见更新且无 prepared 残留"
+  },
+  "criteria_version": "2026-12-08"
 }

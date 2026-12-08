@@ -5,7 +5,7 @@
   "observations": {
     "before": 0,
     "writer_commit_lsn": 7,
-    "writer_commit_ms": 2.06990004517138,
+    "writer_commit_ms": 2.5004999988595955,
     "during_write_after_commit": 0,
     "new_reader": 1
   },

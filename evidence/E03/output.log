@@ -1,18 +1,18 @@
-$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e03_read_nonblocking.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E03\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E03\result.json
+$ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\experiments\e03_read_nonblocking.py --artifacts C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E03\artifacts --result C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E03\result.json
 
 [stdout]
 {
   "experiment": "E03",
-  "owner": "组员3",
+  "owner": "��Ա3",
   "passed": true,
   "observations": {
     "before": 0,
     "writer_commit_lsn": 7,
-    "writer_commit_ms": 2.06990004517138,
+    "writer_commit_ms": 2.5004999988595955,
     "during_write_after_commit": 0,
     "new_reader": 1
   },
-  "judgement": "写事务在快照读未结束时完成 durable commit；旧读者仍读 0，新读者读 1"
+  "judgement": "д�����ڿ��ն�δ����ʱ��� durable commit���ɶ����Զ� 0���¶��߶� 1"
 }
 
 [stderr]

@@ -1,2 +1,2 @@
-{"crc": "e49e6ae3a8f44ecb36789a86a959d233a92bde2271a5abdec052fb54441201a1", "data": {"plan": {"N1": {"A": -30}, "N2": {"B": 30}}}, "lsn": 1, "prev_lsn": null, "ts": 1795444093.0813015, "txid": "crash-before_decision", "type": "BEGIN"}
-{"crc": "4b52a82e55cf42b5fb842d8dcf34c001a55d76963e31f351f30e3d0d5a1dd1b9", "data": {"reason": "coordinator recovery"}, "lsn": 2, "prev_lsn": 1, "ts": 1795444093.20648, "txid": "crash-before_decision", "type": "GLOBAL_ABORT"}
+{"crc": "c921b3c2b81843f9efa4e77e703e755eaa5404febb5308b19157823cf497a455", "data": {"plan": {"N1": {"A": -30}, "N2": {"B": 30}}}, "lsn": 1, "prev_lsn": null, "ts": 1796715185.7623951, "txid": "crash-before_decision", "type": "BEGIN"}
+{"crc": "f5c0795ee87abe0e292a7e18061f01dc948820cca30f773611ab4f36edeec72e", "data": {"reason": "coordinator recovery"}, "lsn": 2, "prev_lsn": 1, "ts": 1796715185.8285837, "txid": "crash-before_decision", "type": "GLOBAL_ABORT"}

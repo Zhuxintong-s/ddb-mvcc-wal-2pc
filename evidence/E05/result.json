@@ -2,7 +2,7 @@
   "experiment": "E05",
   "owner": "组员1",
   "passed": true,
-  "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\recovery_worker.py --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts\\wal.jsonl --point during_undo --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts\\ready_to_kill.json",
+  "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\recovery_worker.py --wal C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\artifacts\\wal.jsonl --point during_undo --marker C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\artifacts\\ready_to_kill.json",
   "ready_marker": {
     "ready_to_kill": true,
     "point": "during_undo",

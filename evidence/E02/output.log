@@ -1,9 +1,9 @@
-$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e02_write_skew.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E02\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E02\result.json
+$ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\experiments\e02_write_skew.py --artifacts C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E02\artifacts --result C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向三\evidence\E02\result.json
 
 [stdout]
 {
   "experiment": "E02",
-  "owner": "组员3",
+  "owner": "��Ա3",
   "passed": true,
   "observations": {
     "unguarded": {
@@ -44,7 +44,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
             "doctor_A": 0,
             "doctor_B": 1
           },
-          "reason": "约束锁后重读：另一名医生已下班"
+          "reason": "Լ�������ض�����һ��ҽ�����°�"
         }
       ],
       "final_state": {
@@ -79,7 +79,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\exper
       "T1"
     ]
   },
-  "judgement": "无锁时两个 SI 事务均提交且不变量被破坏；约束锁后一例中止且不变量恢复"
+  "judgement": "����ʱ���� SI ������ύ�Ҳ��������ƻ���Լ������һ����ֹ�Ҳ������ָ�"
 }
 
 [stderr]
