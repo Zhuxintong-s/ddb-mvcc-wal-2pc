@@ -1,0 +1,94 @@
+{
+  "组员3": {
+    "files": {
+      "src/mvccdb/storage.py": {
+        "physical_lines": 234,
+        "nonblank_noncomment": 202
+      },
+      "experiments/e01_mvcc_basic.py": {
+        "physical_lines": 73,
+        "nonblank_noncomment": 66
+      },
+      "experiments/e02_write_skew.py": {
+        "physical_lines": 106,
+        "nonblank_noncomment": 95
+      },
+      "experiments/e03_read_nonblocking.py": {
+        "physical_lines": 71,
+        "nonblank_noncomment": 63
+      }
+    },
+    "nonblank_noncomment_total": 426
+  },
+  "组员1": {
+    "files": {
+      "src/mvccdb/wal.py": {
+        "physical_lines": 232,
+        "nonblank_noncomment": 207
+      },
+      "src/mvccdb/recovery.py": {
+        "physical_lines": 226,
+        "nonblank_noncomment": 198
+      },
+      "experiments/crash_worker.py": {
+        "physical_lines": 48,
+        "nonblank_noncomment": 40
+      },
+      "experiments/recovery_worker.py": {
+        "physical_lines": 31,
+        "nonblank_noncomment": 24
+      },
+      "experiments/e04_crash_matrix.py": {
+        "physical_lines": 112,
+        "nonblank_noncomment": 101
+      },
+      "experiments/e05_undo_recrash.py": {
+        "physical_lines": 68,
+        "nonblank_noncomment": 62
+      },
+      "experiments/e06_time_travel.py": {
+        "physical_lines": 92,
+        "nonblank_noncomment": 85
+      },
+      "experiments/e07_group_commit.py": {
+        "physical_lines": 77,
+        "nonblank_noncomment": 68
+      }
+    },
+    "nonblank_noncomment_total": 785
+  },
+  "组员2": {
+    "files": {
+      "src/mvccdb/twopc.py": {
+        "physical_lines": 354,
+        "nonblank_noncomment": 310
+      },
+      "experiments/e08_2pc_atomicity.py": {
+        "physical_lines": 60,
+        "nonblank_noncomment": 55
+      },
+      "experiments/e09_coordinator_crash.py": {
+        "physical_lines": 92,
+        "nonblank_noncomment": 83
+      },
+      "experiments/e10_participant_crash.py": {
+        "physical_lines": 77,
+        "nonblank_noncomment": 71
+      }
+    },
+    "nonblank_noncomment_total": 519
+  },
+  "公共测试与入口": {
+    "files": {
+      "run.py": {
+        "physical_lines": 233,
+        "nonblank_noncomment": 214
+      },
+      "tests/test_core.py": {
+        "physical_lines": 148,
+        "nonblank_noncomment": 133
+      }
+    },
+    "nonblank_noncomment_total": 347
+  }
+}

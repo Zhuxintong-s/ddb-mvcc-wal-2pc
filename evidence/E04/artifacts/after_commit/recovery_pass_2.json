@@ -1,0 +1,70 @@
+{
+  "metrics": {
+    "input_records": 6,
+    "torn_tail_detected": false,
+    "redo_updates": 2,
+    "redo_commits": 2,
+    "undo_updates": 0,
+    "clr_redone": 0,
+    "clr_skipped_on_restart": 0,
+    "checkpoint_used": null,
+    "recovered_losers": [],
+    "final_state": {
+      "base": "stable",
+      "victim": "candidate"
+    },
+    "final_records": 6
+  },
+  "trace": [
+    {
+      "phase": "ANALYZE",
+      "action": "no complete checkpoint"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 2,
+      "txid": "tx-1",
+      "key": "base",
+      "action": "append version"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 3,
+      "txid": "tx-1",
+      "action": "mark all versions committed"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 5,
+      "txid": "tx-2",
+      "key": "victim",
+      "action": "append version"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 6,
+      "txid": "tx-2",
+      "action": "mark all versions committed"
+    },
+    {
+      "phase": "ANALYZE",
+      "action": "winner/loser classification",
+      "winners": [
+        "tx-1",
+        "tx-2"
+      ],
+      "losers": []
+    },
+    {
+      "phase": "UNDO",
+      "action": "no loser; no writes"
+    },
+    {
+      "phase": "DONE",
+      "state": {
+        "base": "stable",
+        "victim": "candidate"
+      }
+    }
+  ]
+}

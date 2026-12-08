@@ -1,0 +1,22 @@
+{
+  "experiment": "E02",
+  "title": "写偏差与显式锁修复",
+  "owner": "组员3",
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e02_write_skew.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E02\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E02\\result.json",
+  "local_start": "2026-11-23T22:28:03.202+08:00",
+  "local_end": "2026-11-23T22:28:03.593+08:00",
+  "duration_seconds": 0.39067510003224015,
+  "exit_code": 0,
+  "timed_out": false,
+  "passed": true,
+  "sha256": {
+    "artifacts\\dependency_graph.json": "8f7a08a9e868a1580d796fdd36ad156d8bc15943e72865a3fd10b6ce4682b423",
+    "artifacts\\guarded\\wal.jsonl": "39745d67ed45f28304dd5fc8998ca558d8463f7afbf15a7ea44034081b9bb8d7",
+    "artifacts\\unguarded\\wal.jsonl": "dd7f8088c098557fe723dec16535c696ea007694e40a0e86a731696bd5326792",
+    "command.txt": "c351384a3c6c4d5a0dff9f4dc2883a38482be57c816f2e6aa94441f9989b8a63",
+    "output.log": "ab6a45427e3498e05dc000c88994a318f7b2e419bd85df41603d17c7585ecbd3",
+    "result.json": "3df1b9f327dd31c030456ed5c5f7b6242c7b27c254cb94ff3a623a630c5d80ef",
+    "screenshot.png": "1f88939c67f68b8a68df55dab19ea9df62c6ea59c45dd078dc803e0b1f7afc45",
+    "timestamp.txt": "addaeb1fe487a639950ed7a895c1bb30a7dd022ddde22ab42652b8e835520c7b"
+  }
+}

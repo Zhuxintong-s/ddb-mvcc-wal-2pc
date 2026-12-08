@@ -1,0 +1,88 @@
+{
+  "metrics": {
+    "input_records": 9,
+    "torn_tail_detected": false,
+    "redo_updates": 3,
+    "redo_commits": 1,
+    "undo_updates": 0,
+    "clr_redone": 2,
+    "clr_skipped_on_restart": 0,
+    "checkpoint_used": null,
+    "recovered_losers": [],
+    "final_state": {
+      "durable": "yes"
+    },
+    "final_records": 9
+  },
+  "trace": [
+    {
+      "phase": "ANALYZE",
+      "action": "no complete checkpoint"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 2,
+      "txid": "tx-1",
+      "key": "durable",
+      "action": "append version"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 3,
+      "txid": "tx-1",
+      "action": "mark all versions committed"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 5,
+      "txid": "tx-2",
+      "key": "loser_a",
+      "action": "append version"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 6,
+      "txid": "tx-2",
+      "key": "loser_b",
+      "action": "append version"
+    },
+    {
+      "phase": "REDO",
+      "lsn": 7,
+      "txid": "tx-2",
+      "action": "redo CLR",
+      "undone_lsn": 6
+    },
+    {
+      "phase": "REDO",
+      "lsn": 8,
+      "txid": "tx-2",
+      "action": "redo CLR",
+      "undone_lsn": 5
+    },
+    {
+      "phase": "REDO",
+      "lsn": 9,
+      "txid": "tx-2",
+      "action": "already aborted"
+    },
+    {
+      "phase": "ANALYZE",
+      "action": "winner/loser classification",
+      "winners": [
+        "tx-1"
+      ],
+      "losers": []
+    },
+    {
+      "phase": "UNDO",
+      "action": "no loser; no writes"
+    },
+    {
+      "phase": "DONE",
+      "state": {
+        "durable": "yes"
+      }
+    }
+  ]
+}

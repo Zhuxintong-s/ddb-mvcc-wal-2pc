@@ -1,0 +1,85 @@
+$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e08_2pc_atomicity.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E08\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E08\result.json
+
+[stdout]
+{
+  "experiment": "E08",
+  "owner": "组员2",
+  "passed": true,
+  "participant_ports": {
+    "N1": 53192,
+    "N2": 53196
+  },
+  "committed_transaction": {
+    "txid": "transfer-commit",
+    "decision": "GLOBAL_COMMIT",
+    "votes": {
+      "N1": "YES",
+      "N2": "YES"
+    },
+    "delivery": {
+      "N1": "ACK",
+      "N2": "ACK"
+    }
+  },
+  "aborted_transaction": {
+    "txid": "transfer-abort",
+    "decision": "GLOBAL_ABORT",
+    "votes": {
+      "N1": "NO",
+      "N2": "YES"
+    },
+    "delivery": {
+      "N1": "ACK",
+      "N2": "ACK"
+    }
+  },
+  "after_commit": {
+    "N1": {
+      "ok": true,
+      "node": "N1",
+      "balances": {
+        "A": 70
+      },
+      "prepared": [],
+      "committed_count": 2
+    },
+    "N2": {
+      "ok": true,
+      "node": "N2",
+      "balances": {
+        "B": 130
+      },
+      "prepared": [],
+      "committed_count": 2
+    }
+  },
+  "after_abort": {
+    "N1": {
+      "ok": true,
+      "node": "N1",
+      "balances": {
+        "A": 70
+      },
+      "prepared": [],
+      "committed_count": 2
+    },
+    "N2": {
+      "ok": true,
+      "node": "N2",
+      "balances": {
+        "B": 130
+      },
+      "prepared": [],
+      "committed_count": 2
+    }
+  },
+  "conservation": {
+    "initial_sum": 200,
+    "final_sum": 200
+  },
+  "judgement": "正常转账两节点均提交且总额守恒；余额不足导致全局中止，两个节点均不保留 prepared 更新"
+}
+
+[stderr]
+
+[exit_code] 0

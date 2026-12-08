@@ -1,0 +1,21 @@
+{
+  "experiment": "E06",
+  "title": "AS OF 与日志推算对拍",
+  "owner": "组员1",
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e06_time_travel.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E06\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E06\\result.json",
+  "local_start": "2026-11-23T22:28:07.754+08:00",
+  "local_end": "2026-11-23T22:28:08.279+08:00",
+  "duration_seconds": 0.5253009999869391,
+  "exit_code": 0,
+  "timed_out": false,
+  "passed": true,
+  "sha256": {
+    "artifacts\\manual_derivation.md": "2470fafc9d5cc3ea063d8620967ed02e0eca5249b060d9b49a806e06d9bf38d3",
+    "artifacts\\wal.jsonl": "00e6a0dc30b1cab02fda7919df276187b9b48c1273705f9f712bf4d36eecdc5f",
+    "command.txt": "a0f6e3ab74f1cdd80f8023cbe19baa4ee51621cb364d68fced329a4d9d5ef8e5",
+    "output.log": "eaaf392dee3e6cfc6c5c1fef0943c6af39684c57b909a7beb7a4fd34436a6eab",
+    "result.json": "9d5dabb0124b601cdb219629dc976bb6377587ac59ede0a27aa9c8b170bc12c0",
+    "screenshot.png": "dd9eed859e0437ba770edcaaceb35c2b782074fcc66651a09a9224bd7a0fe310",
+    "timestamp.txt": "94e2f437070b318708a62df5276b11006263cce4d7db27180ad030aad9b39afa"
+  }
+}

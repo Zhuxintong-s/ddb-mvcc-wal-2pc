@@ -1,0 +1,3 @@
+{"crc": "c83f060bc2f0b2dd71eeb7a08274841c3559762d24c419a26b3a9231e72649f5", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1795444086.0249503, "txid": "tx-1", "type": "BEGIN"}
+{"crc": "cff26a2c75db182ef3fbd6ae24e996fe55bfa2910768f7d82d737dcebad302bf", "key": "base", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1795444086.0249503, "txid": "tx-1", "type": "UPDATE", "value": "stable"}
+{"crc": "afa38c9236ffe8b8163533e7c7cd901b2cbbed2831abe90ee398b36b43b12bb1", "lsn": 3, "prev_lsn": 2, "ts": 1795444086.0249503, "txid": "tx-1", "type": "COMMIT"}

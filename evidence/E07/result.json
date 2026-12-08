@@ -1,0 +1,41 @@
+{
+  "experiment": "E07",
+  "owner": "组员1",
+  "passed": true,
+  "baseline": {
+    "commits": 48,
+    "state_count": 48,
+    "elapsed_seconds": 0.15109319996554404,
+    "commits_per_second": 317.6847138782297,
+    "wal_metrics": {
+      "sync_commits": 48,
+      "fsync_count": 48,
+      "group_fsync_count": 0,
+      "max_batch": 0,
+      "batch_sum": 0,
+      "batch_samples": 0,
+      "total_sync_wait_ms": 343.8490997068584,
+      "average_batch": 0.0,
+      "average_sync_wait_ms": 7.16352291055955
+    }
+  },
+  "group_commit": {
+    "commits": 48,
+    "state_count": 48,
+    "elapsed_seconds": 0.1026677000336349,
+    "commits_per_second": 467.5277617427365,
+    "wal_metrics": {
+      "sync_commits": 48,
+      "fsync_count": 6,
+      "group_fsync_count": 6,
+      "max_batch": 8,
+      "batch_sum": 48,
+      "batch_samples": 6,
+      "total_sync_wait_ms": 777.3185996338725,
+      "average_batch": 8.0,
+      "average_sync_wait_ms": 16.194137492372345
+    }
+  },
+  "fsync_reduction_ratio": 0.875,
+  "judgement": "组提交不提前确认；48 个事务均可见，最大批次大于 1 且 fsync 次数下降。吞吐按实测报告，不预设必然提升"
+}

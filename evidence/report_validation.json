@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-11-23T22:28:19.724+08:00",
+  "pdf": {
+    "path": "分布式数据库大作业报告_方向三.pdf",
+    "bytes": 1543233,
+    "pages": 23,
+    "sha256": "e3406314ac32802d888886f8b772d4a468e130af15d460dc16631b55d7e8b441"
+  },
+  "docx": {
+    "path": "分布式数据库大作业报告_方向三.docx",
+    "bytes": 970968,
+    "sha256": "ab1034bde1e5e01f248a4d359b9889e9eb96fd16d84770c851f54d643fc0f337"
+  },
+  "required_text_checks": {
+    "摘要": true,
+    "关键词": true,
+    "Abstract": true,
+    "Keywords": true,
+    "目录": true,
+    "第1章引言": true,
+    "第2章系统设计": true,
+    "第3章系统实现": true,
+    "第4章测试与实验": true,
+    "第5章总结与展望": true,
+    "参考文献": true,
+    "WAL记录格式": true,
+    "一条完整恢复轨迹": true,
+    "已知失效边界": true,
+    "E10": true,
+    "317.685": true,
+    "467.528": true,
+    "16.194": true,
+    "87.5%": true
+  },
+  "file_checks": {
+    "pdf_exists_nonempty": true,
+    "docx_exists_nonempty": true,
+    "pdf_page_count_at_least_20": true,
+    "all_required_text_in_both": true,
+    "all_experiments_passed": true
+  },
+  "passed": true,
+  "note": "自动核验覆盖存在性、页数、章节与关键数字；最终身份信息和本人原创性复核仍需人工完成。"
+}

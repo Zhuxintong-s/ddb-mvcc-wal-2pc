@@ -1,0 +1,87 @@
+$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e02_write_skew.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E02\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E02\result.json
+
+[stdout]
+{
+  "experiment": "E02",
+  "owner": "组员3",
+  "passed": true,
+  "observations": {
+    "unguarded": {
+      "transactions": [
+        {
+          "status": "COMMITTED",
+          "read": {
+            "doctor_A": 1,
+            "doctor_B": 1
+          }
+        },
+        {
+          "status": "COMMITTED",
+          "read": {
+            "doctor_A": 1,
+            "doctor_B": 1
+          }
+        }
+      ],
+      "final_state": {
+        "doctor_A": 0,
+        "doctor_B": 0
+      },
+      "at_least_one_on_call": false
+    },
+    "guarded": {
+      "transactions": [
+        {
+          "status": "COMMITTED",
+          "read": {
+            "doctor_A": 1,
+            "doctor_B": 1
+          }
+        },
+        {
+          "status": "ABORTED",
+          "read": {
+            "doctor_A": 0,
+            "doctor_B": 1
+          },
+          "reason": "约束锁后重读：另一名医生已下班"
+        }
+      ],
+      "final_state": {
+        "doctor_A": 0,
+        "doctor_B": 1
+      },
+      "at_least_one_on_call": true
+    }
+  },
+  "dependency_graph": {
+    "nodes": [
+      "T1",
+      "T2"
+    ],
+    "edges": [
+      {
+        "from": "T1",
+        "to": "T2",
+        "type": "rw anti-dependency",
+        "reason": "T1 reads doctor_B=1, then T2 writes doctor_B=0"
+      },
+      {
+        "from": "T2",
+        "to": "T1",
+        "type": "rw anti-dependency",
+        "reason": "T2 reads doctor_A=1, then T1 writes doctor_A=0"
+      }
+    ],
+    "cycle": [
+      "T1",
+      "T2",
+      "T1"
+    ]
+  },
+  "judgement": "无锁时两个 SI 事务均提交且不变量被破坏；约束锁后一例中止且不变量恢复"
+}
+
+[stderr]
+
+[exit_code] 0

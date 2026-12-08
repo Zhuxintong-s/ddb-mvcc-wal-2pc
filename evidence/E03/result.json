@@ -1,0 +1,13 @@
+{
+  "experiment": "E03",
+  "owner": "组员3",
+  "passed": true,
+  "observations": {
+    "before": 0,
+    "writer_commit_lsn": 7,
+    "writer_commit_ms": 2.06990004517138,
+    "during_write_after_commit": 0,
+    "new_reader": 1
+  },
+  "judgement": "写事务在快照读未结束时完成 durable commit；旧读者仍读 0，新读者读 1"
+}

@@ -1,0 +1,2 @@
+{"crc": "d631650d1bc916eb640fd24785968f0042870fe4ab9171afb70159ba619f9807", "data": {"plan": {"N1": {"A": -30}, "N2": {"B": 30}}}, "lsn": 1, "prev_lsn": null, "ts": 1795444094.7186012, "txid": "crash-after_decision", "type": "BEGIN"}
+{"crc": "376bc31fef3960d8b6ac9afd01984dc2b5ff849296e3352eef46d40c83e5e75d", "data": {"votes": {"N1": "YES", "N2": "YES"}}, "lsn": 2, "prev_lsn": 1, "ts": 1795444094.7681055, "txid": "crash-after_decision", "type": "GLOBAL_COMMIT"}

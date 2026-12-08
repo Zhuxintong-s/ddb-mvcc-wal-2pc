@@ -1,0 +1,9 @@
+{"crc": "a9e40b4381285b017b223700e66e03902def27e90e9860e2f6f3b3de5c23c006", "data": {"deltas": {"A": 100}}, "lsn": 1, "prev_lsn": null, "ts": 1795444089.9940846, "txid": "seed-N1", "type": "BEGIN"}
+{"crc": "a4d13b46bd7412963c713fcb49bfae7165ddab2ba6fb882f90e26d82134c385f", "data": {"before": 0, "delta": 100}, "key": "A", "lsn": 2, "prev_lsn": 1, "ts": 1795444089.9940846, "txid": "seed-N1", "type": "UPDATE", "value": 100}
+{"crc": "07a0f1927df7e2ff735f854214a9e32f9f156889680fc2237dd2e5b60961b7d4", "data": {"deltas": {"A": 100}}, "lsn": 3, "prev_lsn": 2, "ts": 1795444089.9940846, "txid": "seed-N1", "type": "PREPARE"}
+{"crc": "80457cdc8e9181616ebcec1eb028b7f8d043a9eb827fe8d847f9e64abf0452b0", "lsn": 4, "prev_lsn": 3, "ts": 1795444089.9982266, "txid": "seed-N1", "type": "COMMIT"}
+{"crc": "a8aaa54527f41f8556c4900851bbd12e83850fe849fa21d5b6270d4eeef21b57", "data": {"deltas": {"A": -30}}, "lsn": 5, "prev_lsn": null, "ts": 1795444090.8202186, "txid": "transfer-commit", "type": "BEGIN"}
+{"crc": "9f394c947c2707b17ef5d8fa70c694802003fb15fe140416b98bd1ed3a75dd2a", "data": {"before": 100, "delta": -30}, "key": "A", "lsn": 6, "prev_lsn": 5, "ts": 1795444090.8202186, "txid": "transfer-commit", "type": "UPDATE", "value": 70}
+{"crc": "d9c1a9689cbe5cd876c31bc9b70e534b975b067f98951e8445e3374a59522f22", "data": {"deltas": {"A": -30}}, "lsn": 7, "prev_lsn": 6, "ts": 1795444090.8202186, "txid": "transfer-commit", "type": "PREPARE"}
+{"crc": "888d5552333691c699cee5eb5c0cc77e5a5c90a8a97e0add4b1af2a66e225c90", "lsn": 8, "prev_lsn": 7, "ts": 1795444090.8674939, "txid": "transfer-commit", "type": "COMMIT"}
+{"crc": "c074e5a73d5d6c4dd6e046619c89a1c40267d9c9807d2338700abb9633a1b640", "data": {"reason": "negative balance"}, "lsn": 9, "prev_lsn": null, "ts": 1795444090.9297483, "txid": "transfer-abort", "type": "ABORT"}

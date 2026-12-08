@@ -1,0 +1,33 @@
+{
+  "experiment": "E09",
+  "title": "协调者决定前后崩溃",
+  "owner": "组员2",
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e09_coordinator_crash.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\result.json",
+  "local_start": "2026-11-23T22:28:11.252+08:00",
+  "local_end": "2026-11-23T22:28:14.914+08:00",
+  "duration_seconds": 3.663036300102249,
+  "exit_code": 0,
+  "timed_out": false,
+  "passed": true,
+  "sha256": {
+    "artifacts\\after_decision\\coordinator\\wal.jsonl": "edc482a24a988c26a80652de36a232b1c5c07ad9ac98c2e331696721fbba12f6",
+    "artifacts\\after_decision\\coordinator_worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\after_decision\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\after_decision\\N1\\wal.jsonl": "3e14549d8df5789f7a077c5cc55f4af2cf9c25948a226db908847b2c0572047b",
+    "artifacts\\after_decision\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\after_decision\\N2\\wal.jsonl": "d11e727ad8e5bfc7170bad34f552f505550fecaa44a92c1f808c4e572ab0ddc7",
+    "artifacts\\after_decision\\ready_to_kill.txt": "fee6e1efe04c47d026dc071686f3b46951a9fc57cc7576ce49e57de02a3541e0",
+    "artifacts\\before_decision\\coordinator\\wal.jsonl": "9dad3dddf6d801f515c8a8d2af56a12075d79b9596556cd43cd1e7a53f90c7f6",
+    "artifacts\\before_decision\\coordinator_worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\before_decision\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\before_decision\\N1\\wal.jsonl": "e2e874acf2df3e708b3daaf9a2c3a571bf5ab87aed69f2cf05fd40a594538cbb",
+    "artifacts\\before_decision\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\before_decision\\N2\\wal.jsonl": "96b161e3a68a0c4641171e550c82120b5f191fed24a5ce1bb8dcea6544a29b8b",
+    "artifacts\\before_decision\\ready_to_kill.txt": "b8a9e5066e1238418ea06d1ed1a888608a04bf51e034422440186b02bd2a3597",
+    "command.txt": "6622254a0ff15712264568aa9b68c593108496133a026310ebcf462c284a4ad3",
+    "output.log": "23d09129e53ccacffe0962e60c746c391013a328488b43dc6db6462109f6de7a",
+    "result.json": "65522caf3f92fe7ad8073abb1bb120a2b5d7c25ed2e17665446083ca3a31002e",
+    "screenshot.png": "55e3df07c4c0929dc453646c8824277b5cdeed37f38df3b39546161ef6e121f0",
+    "timestamp.txt": "608495ecfb8146196b44cc95a23c116d50154428664547cd74658b0d9246a226"
+  }
+}

@@ -1,0 +1,1 @@
+D:\anaconda\python.exe -m unittest discover -s tests -v

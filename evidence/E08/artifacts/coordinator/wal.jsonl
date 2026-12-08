@@ -1,0 +1,4 @@
+{"crc": "d4c47faa3a28582f6cca839558b859487c09555486b0b695741905515755cab5", "data": {"plan": {"N1": {"A": -30}, "N2": {"B": 30}}}, "lsn": 1, "prev_lsn": null, "ts": 1795444090.7922204, "txid": "transfer-commit", "type": "BEGIN"}
+{"crc": "305d98cb45638c5335ab7c077b9804f47a0d3cd65818038c35f95a428d03e6f4", "data": {"votes": {"N1": "YES", "N2": "YES"}}, "lsn": 2, "prev_lsn": 1, "ts": 1795444090.8384273, "txid": "transfer-commit", "type": "GLOBAL_COMMIT"}
+{"crc": "49907076b3812d3cb0bb645a98785686a91e8f515076a4caa9aeca78dd74ef66", "data": {"plan": {"N1": {"A": -150}, "N2": {"B": 150}}}, "lsn": 3, "prev_lsn": null, "ts": 1795444090.9139051, "txid": "transfer-abort", "type": "BEGIN"}
+{"crc": "265bedf275ffe403454b4da4b152b444fd3efc34a08287063410e1231d4cede8", "data": {"votes": {"N1": "NO", "N2": "YES"}}, "lsn": 4, "prev_lsn": 3, "ts": 1795444090.9477518, "txid": "transfer-abort", "type": "GLOBAL_ABORT"}

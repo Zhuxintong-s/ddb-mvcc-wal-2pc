@@ -1,0 +1,21 @@
+{
+  "experiment": "E07",
+  "title": "组提交扩展",
+  "owner": "组员1",
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e07_group_commit.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E07\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E07\\result.json",
+  "local_start": "2026-11-23T22:28:08.436+08:00",
+  "local_end": "2026-11-23T22:28:09.068+08:00",
+  "duration_seconds": 0.6322575000813231,
+  "exit_code": 0,
+  "timed_out": false,
+  "passed": true,
+  "sha256": {
+    "artifacts\\baseline_wal.jsonl": "2f3a0a8ced0f61717775861dda983d1eb587460227808a5d94f3543c535fccd1",
+    "artifacts\\grouped_wal.jsonl": "d43aa182984b9d60621054f713fb14b5767ddaf191464186250bf38e8312c96c",
+    "command.txt": "93edeeeeb9216a7039e4649732941121b063acb03692f5db6516d0e7508f95d2",
+    "output.log": "391948a68da40bdb74e880f455c9eb1f3474b80b3449c1f157605e17cdc63dbd",
+    "result.json": "01d0b5da232e2084a8b7a4824e417abdda63ad6d49f094d88bf2175d0d616e61",
+    "screenshot.png": "7472ecf90a5e2adcaefa7a73fef63de8a1ffe086bf78cbb07a2ec75c4c546d17",
+    "timestamp.txt": "f79c0456a2b08dd871f94769898550fe502152907218454e5bc75a25fd061e48"
+  }
+}

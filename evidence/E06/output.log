@@ -1,0 +1,129 @@
+$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e06_time_travel.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E06\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E06\result.json
+
+[stdout]
+{
+  "experiment": "E06",
+  "owner": "组员1",
+  "passed": true,
+  "commit_points": [
+    {
+      "lsn": 3,
+      "ts": 1795444088.1022086
+    },
+    {
+      "lsn": 6,
+      "ts": 1795444088.134969
+    },
+    {
+      "lsn": 11,
+      "ts": 1795444088.1764326
+    },
+    {
+      "lsn": 14,
+      "ts": 1795444088.2045882
+    }
+  ],
+  "checks": [
+    {
+      "kind": "LSN",
+      "cutoff": 3,
+      "actual": {
+        "k": "v1"
+      },
+      "manual": {
+        "k": "v1"
+      },
+      "manual_commit_lsns": [
+        3
+      ],
+      "match": true
+    },
+    {
+      "kind": "LSN",
+      "cutoff": 6,
+      "actual": {
+        "k": "v1",
+        "x": 10
+      },
+      "manual": {
+        "k": "v1",
+        "x": 10
+      },
+      "manual_commit_lsns": [
+        3,
+        6
+      ],
+      "match": true
+    },
+    {
+      "kind": "LSN",
+      "cutoff": 11,
+      "actual": {
+        "x": 10
+      },
+      "manual": {
+        "x": 10
+      },
+      "manual_commit_lsns": [
+        3,
+        6,
+        11
+      ],
+      "match": true
+    },
+    {
+      "kind": "LSN",
+      "cutoff": 14,
+      "actual": {
+        "k": "v3",
+        "x": 10
+      },
+      "manual": {
+        "x": 10,
+        "k": "v3"
+      },
+      "manual_commit_lsns": [
+        3,
+        6,
+        11,
+        14
+      ],
+      "match": true
+    },
+    {
+      "kind": "TIMESTAMP",
+      "cutoff": 1795444088.1022086,
+      "actual": {
+        "k": "v1"
+      },
+      "manual": {
+        "k": "v1"
+      },
+      "manual_commit_lsns": [
+        3
+      ],
+      "match": true
+    },
+    {
+      "kind": "TIMESTAMP",
+      "cutoff": 1795444088.1764326,
+      "actual": {
+        "x": 10
+      },
+      "manual": {
+        "x": 10
+      },
+      "manual_commit_lsns": [
+        3,
+        6,
+        11
+      ],
+      "match": true
+    }
+  ],
+  "judgement": "4 个 LSN 截止点与 2 个时间点均和独立 UPDATE/COMMIT 推算逐键相等"
+}
+
+[stderr]
+
+[exit_code] 0

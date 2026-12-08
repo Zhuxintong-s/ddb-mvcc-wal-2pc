@@ -1,0 +1,223 @@
+{
+  "experiment": "E04",
+  "owner": "组员1",
+  "passed": true,
+  "kill_method": "subprocess.Popen.kill(): SIGKILL on POSIX / hard TerminateProcess on Windows",
+  "cases": {
+    "before_commit": {
+      "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\crash_worker.py --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\before_commit\\wal.jsonl --point before_commit --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\before_commit\\ready_to_kill.json",
+      "ready_marker": {
+        "ready_to_kill": true,
+        "point": "before_commit",
+        "extra": "UPDATE flushed; COMMIT absent"
+      },
+      "hard_kill_returncode": 1,
+      "recovered_state": {
+        "base": "stable"
+      },
+      "expected_state": {
+        "base": "stable"
+      },
+      "second_pass_state": {
+        "base": "stable"
+      },
+      "first_pass_metrics": {
+        "input_records": 5,
+        "torn_tail_detected": false,
+        "redo_updates": 2,
+        "redo_commits": 1,
+        "undo_updates": 1,
+        "clr_redone": 0,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [
+          "tx-2"
+        ],
+        "final_state": {
+          "base": "stable"
+        },
+        "final_records": 7
+      },
+      "second_pass_metrics": {
+        "input_records": 7,
+        "torn_tail_detected": false,
+        "redo_updates": 2,
+        "redo_commits": 1,
+        "undo_updates": 0,
+        "clr_redone": 1,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [],
+        "final_state": {
+          "base": "stable"
+        },
+        "final_records": 7
+      },
+      "no_half_commit": true,
+      "recovery_repeatable": true,
+      "passed": true
+    },
+    "after_commit": {
+      "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\crash_worker.py --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\after_commit\\wal.jsonl --point after_commit --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\after_commit\\ready_to_kill.json",
+      "ready_marker": {
+        "ready_to_kill": true,
+        "point": "after_commit",
+        "extra": {
+          "commit_lsn": 6,
+          "state_apply": "not yet"
+        }
+      },
+      "hard_kill_returncode": 1,
+      "recovered_state": {
+        "base": "stable",
+        "victim": "candidate"
+      },
+      "expected_state": {
+        "base": "stable",
+        "victim": "candidate"
+      },
+      "second_pass_state": {
+        "base": "stable",
+        "victim": "candidate"
+      },
+      "first_pass_metrics": {
+        "input_records": 6,
+        "torn_tail_detected": false,
+        "redo_updates": 2,
+        "redo_commits": 2,
+        "undo_updates": 0,
+        "clr_redone": 0,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [],
+        "final_state": {
+          "base": "stable",
+          "victim": "candidate"
+        },
+        "final_records": 6
+      },
+      "second_pass_metrics": {
+        "input_records": 6,
+        "torn_tail_detected": false,
+        "redo_updates": 2,
+        "redo_commits": 2,
+        "undo_updates": 0,
+        "clr_redone": 0,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [],
+        "final_state": {
+          "base": "stable",
+          "victim": "candidate"
+        },
+        "final_records": 6
+      },
+      "no_half_commit": true,
+      "recovery_repeatable": true,
+      "passed": true
+    },
+    "during_checkpoint": {
+      "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\crash_worker.py --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\during_checkpoint\\wal.jsonl --point during_checkpoint --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\during_checkpoint\\ready_to_kill.json",
+      "ready_marker": {
+        "ready_to_kill": true,
+        "point": "during_checkpoint",
+        "extra": "CHECKPOINT_BEGIN durable; CHECKPOINT_END not written"
+      },
+      "hard_kill_returncode": 1,
+      "recovered_state": {
+        "base": "stable"
+      },
+      "expected_state": {
+        "base": "stable"
+      },
+      "second_pass_state": {
+        "base": "stable"
+      },
+      "first_pass_metrics": {
+        "input_records": 4,
+        "torn_tail_detected": false,
+        "redo_updates": 1,
+        "redo_commits": 1,
+        "undo_updates": 0,
+        "clr_redone": 0,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [],
+        "final_state": {
+          "base": "stable"
+        },
+        "final_records": 4
+      },
+      "second_pass_metrics": {
+        "input_records": 4,
+        "torn_tail_detected": false,
+        "redo_updates": 1,
+        "redo_commits": 1,
+        "undo_updates": 0,
+        "clr_redone": 0,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [],
+        "final_state": {
+          "base": "stable"
+        },
+        "final_records": 4
+      },
+      "no_half_commit": true,
+      "recovery_repeatable": true,
+      "passed": true
+    },
+    "during_redo": {
+      "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\recovery_worker.py --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\during_redo\\wal.jsonl --point during_redo --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E04\\artifacts\\during_redo\\ready_to_kill.json",
+      "ready_marker": {
+        "ready_to_kill": true,
+        "point": "during_redo",
+        "detail": "first UPDATE 2 redone in memory"
+      },
+      "hard_kill_returncode": 1,
+      "recovered_state": {
+        "base": "stable"
+      },
+      "expected_state": {
+        "base": "stable"
+      },
+      "second_pass_state": {
+        "base": "stable"
+      },
+      "first_pass_metrics": {
+        "input_records": 3,
+        "torn_tail_detected": false,
+        "redo_updates": 1,
+        "redo_commits": 1,
+        "undo_updates": 0,
+        "clr_redone": 0,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [],
+        "final_state": {
+          "base": "stable"
+        },
+        "final_records": 3
+      },
+      "second_pass_metrics": {
+        "input_records": 3,
+        "torn_tail_detected": false,
+        "redo_updates": 1,
+        "redo_commits": 1,
+        "undo_updates": 0,
+        "clr_redone": 0,
+        "clr_skipped_on_restart": 0,
+        "checkpoint_used": null,
+        "recovered_losers": [],
+        "final_state": {
+          "base": "stable"
+        },
+        "final_records": 3
+      },
+      "no_half_commit": true,
+      "recovery_repeatable": true,
+      "passed": true
+    }
+  },
+  "judgement": "四个崩溃点均执行真实进程硬终止；恢复状态与预期一致且第二遍不写新 CLR/ABORT"
+}

@@ -1,0 +1,19 @@
+$ D:\anaconda\python.exe -m unittest discover -s tests -v
+
+[stdout]
+
+[stderr]
+test_checkpoint_and_incomplete_tail (test_core.CoreTest.test_checkpoint_and_incomplete_tail) ... ok
+test_first_updater_wins_conflict (test_core.CoreTest.test_first_updater_wins_conflict) ... ok
+test_group_commit_preserves_all_commits (test_core.CoreTest.test_group_commit_preserves_all_commits) ... ok
+test_mvcc_rc_si_delete_and_read_own_write (test_core.CoreTest.test_mvcc_rc_si_delete_and_read_own_write) ... ok
+test_recovery_undo_and_idempotence (test_core.CoreTest.test_recovery_undo_and_idempotence) ... ok
+test_time_travel_lsn (test_core.CoreTest.test_time_travel_lsn) ... ok
+test_wal_crc_detects_changed_record (test_core.CoreTest.test_wal_crc_detects_changed_record) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.304s
+
+OK
+
+[exit_code] 0

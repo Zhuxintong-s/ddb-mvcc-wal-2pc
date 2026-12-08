@@ -1,0 +1,37 @@
+$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e01_mvcc_basic.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E01\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E01\result.json
+
+[stdout]
+{
+  "experiment": "E01",
+  "owner": "组员3",
+  "passed": true,
+  "observations": {
+    "basic_put": {
+      "alpha": "v1",
+      "beta": 20
+    },
+    "delete_tombstone": {
+      "commit_lsn": 7,
+      "alpha_after_delete": null
+    },
+    "isolation": {
+      "si_snapshot_lsn": 10,
+      "si_repeated_read": "v2",
+      "rc_latest_read": "v3",
+      "commit_lsns": [
+        4,
+        10,
+        14
+      ]
+    },
+    "final_state": {
+      "alpha": "v3",
+      "beta": 20
+    }
+  },
+  "judgement": "put/get/delete、墓碑、SI 固定快照与 RC 最新提交均符合断言"
+}
+
+[stderr]
+
+[exit_code] 0

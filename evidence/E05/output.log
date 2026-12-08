@@ -1,0 +1,52 @@
+$ D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e05_undo_recrash.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E05\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E05\result.json
+
+[stdout]
+{
+  "experiment": "E05",
+  "owner": "组员1",
+  "passed": true,
+  "worker_command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\recovery_worker.py --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts\\wal.jsonl --point during_undo --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts\\ready_to_kill.json",
+  "ready_marker": {
+    "ready_to_kill": true,
+    "point": "during_undo",
+    "detail": "CLR 7 durable after undoing 6"
+  },
+  "hard_kill_returncode": 1,
+  "after_crash_metrics": {
+    "input_records": 7,
+    "torn_tail_detected": false,
+    "redo_updates": 3,
+    "redo_commits": 1,
+    "undo_updates": 1,
+    "clr_redone": 1,
+    "clr_skipped_on_restart": 1,
+    "checkpoint_used": null,
+    "recovered_losers": [
+      "tx-2"
+    ],
+    "final_state": {
+      "durable": "yes"
+    },
+    "final_records": 9
+  },
+  "repeated_metrics": {
+    "input_records": 9,
+    "torn_tail_detected": false,
+    "redo_updates": 3,
+    "redo_commits": 1,
+    "undo_updates": 0,
+    "clr_redone": 2,
+    "clr_skipped_on_restart": 0,
+    "checkpoint_used": null,
+    "recovered_losers": [],
+    "final_state": {
+      "durable": "yes"
+    },
+    "final_records": 9
+  },
+  "judgement": "第一条 CLR 后撤销进程被硬 kill；重启跳过该 UPDATE，仅撤销剩余一条，第三遍无恢复写入"
+}
+
+[stderr]
+
+[exit_code] 0

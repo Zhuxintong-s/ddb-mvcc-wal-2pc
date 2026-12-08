@@ -1,0 +1,20 @@
+{
+  "experiment": "E01",
+  "title": "MVCC 基础、墓碑、RC/SI",
+  "owner": "组员3",
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e01_mvcc_basic.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E01\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E01\\result.json",
+  "local_start": "2026-11-23T22:28:02.585+08:00",
+  "local_end": "2026-11-23T22:28:03.044+08:00",
+  "duration_seconds": 0.4590553001035005,
+  "exit_code": 0,
+  "timed_out": false,
+  "passed": true,
+  "sha256": {
+    "artifacts\\wal.jsonl": "88570df7db45518550bb28c168fca6535b592fc27db8f86f47454b9a63338bca",
+    "command.txt": "76aa8c26b4c0263b13fba31b0d762c4ea3697053402bd50bec9b7562bebd99e1",
+    "output.log": "a47a78a272583897251484de2fb140e838d5d3b39c9035c0504288d015334e8f",
+    "result.json": "a9da7887c7f00c26e9b76c03443f9dc7834c9717e511a2d2545de7c4ac752158",
+    "screenshot.png": "20678660ac92aec6f6aa8fa83932146d0341465df116966dd0b9f751df035d53",
+    "timestamp.txt": "cead2242b92e4b6a88aa09e2b6c785c7a51c17116b93940e962e67aa78118a8d"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "experiment": "E10",
+  "owner": "组员2",
+  "passed": true,
+  "during_crash": {
+    "N1": {
+      "ok": true,
+      "node": "N1",
+      "balances": {
+        "A": 70
+      },
+      "prepared": [],
+      "committed_count": 2
+    },
+    "N2": "HARD_KILLED",
+    "coordinator": {
+      "txid": "participant-crash",
+      "decision": "GLOBAL_COMMIT",
+      "votes": {
+        "N1": "YES",
+        "N2": "YES"
+      },
+      "delivery": {
+        "N1": "ACK",
+        "N2": "UNREACHABLE: ConnectionRefusedError"
+      }
+    }
+  },
+  "N2_after_restart_before_recovery": {
+    "ok": true,
+    "node": "N2",
+    "balances": {
+      "B": 100
+    },
+    "prepared": [
+      "participant-crash"
+    ],
+    "committed_count": 1
+  },
+  "recovery_actions": [
+    {
+      "txid": "participant-crash",
+      "decision": "GLOBAL_COMMIT",
+      "delivery": {
+        "N1": "ACK",
+        "N2": "ACK"
+      }
+    }
+  ],
+  "final": {
+    "N1": {
+      "ok": true,
+      "node": "N1",
+      "balances": {
+        "A": 70
+      },
+      "prepared": [],
+      "committed_count": 2
+    },
+    "N2": {
+      "ok": true,
+      "node": "N2",
+      "balances": {
+        "B": 130
+      },
+      "prepared": [],
+      "committed_count": 2
+    }
+  },
+  "known_boundary": "N2 不可用期间全局已决定但无法交付；N1 已提交而 N2 尚未提交，体现 2PC 阻塞/部分可见窗口",
+  "judgement": "参与者重启后 PREPARE 仍在且余额未提前可见；协调者重发决定后双方完成且总额守恒"
+}

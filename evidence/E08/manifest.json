@@ -1,0 +1,24 @@
+{
+  "experiment": "E08",
+  "title": "2PC 提交/中止与多节点一致性",
+  "owner": "组员2",
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e08_2pc_atomicity.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E08\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E08\\result.json",
+  "local_start": "2026-11-23T22:28:09.264+08:00",
+  "local_end": "2026-11-23T22:28:11.001+08:00",
+  "duration_seconds": 1.737462899996899,
+  "exit_code": 0,
+  "timed_out": false,
+  "passed": true,
+  "sha256": {
+    "artifacts\\coordinator\\wal.jsonl": "c342dc2338a5710ccecf164ccfec9ccac030fe393a2fb2c0cae7d7c3389974d3",
+    "artifacts\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\N1\\wal.jsonl": "993d294d104c0c3feed0497ec2fbd4816794260b133e87edc331251e0e01584d",
+    "artifacts\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts\\N2\\wal.jsonl": "813db36bd92d56d1dd6d83cc0e63328f55b660f97fd367543b2048310850a5ed",
+    "command.txt": "e4bd722bdbe3293023c002def81b6c6d78851c4ad308213f2442c4410ad3fe15",
+    "output.log": "9b30c0eadf0d22472de0887c8c94170001e3f0acad01db2d3a7743bd062bec4b",
+    "result.json": "3c4f0a61b42c5192714b397882f3d6c662aa3f9cadb5989638f0876041e9b970",
+    "screenshot.png": "ac1bb6409943f6e8e9997c87532083dc20e329f177bef5e25ebcd349b5a631ed",
+    "timestamp.txt": "353edaeaf1fa4d5a40755e628dad52be734b07434bf393a5c13d2348fb35efd5"
+  }
+}

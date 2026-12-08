@@ -1,0 +1,24 @@
+{
+  "experiment": "E05",
+  "title": "CLR 与撤销中再崩溃",
+  "owner": "组员1",
+  "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\experiments\\e05_undo_recrash.py --artifacts C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\artifacts --result C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E05\\result.json",
+  "local_start": "2026-11-23T22:28:06.712+08:00",
+  "local_end": "2026-11-23T22:28:07.573+08:00",
+  "duration_seconds": 0.860587100032717,
+  "exit_code": 0,
+  "timed_out": false,
+  "passed": true,
+  "sha256": {
+    "artifacts\\ready_to_kill.json": "545001f082b99c818beea8157e02dbef6b0a2e83855a6fc73991db376700b838",
+    "artifacts\\recovery_after_undo_crash.json": "f664174d809908d7acbc6d1ce9a20374017ecf216dfe13b36422831fd0914585",
+    "artifacts\\recovery_repeated.json": "171527a4d563fcfd0a08c0d373b18c12cc9b65151e5a7c8f35ba0690b0d294d8",
+    "artifacts\\wal.jsonl": "2407c0b51b21cd4c8858ded30b2dec12b6bc04fe704b9df864b77cff61399452",
+    "artifacts\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.txt": "e8470197b830f36f633ff7104d1b6190c5b87b3abcd2ed8ea47e3de7e9912b0b",
+    "output.log": "6befaedaed8587d8996d85fa862125e31f2a3a5ac7f684e46a359f60c95eb2d3",
+    "result.json": "66cc91f642cc411292e0b34f1b39b2a7a8fbecf3df039e3aa25eaa225f0014d3",
+    "screenshot.png": "cdf32d90bae658b52af2eb2e05fb5a907eeb9b6cedf27550239c12a231cbbca8",
+    "timestamp.txt": "6f38a3fb59c16dbdacd142d16b908846dc424d222d713ae520fef02d3b2e7c8c"
+  }
+}

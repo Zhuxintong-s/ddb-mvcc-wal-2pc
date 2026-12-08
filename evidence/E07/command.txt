@@ -1,0 +1,1 @@
+D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e07_group_commit.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E07\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E07\result.json

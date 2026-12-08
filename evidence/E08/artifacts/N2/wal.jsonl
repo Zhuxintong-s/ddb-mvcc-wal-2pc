@@ -1,0 +1,12 @@
+{"crc": "279a581e8f5bafb95fcfcfec0071403e511c636cd51bd3776f8289f64fb9b89d", "data": {"deltas": {"B": 100}}, "lsn": 1, "prev_lsn": null, "ts": 1795444090.5525453, "txid": "seed-N2", "type": "BEGIN"}
+{"crc": "c6f28fff2f92cb2fd066389aff548e59824bb2970ce99f09b4535ca37cb8f4e6", "data": {"before": 0, "delta": 100}, "key": "B", "lsn": 2, "prev_lsn": 1, "ts": 1795444090.5525453, "txid": "seed-N2", "type": "UPDATE", "value": 100}
+{"crc": "9d573d6f3a1f8b4d28de395b29bc9d80a2c4def19b62cdb5c2774dbc4c7251b4", "data": {"deltas": {"B": 100}}, "lsn": 3, "prev_lsn": 2, "ts": 1795444090.5525453, "txid": "seed-N2", "type": "PREPARE"}
+{"crc": "efe6f108fc79ff271c739866f21b393fc7eda3127d694e67e3941a9db7882835", "lsn": 4, "prev_lsn": 3, "ts": 1795444090.5563438, "txid": "seed-N2", "type": "COMMIT"}
+{"crc": "957ddd4b8fc2f7bf8d1e575277af7d518753a314779b825acafea704f887bc62", "data": {"deltas": {"B": 30}}, "lsn": 5, "prev_lsn": null, "ts": 1795444090.8356795, "txid": "transfer-commit", "type": "BEGIN"}
+{"crc": "58a81c31c96e9b55fb76bc68dd490e3e9fbda6618717c09db5fde92b03304a2b", "data": {"before": 100, "delta": 30}, "key": "B", "lsn": 6, "prev_lsn": 5, "ts": 1795444090.8361828, "txid": "transfer-commit", "type": "UPDATE", "value": 130}
+{"crc": "cece81ff658033d29f60930b49d2e72b96f8d9c131e4e687d13896cadb126e1a", "data": {"deltas": {"B": 30}}, "lsn": 7, "prev_lsn": 6, "ts": 1795444090.8361828, "txid": "transfer-commit", "type": "PREPARE"}
+{"crc": "50a1e9c38390d4b2e55ed659733a372ab1145cfde6576f2b584dd6b40bd46fea", "lsn": 8, "prev_lsn": 7, "ts": 1795444090.8827732, "txid": "transfer-commit", "type": "COMMIT"}
+{"crc": "e58744525d8e2cbcda61c55a46cd1359a717a0abca597b1bdcae54112028ef88", "data": {"deltas": {"B": 150}}, "lsn": 9, "prev_lsn": null, "ts": 1795444090.9452565, "txid": "transfer-abort", "type": "BEGIN"}
+{"crc": "deeadbb08ac930ba2732395dcba572abb200cff15a5ba3edf38d8ab675b435ba", "data": {"before": 130, "delta": 150}, "key": "B", "lsn": 10, "prev_lsn": 9, "ts": 1795444090.9452565, "txid": "transfer-abort", "type": "UPDATE", "value": 280}
+{"crc": "c5e6ecdbacbef0c34d88772fe5abf2a20d0bb7a4263fc86f15118889bed4a4c8", "data": {"deltas": {"B": 150}}, "lsn": 11, "prev_lsn": 10, "ts": 1795444090.9452565, "txid": "transfer-abort", "type": "PREPARE"}
+{"crc": "1a2a56b391bc1f468b05233863495bebd09cae2104b130ed9e608e54603fccd0", "lsn": 12, "prev_lsn": 11, "ts": 1795444090.975925, "txid": "transfer-abort", "type": "ABORT"}

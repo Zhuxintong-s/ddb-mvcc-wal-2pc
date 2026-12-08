@@ -1,0 +1,1 @@
+D:\anaconda\python.exe C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\experiments\e08_2pc_atomicity.py --artifacts C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E08\artifacts --result C:\Users\zxt15\Documents\Trae-CN\temp_20261123_01\evidence\E08\result.json

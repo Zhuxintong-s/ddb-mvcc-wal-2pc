@@ -1,0 +1,25 @@
+{
+  "nodes": [
+    "T1",
+    "T2"
+  ],
+  "edges": [
+    {
+      "from": "T1",
+      "to": "T2",
+      "type": "rw anti-dependency",
+      "reason": "T1 reads doctor_B=1, then T2 writes doctor_B=0"
+    },
+    {
+      "from": "T2",
+      "to": "T1",
+      "type": "rw anti-dependency",
+      "reason": "T2 reads doctor_A=1, then T1 writes doctor_A=0"
+    }
+  ],
+  "cycle": [
+    "T1",
+    "T2",
+    "T1"
+  ]
+}

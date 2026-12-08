@@ -1,0 +1,14 @@
+{"crc": "28fe36a5efe658a6de94af8900cd463b194dda0bdd2b48c469623e12f89a3834", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1795444088.1022086, "txid": "tx-1", "type": "BEGIN"}
+{"crc": "92c31d655f2060002167dd566d1244eed4c4d220f4f6135b0b9c9012270d7856", "key": "k", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1795444088.1022086, "txid": "tx-1", "type": "UPDATE", "value": "v1"}
+{"crc": "680cd5de4b0d6e0a8f32fd68d1c28087834b298d2e86384e385b7fbede680c12", "lsn": 3, "prev_lsn": 2, "ts": 1795444088.1022086, "txid": "tx-1", "type": "COMMIT"}
+{"crc": "303992d55077a96df278d49629d6e5fc2ae63e8f4b849fd8f9c7be1b7fb7a438", "isolation": "RC", "lsn": 4, "prev_lsn": null, "ts": 1795444088.1338525, "txid": "tx-2", "type": "BEGIN"}
+{"crc": "63cdb1795abd912203e4f8a73830c07db4f7453c753cf70e551cc9d425b2cd75", "key": "x", "lsn": 5, "prev_lsn": 4, "tombstone": false, "ts": 1795444088.134969, "txid": "tx-2", "type": "UPDATE", "value": 10}
+{"crc": "ace6a96847aace5946ba0f5aab1874df1e18fd6388d09e4c842f68c8dfd5ec7a", "lsn": 6, "prev_lsn": 5, "ts": 1795444088.134969, "txid": "tx-2", "type": "COMMIT"}
+{"crc": "ad3cfc16e36b3e166815dcd14502a42aff25ee2bbc0e33de4848767af8aac0d0", "lsn": 7, "prev_lsn": null, "ts": 1795444088.1629484, "txid": "SYSTEM", "type": "CHECKPOINT_BEGIN"}
+{"crc": "8f7628351205529336f5be5bbf3533a12bd70364d6ac7b271b5f190b1aa45da5", "data": {"begin_lsn": 7, "image": {"k": [{"commit_lsn": 3, "commit_ts": 1795444088.1022086, "tombstone": false, "txid": "tx-1", "update_lsn": 2, "value": "v1"}], "x": [{"commit_lsn": 6, "commit_ts": 1795444088.134969, "tombstone": false, "txid": "tx-2", "update_lsn": 5, "value": 10}]}}, "lsn": 8, "prev_lsn": null, "ts": 1795444088.167386, "txid": "SYSTEM", "type": "CHECKPOINT_END"}
+{"crc": "fee544a6813b4334c352689cafa87b4a2b6c0f08d5ee73ebac1b6c9604b0173d", "isolation": "RC", "lsn": 9, "prev_lsn": null, "ts": 1795444088.1764326, "txid": "tx-3", "type": "BEGIN"}
+{"crc": "14bcb0fd4230c5f1c874543a069bbf8c6c3fc8905d9310a17743b37a4dd487d5", "key": "k", "lsn": 10, "prev_lsn": 9, "tombstone": true, "ts": 1795444088.1764326, "txid": "tx-3", "type": "UPDATE", "value": null}
+{"crc": "1157001a2dd82a07aa54ebde8b62d93f880020b287299bb2fbef20ebc4dcc442", "lsn": 11, "prev_lsn": 10, "ts": 1795444088.1764326, "txid": "tx-3", "type": "COMMIT"}
+{"crc": "495f784da04524b40c79eadceab61a545682013497c6c0fbb1b7f9210860d82f", "isolation": "RC", "lsn": 12, "prev_lsn": null, "ts": 1795444088.2045882, "txid": "tx-4", "type": "BEGIN"}
+{"crc": "b447a0e056e0e62504f496c376e326d8cc51bdec50d0be812d695f95f33b495d", "key": "k", "lsn": 13, "prev_lsn": 12, "tombstone": false, "ts": 1795444088.2045882, "txid": "tx-4", "type": "UPDATE", "value": "v3"}
+{"crc": "8ef9cf0f290afacaddf928273afcaedc1bb482a21798a16f50d27f8fb58b470a", "lsn": 14, "prev_lsn": 13, "ts": 1795444088.2045882, "txid": "tx-4", "type": "COMMIT"}

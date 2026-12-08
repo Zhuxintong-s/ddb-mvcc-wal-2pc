@@ -1,0 +1,128 @@
+{
+  "experiment": "E09",
+  "owner": "组员2",
+  "passed": true,
+  "cases": {
+    "before_decision": {
+      "worker_command": "D:\\anaconda\\python.exe -m mvccdb.twopc --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\artifacts\\before_decision\\coordinator\\wal.jsonl --participants {\"N1\": 53213, \"N2\": 53218} --plan {\"N1\": {\"A\": -30}, \"N2\": {\"B\": 30}} --txid crash-before_decision --crash-point before_decision --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\artifacts\\before_decision\\ready_to_kill.txt",
+      "ready_marker": "all votes={'N1': 'YES', 'N2': 'YES'}; no global decision",
+      "hard_kill_returncode": 1,
+      "during_crash": {
+        "N1": {
+          "ok": true,
+          "node": "N1",
+          "balances": {
+            "A": 100
+          },
+          "prepared": [
+            "crash-before_decision"
+          ],
+          "committed_count": 1
+        },
+        "N2": {
+          "ok": true,
+          "node": "N2",
+          "balances": {
+            "B": 100
+          },
+          "prepared": [
+            "crash-before_decision"
+          ],
+          "committed_count": 1
+        }
+      },
+      "recovery_actions": [
+        {
+          "txid": "crash-before_decision",
+          "decision": "GLOBAL_ABORT",
+          "delivery": {
+            "N1": "ACK",
+            "N2": "ACK"
+          }
+        }
+      ],
+      "final": {
+        "N1": {
+          "ok": true,
+          "node": "N1",
+          "balances": {
+            "A": 100
+          },
+          "prepared": [],
+          "committed_count": 1
+        },
+        "N2": {
+          "ok": true,
+          "node": "N2",
+          "balances": {
+            "B": 100
+          },
+          "prepared": [],
+          "committed_count": 1
+        }
+      },
+      "passed": true
+    },
+    "after_decision": {
+      "worker_command": "D:\\anaconda\\python.exe -m mvccdb.twopc --wal C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\artifacts\\after_decision\\coordinator\\wal.jsonl --participants {\"N1\": 53232, \"N2\": 53237} --plan {\"N1\": {\"A\": -30}, \"N2\": {\"B\": 30}} --txid crash-after_decision --crash-point after_decision --marker C:\\Users\\zxt15\\Documents\\Trae-CN\\temp_20261123_01\\evidence\\E09\\artifacts\\after_decision\\ready_to_kill.txt",
+      "ready_marker": "GLOBAL_COMMIT durable; no participant COMMIT sent",
+      "hard_kill_returncode": 1,
+      "during_crash": {
+        "N1": {
+          "ok": true,
+          "node": "N1",
+          "balances": {
+            "A": 100
+          },
+          "prepared": [
+            "crash-after_decision"
+          ],
+          "committed_count": 1
+        },
+        "N2": {
+          "ok": true,
+          "node": "N2",
+          "balances": {
+            "B": 100
+          },
+          "prepared": [
+            "crash-after_decision"
+          ],
+          "committed_count": 1
+        }
+      },
+      "recovery_actions": [
+        {
+          "txid": "crash-after_decision",
+          "decision": "GLOBAL_COMMIT",
+          "delivery": {
+            "N1": "ACK",
+            "N2": "ACK"
+          }
+        }
+      ],
+      "final": {
+        "N1": {
+          "ok": true,
+          "node": "N1",
+          "balances": {
+            "A": 70
+          },
+          "prepared": [],
+          "committed_count": 2
+        },
+        "N2": {
+          "ok": true,
+          "node": "N2",
+          "balances": {
+            "B": 130
+          },
+          "prepared": [],
+          "committed_count": 2
+        }
+      },
+      "passed": true
+    }
+  },
+  "judgement": "决定前崩溃由恢复器全局中止；GLOBAL_COMMIT durable 后崩溃必须重发提交，最终两节点原子一致"
+}
