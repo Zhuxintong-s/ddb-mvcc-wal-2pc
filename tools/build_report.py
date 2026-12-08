@@ -79,8 +79,12 @@ E7_GROUP_WAIT = E7_MEDIAN.get(
     RESULTS["E07"]["group_commit"]["wal_metrics"]["average_sync_wait_ms"])
 E7_RATIO = 100 * (1 - E7_GROUP_FSYNC / E7_BASE_FSYNC)
 LINE_SUMMARY = CODE_LINES.get("_summary", {})
-LINE_TOTAL = LINE_SUMMARY.get("total_nonblank_noncomment", 2077)
-LINE_CORE = LINE_SUMMARY.get("core_nonblank_noncomment", 1730)
+LINE_TOTAL = LINE_SUMMARY.get("total_nonblank_noncomment") or sum(
+    value.get("nonblank_noncomment_total", 0)
+    for key, value in CODE_LINES.items() if key != "_summary")
+LINE_CORE = LINE_SUMMARY.get("core_nonblank_noncomment") or sum(
+    CODE_LINES.get(owner, {}).get("nonblank_noncomment_total", 0)
+    for owner in ("组员1", "组员2", "组员3"))
 LINE_ENTRY = LINE_SUMMARY.get("entry_and_tests", LINE_TOTAL - LINE_CORE)
 if not SUMMARY.get("all_passed") or not all(RESULTS[f"E{i:02d}"]["passed"] for i in range(1, 11)):
     raise RuntimeError("evidence 中存在未通过实验，停止生成最终报告")
@@ -630,7 +634,7 @@ docs/                          # 分工表、答辩清单、逐条自查表""")
         ["总耗时（s）", fmt(med.get("baseline_elapsed_seconds", baseline["elapsed_seconds"]), 6), fmt(med.get("grouped_elapsed_seconds", grouped["elapsed_seconds"]), 6)],
     ], [5.3, 5.5, 5.6])
     b.image(figures["e07_chart"], "图 4-5  E07 组提交的 fsync、吞吐与同步等待实测", 7.0)
-    b.p(f"5 次重复中，两组每次都完成 48 个提交且 48 个键全部可见；fsync 中位数由 {E7_BASE_FSYNC:.0f} 次降为 {E7_GROUP_FSYNC:.0f} 次，中位减少 {E7_RATIO:.1f}%，5 次范围见 result.json 的 range 字段。吞吐中位数由 {fmt(med.get('baseline_commits_per_second', baseline['commits_per_second']))} 增至 {fmt(med.get('grouped_commits_per_second', grouped['commits_per_second']))} commits/s，但平均同步等待中位数也由 {fmt(E7_BASE_WAIT)} ms 增至 {fmt(E7_GROUP_WAIT)} ms。单次调度可能让 fsync 次数在 6–8 间波动，因此报告只把中位数当作代表值；结论只能是“本环境本次测量中 fsync 合并且吞吐上升、等待延迟增加”，不能概括为组提交必然降低所有延迟或在其他磁盘上必然提速。")
+    b.p(f"5 次重复中，两组每次都完成 48 个提交且 48 个键全部可见；fsync 中位数由 {E7_BASE_FSYNC:.0f} 次降为 {E7_GROUP_FSYNC:.0f} 次，中位减少 {E7_RATIO:.1f}%，5 次范围见 result.json 的 range 字段（本次组提交为 {e7.get('range', {}).get('grouped_fsync', [E7_GROUP_FSYNC, E7_GROUP_FSYNC])[0]:.0f}–{e7.get('range', {}).get('grouped_fsync', [E7_GROUP_FSYNC, E7_GROUP_FSYNC])[1]:.0f} 次）。吞吐中位数由 {fmt(med.get('baseline_commits_per_second', baseline['commits_per_second']))} 增至 {fmt(med.get('grouped_commits_per_second', grouped['commits_per_second']))} commits/s，但平均同步等待中位数也由 {fmt(E7_BASE_WAIT)} ms 增至 {fmt(E7_GROUP_WAIT)} ms。单次调度可能让 fsync 次数波动，因此报告只把中位数当作代表值；结论只能是“本环境本次测量中 fsync 合并且吞吐上升、等待延迟增加”，不能概括为组提交必然降低所有延迟或在其他磁盘上必然提速。")
 
     b.heading(2, "4.8 E08：2PC 正常提交、中止与多节点一致性")
     committed = e8["committed_transaction"]
@@ -1096,7 +1100,6 @@ def validate_outputs() -> dict[str, Any]:
     normalized_pdf = "".join(pdf_text.split())
     normalized_docx = "".join(docx_text.split())
     e7 = RESULTS["E07"]
-    e7_group = e7["group_commit"]["wal_metrics"]
     med = e7.get("median", {})
     required = [
         "摘要", "关键词", "Abstract", "Keywords", "目录",
