@@ -112,6 +112,7 @@ docs/分工表.md
 docs/答辩追问与现场改写清单.md
 docs/要求逐条自查表.md
 docs/指导书逐条核查与整改清单.md
+docs/代码量口径.md
 docs/实验判据.md
 docs/本人复核与改写任务.md
 docs/GIT提交指南.md
