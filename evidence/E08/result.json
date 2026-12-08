@@ -3,8 +3,8 @@
   "owner": "组员2",
   "passed": true,
   "participant_ports": {
-    "N1": 60454,
-    "N2": 60457
+    "N1": 60433,
+    "N2": 60436
   },
   "committed_transaction": {
     "txid": "transfer-commit",
@@ -74,5 +74,9 @@
     "initial_sum": 200,
     "final_sum": 200
   },
-  "judgement": "正常转账两节点均提交且总额守恒；余额不足导致全局中止，两个节点均不保留 prepared 更新"
+  "judgement": "正常转账两节点均提交且总额守恒；余额不足导致全局中止，两个节点均不保留 prepared 更新",
+  "criteria": {
+    "pass": "提交分支总额守恒；中止分支无可见更新且无 prepared 残留"
+  },
+  "criteria_version": "2026-12-08"
 }

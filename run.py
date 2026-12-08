@@ -173,6 +173,12 @@ def run_one(item) -> dict:
     result = {}
     if result_path.exists():
         result = json.loads(result_path.read_text(encoding="utf-8"))
+        # 判据在运行前已由 CRITERIA 写进 manifest；这里同步进 result，
+        # 便于只读 result.json 的评审者看到同一份判据。
+        result.setdefault("criteria", CRITERIA.get(experiment_id, {}))
+        result.setdefault("criteria_version", "2026-12-08")
+        result_path.write_text(
+            json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     passed = exit_code == 0 and bool(result.get("passed")) and not timed_out
     files = {}
     for path in sorted(directory.rglob("*")):

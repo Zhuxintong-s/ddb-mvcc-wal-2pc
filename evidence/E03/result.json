@@ -5,9 +5,13 @@
   "observations": {
     "before": 0,
     "writer_commit_lsn": 7,
-    "writer_commit_ms": 2.5004999988595955,
+    "writer_commit_ms": 2.5786999976844527,
     "during_write_after_commit": 0,
     "new_reader": 1
   },
-  "judgement": "写事务在快照读未结束时完成 durable commit；旧读者仍读 0，新读者读 1"
+  "judgement": "写事务在快照读未结束时完成 durable commit；旧读者仍读 0，新读者读 1",
+  "criteria": {
+    "pass": "写者在旧快照读未结束时完成 durable commit；旧读者仍读旧值"
+  },
+  "criteria_version": "2026-12-08"
 }

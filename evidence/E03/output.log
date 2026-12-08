@@ -8,7 +8,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
   "observations": {
     "before": 0,
     "writer_commit_lsn": 7,
-    "writer_commit_ms": 2.5004999988595955,
+    "writer_commit_ms": 2.5786999976844527,
     "during_write_after_commit": 0,
     "new_reader": 1
   },

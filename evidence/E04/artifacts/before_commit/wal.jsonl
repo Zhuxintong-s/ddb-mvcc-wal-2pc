@@ -1,7 +1,7 @@
-{"crc": "712f423d9be9449b474e20be152795f72079a53f0d4f5a998842a80c64561f4a", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1796715180.8940692, "txid": "tx-1", "type": "BEGIN"}
-{"crc": "590030efd37a8c410f3c7813ba644c4adc324fbc62ad02feece5355e021e3405", "key": "base", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1796715180.8940692, "txid": "tx-1", "type": "UPDATE", "value": "stable"}
-{"crc": "0927a2cd936558a3b3bc0f776d26848c6263d8ec0e33d2a9bdf9467003dcc1a2", "lsn": 3, "prev_lsn": 2, "ts": 1796715180.8940692, "txid": "tx-1", "type": "COMMIT"}
-{"crc": "1f250bf93188a21770c35c00412b9854f1f19d55eb4596997132e394b0de21bc", "isolation": "RC", "lsn": 4, "prev_lsn": null, "ts": 1796715180.897584, "txid": "tx-2", "type": "BEGIN"}
-{"crc": "8cf0580bf989ae6227e4a9f8748bfb70903ae6f9fec670c43d9c5cc9522b4b00", "key": "victim", "lsn": 5, "prev_lsn": 4, "tombstone": false, "ts": 1796715180.897584, "txid": "tx-2", "type": "UPDATE", "value": "candidate"}
-{"crc": "0511470df3333e530e5ff796877a8406cb983ba7169eedf2317037c0bfbc5dac", "data": {"removed": true, "undone_lsn": 5}, "lsn": 6, "prev_lsn": 5, "ts": 1796715180.918971, "txid": "tx-2", "type": "CLR"}
-{"crc": "83aece646495be86d4acde36bd41a4f1af9c9e98e029fbfd0a97ee7489727e11", "lsn": 7, "prev_lsn": 6, "ts": 1796715180.921011, "txid": "tx-2", "type": "ABORT"}
+{"crc": "808b03b7387c63707cf4e8600daf86fa6cd834317e04d4087baf7373e8624ccd", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1796715225.033036, "txid": "tx-1", "type": "BEGIN"}
+{"crc": "7d2bb54ff7af7148f600e3c05ba414b6a09bf65f17a88f489aa7a9e16186b476", "key": "base", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1796715225.033036, "txid": "tx-1", "type": "UPDATE", "value": "stable"}
+{"crc": "b8fd46f6377df64974b3a22e7df2878e7735c68e460d05572be61f3d43652bd7", "lsn": 3, "prev_lsn": 2, "ts": 1796715225.033036, "txid": "tx-1", "type": "COMMIT"}
+{"crc": "f266c30af9068de27f53d34de91d5e90ac1b36f24080ff1afa8207fddc96f114", "isolation": "RC", "lsn": 4, "prev_lsn": null, "ts": 1796715225.0371919, "txid": "tx-2", "type": "BEGIN"}
+{"crc": "eb75a5adab407b2a4ceba691298d338e8a41a7f148e12b790e820bae47df9662", "key": "victim", "lsn": 5, "prev_lsn": 4, "tombstone": false, "ts": 1796715225.0377083, "txid": "tx-2", "type": "UPDATE", "value": "candidate"}
+{"crc": "d44333bd84338eff35378a302b20862befe7629c45acee54c7644b0e20037b91", "data": {"removed": true, "undone_lsn": 5}, "lsn": 6, "prev_lsn": 5, "ts": 1796715225.0754664, "txid": "tx-2", "type": "CLR"}
+{"crc": "bc32c68686f9e9552f4fa4d8d8fa4fbc31521438f8bcc92e2be20fc6d17eca7c", "lsn": 7, "prev_lsn": 6, "ts": 1796715225.0792782, "txid": "tx-2", "type": "ABORT"}

@@ -81,19 +81,19 @@
   "公共测试与入口": {
     "files": {
       "run.py": {
-        "physical_lines": 291,
-        "nonblank_noncomment": 269
+        "physical_lines": 297,
+        "nonblank_noncomment": 273
       },
       "tests/test_core.py": {
         "physical_lines": 233,
         "nonblank_noncomment": 210
       }
     },
-    "nonblank_noncomment_total": 479
+    "nonblank_noncomment_total": 483
   },
   "_summary": {
-    "total_nonblank_noncomment": 2302,
+    "total_nonblank_noncomment": 2306,
     "core_nonblank_noncomment": 1823,
-    "entry_and_tests": 479
+    "entry_and_tests": 483
   }
 }

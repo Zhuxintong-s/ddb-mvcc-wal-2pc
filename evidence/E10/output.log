@@ -25,7 +25,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
       },
       "delivery": {
         "N1": "ACK",
-        "N2": "UNREACHABLE: ConnectionResetError"
+        "N2": "UNREACHABLE: ConnectionRefusedError"
       }
     }
   },

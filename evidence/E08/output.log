@@ -6,8 +6,8 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
   "owner": "��Ա2",
   "passed": true,
   "participant_ports": {
-    "N1": 60454,
-    "N2": 60457
+    "N1": 60433,
+    "N2": 60436
   },
   "committed_transaction": {
     "txid": "transfer-commit",

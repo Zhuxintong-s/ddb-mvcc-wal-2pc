@@ -8,8 +8,8 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
   "baseline": {
     "commits": 48,
     "state_count": 48,
-    "elapsed_seconds": 0.10777640000014799,
-    "commits_per_second": 445.3665180868362,
+    "elapsed_seconds": 0.1307288999996672,
+    "commits_per_second": 367.1720637144671,
     "wal_metrics": {
       "sync_commits": 48,
       "fsync_count": 48,
@@ -17,16 +17,16 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
       "max_batch": 0,
       "batch_sum": 0,
       "batch_samples": 0,
-      "total_sync_wait_ms": 241.4339999886579,
+      "total_sync_wait_ms": 307.2596000201884,
       "average_batch": 0.0,
-      "average_sync_wait_ms": 5.029874999763706
+      "average_sync_wait_ms": 6.401241667087258
     }
   },
   "group_commit": {
     "commits": 48,
     "state_count": 48,
-    "elapsed_seconds": 0.17849629999909666,
-    "commits_per_second": 268.91313713641637,
+    "elapsed_seconds": 0.17965869999898132,
+    "commits_per_second": 267.17325684908195,
     "wal_metrics": {
       "sync_commits": 48,
       "fsync_count": 6,
@@ -34,19 +34,19 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
       "max_batch": 8,
       "batch_sum": 48,
       "batch_samples": 6,
-      "total_sync_wait_ms": 1366.4211999930558,
+      "total_sync_wait_ms": 1388.3345999965968,
       "average_batch": 8.0,
-      "average_sync_wait_ms": 28.467108333188662
+      "average_sync_wait_ms": 28.9236374999291
     }
   },
-  "fsync_reduction_ratio": 0.875,
+  "fsync_reduction_ratio": 0.8541666666666666,
   "repeats": 5,
   "baseline_runs": [
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.10777640000014799,
-      "commits_per_second": 445.3665180868362,
+      "elapsed_seconds": 0.1307288999996672,
+      "commits_per_second": 367.1720637144671,
       "wal_metrics": {
         "sync_commits": 48,
         "fsync_count": 48,
@@ -54,16 +54,16 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
         "max_batch": 0,
         "batch_sum": 0,
         "batch_samples": 0,
-        "total_sync_wait_ms": 241.4339999886579,
+        "total_sync_wait_ms": 307.2596000201884,
         "average_batch": 0.0,
-        "average_sync_wait_ms": 5.029874999763706
+        "average_sync_wait_ms": 6.401241667087258
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.11220699999830686,
-      "commits_per_second": 427.7807979958852,
+      "elapsed_seconds": 0.12463600000046426,
+      "commits_per_second": 385.12147373007156,
       "wal_metrics": {
         "sync_commits": 48,
         "fsync_count": 48,
@@ -71,16 +71,16 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
         "max_batch": 0,
         "batch_sum": 0,
         "batch_samples": 0,
-        "total_sync_wait_ms": 241.29090000133147,
+        "total_sync_wait_ms": 198.09560000066995,
         "average_batch": 0.0,
-        "average_sync_wait_ms": 5.026893750027739
+        "average_sync_wait_ms": 4.126991666680624
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.10748809999859077,
-      "commits_per_second": 446.5610611837897,
+      "elapsed_seconds": 0.11583780000000843,
+      "commits_per_second": 414.37251052762144,
       "wal_metrics": {
         "sync_commits": 48,
         "fsync_count": 48,
@@ -88,16 +88,16 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
         "max_batch": 0,
         "batch_sum": 0,
         "batch_samples": 0,
-        "total_sync_wait_ms": 210.83789999829605,
+        "total_sync_wait_ms": 258.0933999925037,
         "average_batch": 0.0,
-        "average_sync_wait_ms": 4.392456249964501
+        "average_sync_wait_ms": 5.37694583317716
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.10538630000155536,
-      "commits_per_second": 455.4671717224306,
+      "elapsed_seconds": 0.12741169999935664,
+      "commits_per_second": 376.7314932635101,
       "wal_metrics": {
         "sync_commits": 48,
         "fsync_count": 48,
@@ -105,16 +105,16 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
         "max_batch": 0,
         "batch_sum": 0,
         "batch_samples": 0,
-        "total_sync_wait_ms": 230.3489999831072,
+        "total_sync_wait_ms": 196.8303999856289,
         "average_batch": 0.0,
-        "average_sync_wait_ms": 4.7989374996480665
+        "average_sync_wait_ms": 4.100633333033936
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.11239239999849815,
-      "commits_per_second": 427.0751403176852,
+      "elapsed_seconds": 0.1370338000015181,
+      "commits_per_second": 350.2785444136282,
       "wal_metrics": {
         "sync_commits": 48,
         "fsync_count": 48,
@@ -122,9 +122,9 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
         "max_batch": 0,
         "batch_sum": 0,
         "batch_samples": 0,
-        "total_sync_wait_ms": 230.98069999105064,
+        "total_sync_wait_ms": 230.25969999071094,
         "average_batch": 0.0,
-        "average_sync_wait_ms": 4.812097916480222
+        "average_sync_wait_ms": 4.797077083139811
       }
     }
   ],
@@ -132,8 +132,8 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.17849629999909666,
-      "commits_per_second": 268.91313713641637,
+      "elapsed_seconds": 0.17965869999898132,
+      "commits_per_second": 267.17325684908195,
       "wal_metrics": {
         "sync_commits": 48,
         "fsync_count": 6,
@@ -141,16 +141,16 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
         "max_batch": 8,
         "batch_sum": 48,
         "batch_samples": 6,
-        "total_sync_wait_ms": 1366.4211999930558,
+        "total_sync_wait_ms": 1388.3345999965968,
         "average_batch": 8.0,
-        "average_sync_wait_ms": 28.467108333188662
+        "average_sync_wait_ms": 28.9236374999291
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.09491030000208411,
-      "commits_per_second": 505.740683560646,
+      "elapsed_seconds": 0.09723929999745451,
+      "commits_per_second": 493.6275765174834,
       "wal_metrics": {
         "sync_commits": 48,
         "fsync_count": 6,
@@ -158,75 +158,75 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
         "max_batch": 8,
         "batch_sum": 48,
         "batch_samples": 6,
-        "total_sync_wait_ms": 698.8521999883233,
+        "total_sync_wait_ms": 688.890800003719,
         "average_batch": 8.0,
-        "average_sync_wait_ms": 14.559420833090067
+        "average_sync_wait_ms": 14.351891666744146
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.09815050000179326,
-      "commits_per_second": 489.04488514193014,
+      "elapsed_seconds": 0.1291516999990563,
+      "commits_per_second": 371.6559673651275,
       "wal_metrics": {
         "sync_commits": 48,
-        "fsync_count": 6,
-        "group_fsync_count": 6,
+        "fsync_count": 7,
+        "group_fsync_count": 7,
         "max_batch": 8,
         "batch_sum": 48,
-        "batch_samples": 6,
-        "total_sync_wait_ms": 717.0711999897321,
-        "average_batch": 8.0,
-        "average_sync_wait_ms": 14.938983333119419
+        "batch_samples": 7,
+        "total_sync_wait_ms": 768.4172999943257,
+        "average_batch": 6.857142857142857,
+        "average_sync_wait_ms": 16.008693749881786
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.10562990000107675,
-      "commits_per_second": 454.41678918100564,
+      "elapsed_seconds": 0.1498485999982222,
+      "commits_per_second": 320.3233130010522,
       "wal_metrics": {
         "sync_commits": 48,
-        "fsync_count": 6,
-        "group_fsync_count": 6,
+        "fsync_count": 8,
+        "group_fsync_count": 8,
         "max_batch": 8,
         "batch_sum": 48,
-        "batch_samples": 6,
-        "total_sync_wait_ms": 795.2889000007417,
-        "average_batch": 8.0,
-        "average_sync_wait_ms": 16.568518750015453
+        "batch_samples": 8,
+        "total_sync_wait_ms": 999.4783000038296,
+        "average_batch": 6.0,
+        "average_sync_wait_ms": 20.82246458341312
       }
     },
     {
       "commits": 48,
       "state_count": 48,
-      "elapsed_seconds": 0.10274049999861745,
-      "commits_per_second": 467.1964804594675,
+      "elapsed_seconds": 0.14935649999824818,
+      "commits_per_second": 321.37871468977244,
       "wal_metrics": {
         "sync_commits": 48,
-        "fsync_count": 6,
-        "group_fsync_count": 6,
+        "fsync_count": 9,
+        "group_fsync_count": 9,
         "max_batch": 8,
         "batch_sum": 48,
-        "batch_samples": 6,
-        "total_sync_wait_ms": 776.0941999804345,
-        "average_batch": 8.0,
-        "average_sync_wait_ms": 16.168629166259052
+        "batch_samples": 9,
+        "total_sync_wait_ms": 874.7861000010744,
+        "average_batch": 5.333333333333333,
+        "average_sync_wait_ms": 18.22471041668905
       }
     }
   ],
   "median": {
     "baseline_fsync": 48,
-    "grouped_fsync": 6,
-    "baseline_commits_per_second": 445.3665180868362,
-    "grouped_commits_per_second": 467.1964804594675,
-    "baseline_average_sync_wait_ms": 4.812097916480222,
-    "grouped_average_sync_wait_ms": 16.168629166259052,
+    "grouped_fsync": 7,
+    "baseline_commits_per_second": 376.7314932635101,
+    "grouped_commits_per_second": 321.37871468977244,
+    "baseline_average_sync_wait_ms": 4.797077083139811,
+    "grouped_average_sync_wait_ms": 18.22471041668905,
     "grouped_max_batch": 8,
-    "grouped_average_batch": 8.0,
-    "baseline_elapsed_seconds": 0.10777640000014799,
-    "grouped_elapsed_seconds": 0.10274049999861745,
-    "reduction_ratio": 0.875
+    "grouped_average_batch": 6.857142857142857,
+    "baseline_elapsed_seconds": 0.12741169999935664,
+    "grouped_elapsed_seconds": 0.14935649999824818,
+    "reduction_ratio": 0.8541666666666666
   },
   "range": {
     "baseline_fsync": [
@@ -235,10 +235,10 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
     ],
     "grouped_fsync": [
       6,
-      6
+      9
     ],
     "reduction_ratio": [
-      0.875,
+      0.8125,
       0.875
     ]
   },

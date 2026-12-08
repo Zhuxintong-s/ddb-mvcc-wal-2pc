@@ -3,19 +3,19 @@
   "title": "MVCC 基础、墓碑、RC/SI",
   "owner": "组员3",
   "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e01_mvcc_basic.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E01\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E01\\result.json",
-  "local_start": "2026-12-08T15:33:00.021+08:00",
-  "local_end": "2026-12-08T15:33:00.140+08:00",
-  "duration_seconds": 0.11948169999959646,
+  "local_start": "2026-12-08T15:33:44.269+08:00",
+  "local_end": "2026-12-08T15:33:44.377+08:00",
+  "duration_seconds": 0.10742680000112159,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\wal.jsonl": "2d99c314e618904ada548d50d644f7e23800a0bed2e97863fed2c76cdde16a99",
+    "artifacts\\wal.jsonl": "c4926e0fe84ddb47e75e4a3352f6245c327727c2c458306d536442e6473f4f06",
     "command.txt": "aa9b5c6c9b14cd10c5a2cae44c11391c34170340276496c491ec47de2f1dc95a",
     "output.log": "d7541547e6189aeb6515879e04aae766707560649175216fc6f5ac3942922a9d",
-    "result.json": "a9da7887c7f00c26e9b76c03443f9dc7834c9717e511a2d2545de7c4ac752158",
-    "screenshot.png": "13ee3991edf9e3d15d139c1339b4203ddcffdbd939fee1f78ebe369601a485c9",
-    "timestamp.txt": "cdbfc1acda84d2d26d50ba11ff3b545994d7c9192f816f362eb916c4afe3c703"
+    "result.json": "e408ecfdd974690d5e18f308f279f2f1bc10d540293ba9951405fa13eb52cbc7",
+    "screenshot.png": "a00c29ff6cf677380889d62316d31b6a92ee9240cc62e8326db4d648d35133b7",
+    "timestamp.txt": "097a6ac68b29bfd54ca2ff901e416a963c2290383d6791a78289d9cfae94afd5"
   },
   "criteria": {
     "pass": "RC 读最新、SI 快照稳定、墓碑生效、读己之写"

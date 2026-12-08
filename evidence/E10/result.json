@@ -22,7 +22,7 @@
       },
       "delivery": {
         "N1": "ACK",
-        "N2": "UNREACHABLE: ConnectionResetError"
+        "N2": "UNREACHABLE: ConnectionRefusedError"
       }
     }
   },
@@ -68,5 +68,9 @@
     }
   },
   "known_boundary": "N2 不可用期间全局已决定但无法交付；N1 已提交而 N2 尚未提交，体现 2PC 阻塞/部分可见窗口",
-  "judgement": "参与者重启后 PREPARE 仍在且余额未提前可见；协调者重发决定后双方完成且总额守恒"
+  "judgement": "参与者重启后 PREPARE 仍在且余额未提前可见；协调者重发决定后双方完成且总额守恒",
+  "criteria": {
+    "pass": "参与者重启保留 PREPARE；协调者重发决定后完成；不可达窗口被记录"
+  },
+  "criteria_version": "2026-12-08"
 }

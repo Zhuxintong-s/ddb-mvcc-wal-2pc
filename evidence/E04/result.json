@@ -219,5 +219,9 @@
       "passed": true
     }
   },
-  "judgement": "四个崩溃点均执行真实进程硬终止；恢复状态与预期一致且第二遍不写新 CLR/ABORT"
+  "judgement": "四个崩溃点均执行真实进程硬终止；恢复状态与预期一致且第二遍不写新 CLR/ABORT",
+  "criteria": {
+    "pass": "四崩溃点均无半提交；每例连续两次恢复状态一致且不重复写"
+  },
+  "criteria_version": "2026-12-08"
 }

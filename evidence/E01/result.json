@@ -26,5 +26,9 @@
       "beta": 20
     }
   },
-  "judgement": "put/get/delete、墓碑、SI 固定快照与 RC 最新提交均符合断言"
+  "judgement": "put/get/delete、墓碑、SI 固定快照与 RC 最新提交均符合断言",
+  "criteria": {
+    "pass": "RC 读最新、SI 快照稳定、墓碑生效、读己之写"
+  },
+  "criteria_version": "2026-12-08"
 }

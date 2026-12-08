@@ -41,5 +41,9 @@
     },
     "final_records": 9
   },
-  "judgement": "第一条 CLR 后撤销进程被硬 kill；重启跳过该 UPDATE，仅撤销剩余一条，第三遍无恢复写入"
+  "judgement": "第一条 CLR 后撤销进程被硬 kill；重启跳过该 UPDATE，仅撤销剩余一条，第三遍无恢复写入",
+  "criteria": {
+    "pass": "首条 CLR 后重启跳过已撤销 UPDATE；不重复回滚；第三遍无恢复写"
+  },
+  "criteria_version": "2026-12-08"
 }

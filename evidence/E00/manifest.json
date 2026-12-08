@@ -3,18 +3,18 @@
   "title": "标准库 unittest 核心回归",
   "owner": "公共",
   "command": "D:\\anaconda\\python.exe -m unittest discover -s tests -v",
-  "local_start": "2026-12-08T15:32:59.426+08:00",
-  "local_end": "2026-12-08T15:32:59.908+08:00",
-  "duration_seconds": 0.4807199999995646,
+  "local_start": "2026-12-08T15:33:43.670+08:00",
+  "local_end": "2026-12-08T15:33:44.166+08:00",
+  "duration_seconds": 0.4943476999978884,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
     "command.txt": "b133a201cdab91824f027fbabb8a763ccbd49f4f11cf62ee6e00ade215e9333f",
-    "output.log": "f03c5aaf042e8b3543e48f9d3e452d3ace3db81631f672f437d9a9661fc05d7b",
+    "output.log": "18b7eec9619148a7c204a066351a1a95f4e93e30fa1bbf0f2d941ade1d7864a2",
     "result.json": "f3fb692376eab8796f398b51e9daff5cc6190d9859e23bb5bba22b7a40f32ba5",
-    "screenshot.png": "2c8cf7cc0a456c9b4ad53b3c423e598f4eac0b731ff0a6d53a707599fe2901ec",
-    "timestamp.txt": "3370e075aba49b8c4e2049a1be3b5a9bdd6b00af02d01403d63ff289f808b44b"
+    "screenshot.png": "220ba634c523bacfb80be72156348fd2b4e64933e77076f444e7d99e38cff1a5",
+    "timestamp.txt": "0b0afcd1838821e607b9feb50e854e0a96626cbbaf7316bd2eb038bd4ea945ae"
   },
   "criteria": {
     "pass": "unittest 全部通过，退出码 0，无 FAIL/ERROR"
