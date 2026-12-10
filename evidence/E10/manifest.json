@@ -3,24 +3,24 @@
   "title": "参与者 YES 后崩溃",
   "owner": "组员2",
   "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e10_participant_crash.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E10\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E10\\result.json",
-  "local_start": "2026-12-08T15:33:51.832+08:00",
-  "local_end": "2026-12-08T15:33:55.051+08:00",
-  "duration_seconds": 3.218842099999165,
+  "local_start": "2026-12-09T21:27:55.990+08:00",
+  "local_end": "2026-12-09T21:27:59.207+08:00",
+  "duration_seconds": 3.217307899991283,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\coordinator\\wal.jsonl": "c20145de8e8e2cf55864f91ff65c6a71c94c1b735f11a77fe6fdb08d1fc93624",
+    "artifacts\\coordinator\\wal.jsonl": "da4b8e79002b65cfb82f79af2f0f1bfda3adfe2056a966891c7602f7e1cec4b1",
     "artifacts\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts\\N1\\wal.jsonl": "1addccea4646829799716fc930f78a8188abdc1d86aafd36e645600e3c8e146b",
+    "artifacts\\N1\\wal.jsonl": "026bd3f1913c63d7f09c822c5321d0e50c2ea1f3bd1368cec184c8eccd0a7cec",
     "artifacts\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts\\N2\\wal.jsonl": "44453edfd30210a6f2b8848fe93fd25dbae5fae94d22024bd30d76fe535502de",
+    "artifacts\\N2\\wal.jsonl": "3f64031a6b31a95856a2d45351b102b1c23c0fbeeb0c70e9c22e02a0ac466e65",
     "artifacts\\N2_yes_sent.txt": "0e623c101b54ef6e47f5af63a58ca6819ef52f1da24aeb65cb32d4c05a43e007",
     "command.txt": "c4d912c20d4ba1ecc3f65390216a2c38153e9fb647b6d1293dd0a25d2687d154",
     "output.log": "83db822bd8302f01499c4de77307baea80cbd27831772a3bfed261fabb733d8c",
     "result.json": "5706e7a220d18434fbb6cde204259cdbefbb584d7c91580d98f708d508f98356",
-    "screenshot.png": "3d7619d7c7b56ca50c73b5ada439fcc133909d58394c6f232928fd4b77c1e7ef",
-    "timestamp.txt": "3458bb1a93014e9d960f9c8c6fea75508214c1c8453904bede60c29eda8e77ae"
+    "screenshot.png": "5189a8875d5647da3e6b53fda9666bb7088089a2fd86dbe9b4fcb085fd99768e",
+    "timestamp.txt": "6888ad0712b00e9bfe1c93068e6034e5bc6a1d0b63278d711aa479aaba5d4a15"
   },
   "criteria": {
     "pass": "参与者重启保留 PREPARE；协调者重发决定后完成；不可达窗口被记录"

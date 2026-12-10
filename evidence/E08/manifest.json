@@ -3,23 +3,23 @@
   "title": "2PC 提交/中止与多节点一致性",
   "owner": "组员2",
   "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e08_2pc_atomicity.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E08\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E08\\result.json",
-  "local_start": "2026-12-08T15:33:48.304+08:00",
-  "local_end": "2026-12-08T15:33:49.267+08:00",
-  "duration_seconds": 0.9619658000010531,
+  "local_start": "2026-12-09T21:27:52.919+08:00",
+  "local_end": "2026-12-09T21:27:53.835+08:00",
+  "duration_seconds": 0.9160219000041252,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\coordinator\\wal.jsonl": "b8349b6a83ec9f4b38b89d8e5b76e145067b8862176b868dbed37cafc3dcd902",
+    "artifacts\\coordinator\\wal.jsonl": "720ce4fcc5d11e4dc45befbd6553401a4f723cc57a7b0cc95c09a9111046e8da",
     "artifacts\\N1\\N1.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts\\N1\\wal.jsonl": "7a27dca4e5f418758b1d38d65ff07cbdc5a3e711f5b62bff5cd208769cb711c3",
+    "artifacts\\N1\\wal.jsonl": "da999b927e277d32ce4f81158503b632244f6afba4c28331b3409968c959c613",
     "artifacts\\N2\\N2.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "artifacts\\N2\\wal.jsonl": "61896972561a14c28b226e401232eee938074bc9b2d4cc62ac1d6da109424ecf",
+    "artifacts\\N2\\wal.jsonl": "42f4f41a157de465034edc4a72572d433e97accfd856df08c7482fe15f41a4b2",
     "command.txt": "64fb53516bfaa2dba27f204b50bcf20a185e9bd5cbc04695bb4337e8694ba233",
-    "output.log": "aeb837859f4f4edb6e2f830034b9881e523594754f9d60fe3b60176eb4440f64",
-    "result.json": "75685a2528e06175186263d2290ba0696e2615f1dc10493d93d3ef44c29b6908",
-    "screenshot.png": "3de9eaeb332d041a5c8cb0f2ae554064d210a5ef679c76dbad5ca9a4c45e2499",
-    "timestamp.txt": "fe6eeb06ef530e3b4e169e3341fdb1235cd014ef5a9fc3e7902a9bca79e05816"
+    "output.log": "9768d4b9d6d9e9789023dc27a52dac7cb8901c12e7155114151cbe8eff7b8ad0",
+    "result.json": "2fb0b823af68055fa181eda6f9e28ed48ffa8f89a2738ab1236273a224bb31d3",
+    "screenshot.png": "43b896b7c475ed384eaf14d369335f34e51b930ed56a882e1699e82626feb19b",
+    "timestamp.txt": "1e893162c2af7978fded89f0a4abe3b4dfdb41570af2e888dfa8165a131ed824"
   },
   "criteria": {
     "pass": "提交分支总额守恒；中止分支无可见更新且无 prepared 残留"

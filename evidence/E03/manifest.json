@@ -3,19 +3,19 @@
   "title": "快照读不阻塞写",
   "owner": "组员3",
   "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e03_read_nonblocking.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E03\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E03\\result.json",
-  "local_start": "2026-12-08T15:33:44.660+08:00",
-  "local_end": "2026-12-08T15:33:44.766+08:00",
-  "duration_seconds": 0.10653050000109943,
+  "local_start": "2026-12-09T21:27:48.870+08:00",
+  "local_end": "2026-12-09T21:27:49.022+08:00",
+  "duration_seconds": 0.15205839999543969,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\wal.jsonl": "405a30aa1fdcba35276587bde8cd71a943e82eeaf489a276c61c0f47d87d7a47",
+    "artifacts\\wal.jsonl": "7296ab56c062f971bd5bc2229a6bb1336bcb22d3912c5b7ae49dfff6ffc251fa",
     "command.txt": "851a85b44147a37a3dfce2f53e20b3a7c0985adc035bf8397a3da600b4c3701c",
-    "output.log": "752404a3c23a6ea7359586deda1b227fed9ccf8c14406d07134c028afe246b0e",
-    "result.json": "3c8db6ae2115da19e1151b78cfdf837f7fa2a5f821154bc33186ad6fb2cd0f49",
-    "screenshot.png": "550454e6860d93ac4d5a803a0115de19b21a2daac640c01ea944f2c8425eb78b",
-    "timestamp.txt": "cb62c020aabf207b1dcf3d38e0cda4a07cec5a29e59dfc19626f7732037a9a45"
+    "output.log": "8165bd4afdca0e6c0f785cb2af598365e4d09e51c15cd6698139ed45d781a50d",
+    "result.json": "2fb0f14fb06d366da02a06be7cb9bb821cba3934479f831a4d98cb6e633856ae",
+    "screenshot.png": "b9d55d5e9d446b8cd66d04aa5834b45bfaa8b53e1feb6692c54868e328817275",
+    "timestamp.txt": "9b56378f4f3533925cdb9ac82c486d399f2ce0b9e9acde41778277bb89d1d673"
   },
   "criteria": {
     "pass": "写者在旧快照读未结束时完成 durable commit；旧读者仍读旧值"

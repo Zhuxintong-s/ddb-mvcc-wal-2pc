@@ -1,2 +1,2 @@
-{"crc": "d850ff4c58636bc6b00dc323f70b062287af68c4075dfb0c47e8a5990c1eceab", "data": {"plan": {"N1": {"A": -30}, "N2": {"B": 30}}}, "lsn": 1, "prev_lsn": null, "ts": 1796715232.5043104, "txid": "participant-crash", "type": "BEGIN"}
-{"crc": "225f2ca2a9d1c02b59f351541ecf09363e41c9db997dca39fcd744a4204513dd", "data": {"votes": {"N1": "YES", "N2": "YES"}}, "lsn": 2, "prev_lsn": 1, "ts": 1796715232.5663373, "txid": "participant-crash", "type": "GLOBAL_COMMIT"}
+{"crc": "433a7b94b670ad11cef22a1e976811fde0b7c36ae5ae5e21dc3eeb382f304967", "data": {"plan": {"N1": {"A": -30}, "N2": {"B": 30}}}, "lsn": 1, "prev_lsn": null, "ts": 1796822876.6950848, "txid": "participant-crash", "type": "BEGIN"}
+{"crc": "95a35d2faf7194cee53c646e5ad8af8a3b0de57d4947ae7a36f19dacd0e59314", "data": {"votes": {"N1": "YES", "N2": "YES"}}, "lsn": 2, "prev_lsn": 1, "ts": 1796822876.741773, "txid": "participant-crash", "type": "GLOBAL_COMMIT"}

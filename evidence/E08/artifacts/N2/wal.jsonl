@@ -1,12 +1,12 @@
-{"crc": "af04eebd5083222c624f980055294bbc86605b8fc1a17ace2b6838181bad2e86", "data": {"deltas": {"B": 100}}, "lsn": 1, "prev_lsn": null, "ts": 1796715228.7848752, "txid": "seed-N2", "type": "BEGIN"}
-{"crc": "f142cf84708d60e6341b5747dd6c4703a0ddb8aacc07dc5e32addc59fcc397a4", "data": {"before": 0, "delta": 100}, "key": "B", "lsn": 2, "prev_lsn": 1, "ts": 1796715228.7848752, "txid": "seed-N2", "type": "UPDATE", "value": 100}
-{"crc": "2ca8309348bdc66ec6d19e96baf3c50b8eee76f191c89cc118aa90ab28577504", "data": {"deltas": {"B": 100}}, "lsn": 3, "prev_lsn": 2, "ts": 1796715228.7848752, "txid": "seed-N2", "type": "PREPARE"}
-{"crc": "0334b3ddace8891094a09189bc5f1fb8c6006bf128debb1138a80744532cf2a6", "lsn": 4, "prev_lsn": 3, "ts": 1796715228.7911725, "txid": "seed-N2", "type": "COMMIT"}
-{"crc": "32d6e574b85237448c0d7854ad449e807dc4d992ef751a860247ec4ec530839b", "data": {"deltas": {"B": 30}}, "lsn": 5, "prev_lsn": null, "ts": 1796715229.0080721, "txid": "transfer-commit", "type": "BEGIN"}
-{"crc": "77be020e31e6574cb3160b629f0f55597ba795270d89de4bc3a0a002865ce0c5", "data": {"before": 100, "delta": 30}, "key": "B", "lsn": 6, "prev_lsn": 5, "ts": 1796715229.0080721, "txid": "transfer-commit", "type": "UPDATE", "value": 130}
-{"crc": "3c4b10d946d827a366873df71c2e4d5d6cf3ca6091fed1199c4f5c866468c821", "data": {"deltas": {"B": 30}}, "lsn": 7, "prev_lsn": 6, "ts": 1796715229.0080721, "txid": "transfer-commit", "type": "PREPARE"}
-{"crc": "35652a25549fa2a26b25a469de8341c4cf03c5252200260130ef20ede65c512d", "lsn": 8, "prev_lsn": 7, "ts": 1796715229.054247, "txid": "transfer-commit", "type": "COMMIT"}
-{"crc": "ddfbbdfa248c7fe3e71c1902bafa8967f42e52539514b6ac774d476995e4af4f", "data": {"deltas": {"B": 150}}, "lsn": 9, "prev_lsn": null, "ts": 1796715229.1631327, "txid": "transfer-abort", "type": "BEGIN"}
-{"crc": "98596dd0c86d21cfe49dd70a726e392c1f4d77f428800a18673f62a7c1d8e191", "data": {"before": 130, "delta": 150}, "key": "B", "lsn": 10, "prev_lsn": 9, "ts": 1796715229.1641083, "txid": "transfer-abort", "type": "UPDATE", "value": 280}
-{"crc": "6844a2814ee7c49fe16e9bf2aaa83c99ec9a65afdc51ae9234ce83099b6bcf91", "data": {"deltas": {"B": 150}}, "lsn": 11, "prev_lsn": 10, "ts": 1796715229.1641083, "txid": "transfer-abort", "type": "PREPARE"}
-{"crc": "4c2e1184b2a3fe95df31f030ed81e48a486a2d467e97fcaa2d7ce64af9601e11", "lsn": 12, "prev_lsn": 11, "ts": 1796715229.2111053, "txid": "transfer-abort", "type": "ABORT"}
+{"crc": "4365fd3f5e47e18500a730e8deddc6f4cabebe0aa03d96a4901e85edeacacd26", "data": {"deltas": {"B": 100}}, "lsn": 1, "prev_lsn": null, "ts": 1796822873.424535, "txid": "seed-N2", "type": "BEGIN"}
+{"crc": "307a7139d6a9f39c0d9bcdf6a47cccd2dce93724828cc7a1db2f2a2aab70dd5f", "data": {"before": 0, "delta": 100}, "key": "B", "lsn": 2, "prev_lsn": 1, "ts": 1796822873.424535, "txid": "seed-N2", "type": "UPDATE", "value": 100}
+{"crc": "d7a0b4a45350297ba4dcc9381fe49aac03bde87e2fc32ee3ad3f115e7ec08445", "data": {"deltas": {"B": 100}}, "lsn": 3, "prev_lsn": 2, "ts": 1796822873.424535, "txid": "seed-N2", "type": "PREPARE"}
+{"crc": "6e356e289bc4ce39b517c34d4986ce59c6c931fc1dfb26356aef8cae7161a3ac", "lsn": 4, "prev_lsn": 3, "ts": 1796822873.4289913, "txid": "seed-N2", "type": "COMMIT"}
+{"crc": "8a42ab4a2318a0db50e96a0abaf318f6326b4b0ed2e5aa8332fb5817c8d98646", "data": {"deltas": {"B": 30}}, "lsn": 5, "prev_lsn": null, "ts": 1796822873.6455746, "txid": "transfer-commit", "type": "BEGIN"}
+{"crc": "bb991dde7b240c9082ebd118676357c72edf2c2877519a3a55136d2ee26e219f", "data": {"before": 100, "delta": 30}, "key": "B", "lsn": 6, "prev_lsn": 5, "ts": 1796822873.6466155, "txid": "transfer-commit", "type": "UPDATE", "value": 130}
+{"crc": "8c2941f2a27e2ae1d25743e3fdda7fd73f0cbb601ae94328ae1c6a2375c74476", "data": {"deltas": {"B": 30}}, "lsn": 7, "prev_lsn": 6, "ts": 1796822873.6466155, "txid": "transfer-commit", "type": "PREPARE"}
+{"crc": "4e2a9104e86df045005bee83329dad9471fbf277d155b08703f3678361b5dc5e", "lsn": 8, "prev_lsn": 7, "ts": 1796822873.6823878, "txid": "transfer-commit", "type": "COMMIT"}
+{"crc": "b416ef0ff95743ecfcbbe3e36b0e5f035ff4af0997c1b435a12589e466dd1464", "data": {"deltas": {"B": 150}}, "lsn": 9, "prev_lsn": null, "ts": 1796822873.7561567, "txid": "transfer-abort", "type": "BEGIN"}
+{"crc": "70fdf11be5f3a52149eaf816da07c30c6f7c01072b23fdb51c12857771b62eac", "data": {"before": 130, "delta": 150}, "key": "B", "lsn": 10, "prev_lsn": 9, "ts": 1796822873.7561567, "txid": "transfer-abort", "type": "UPDATE", "value": 280}
+{"crc": "406812468c996576afb6356b50d7a9714cae8843d65a2bd0e5b5b00704277673", "data": {"deltas": {"B": 150}}, "lsn": 11, "prev_lsn": 10, "ts": 1796822873.7561567, "txid": "transfer-abort", "type": "PREPARE"}
+{"crc": "a8adf1926a6bba0aef8442fb6c95ba2b78dc876bad1917ab5c732e7c962b6c74", "lsn": 12, "prev_lsn": 11, "ts": 1796822873.7870436, "txid": "transfer-abort", "type": "ABORT"}

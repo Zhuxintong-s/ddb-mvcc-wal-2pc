@@ -3,21 +3,21 @@
   "title": "写偏差与显式锁修复",
   "owner": "组员3",
   "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e02_write_skew.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E02\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E02\\result.json",
-  "local_start": "2026-12-08T15:33:44.448+08:00",
-  "local_end": "2026-12-08T15:33:44.564+08:00",
-  "duration_seconds": 0.11712210000041523,
+  "local_start": "2026-12-09T21:27:48.612+08:00",
+  "local_end": "2026-12-09T21:27:48.762+08:00",
+  "duration_seconds": 0.14987419999670237,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
     "artifacts\\dependency_graph.json": "8f7a08a9e868a1580d796fdd36ad156d8bc15943e72865a3fd10b6ce4682b423",
-    "artifacts\\guarded\\wal.jsonl": "c6f615981bea0a179ac38d7b39338d61d8bc8ea667a58be5c1f21610f53dd1ca",
-    "artifacts\\unguarded\\wal.jsonl": "b86b5b47a7ec94d9890b8d0dc9be8765c2665c7ddf0fb97f0dbfafe1d9cce754",
+    "artifacts\\guarded\\wal.jsonl": "30972796594ebe020fb94c94f396c17a3defc8348e1a5e08badc5ec567f7599f",
+    "artifacts\\unguarded\\wal.jsonl": "c2cb0603653006298fd5b537386467b7136fcc23a452c14e11bc3c5e752d50da",
     "command.txt": "3ceff44f12a93f22f28f976987d2cbce28dbcdb25fdaf85792e4fa37a64ca7e1",
     "output.log": "dfe18e1786b100a6d270101a9c462a6398c5573c482fb11f0a306207558cfb9f",
     "result.json": "9d68b7ba2928e070265483a717bff06f083d6acf59a3da3312c82514417eb4a9",
-    "screenshot.png": "6fa59ede47b185781584b1b950194fcb99f6aa2fc52995f59f148d49fa732680",
-    "timestamp.txt": "3a4371301c8225fdac87ddd5052ece09c118491fd88a8e7a28a00480264c6f89"
+    "screenshot.png": "4fcaecaac2b5cfff2957a008d4326a363dcd69a663076ef3f06b76aed21f3de4",
+    "timestamp.txt": "ba43fe738976a4742cab030d9c783d075325264036638e885e696176e75bc126"
   },
   "criteria": {
     "pass": "无锁时约束被破坏；加锁后至少一例 ABORTED 且不变量恢复"

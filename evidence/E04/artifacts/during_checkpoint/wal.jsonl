@@ -1,4 +1,4 @@
-{"crc": "75fc8c0000c98f7189f0a45b14e5e3f30fff388500a1f6f3bd6e276549183d75", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1796715225.3295681, "txid": "tx-1", "type": "BEGIN"}
-{"crc": "a8aad0421f8364eadd1a313b35d1899bc1df6573d3e800e86d4a63b1ec536a1b", "key": "base", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1796715225.3295681, "txid": "tx-1", "type": "UPDATE", "value": "stable"}
-{"crc": "e6db886bca743434d69574bbbb92abb8c57ad8a71fd35aef82e98f68d80b0870", "lsn": 3, "prev_lsn": 2, "ts": 1796715225.3295681, "txid": "tx-1", "type": "COMMIT"}
-{"crc": "343c77f1fd0c2516393502de4be13a4282964179f105edbfc984c047edb80dc7", "lsn": 4, "prev_lsn": null, "ts": 1796715225.3334935, "txid": "SYSTEM", "type": "CHECKPOINT_BEGIN"}
+{"crc": "a98c3551a06a39a611049f8ad220aa3986970f020bf95161a64f8689af9fdcf7", "isolation": "RC", "lsn": 1, "prev_lsn": null, "ts": 1796822869.75445, "txid": "tx-1", "type": "BEGIN"}
+{"crc": "b4ec1cf27b90df81c4e84ccdf7a5e7004ec25fcca2bed22f35cdb51a711b4428", "key": "base", "lsn": 2, "prev_lsn": 1, "tombstone": false, "ts": 1796822869.75445, "txid": "tx-1", "type": "UPDATE", "value": "stable"}
+{"crc": "b77d9fb2882de066d8258a46db3f19ae5a9c03badf973eeab9aefd74adf1ca4d", "lsn": 3, "prev_lsn": 2, "ts": 1796822869.75445, "txid": "tx-1", "type": "COMMIT"}
+{"crc": "6ed02a419cdc3f1841e1bd590a7c11eb914a31a79431725fad7c55f29ec33fbf", "lsn": 4, "prev_lsn": null, "ts": 1796822869.760276, "txid": "SYSTEM", "type": "CHECKPOINT_BEGIN"}

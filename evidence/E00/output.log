@@ -16,7 +16,7 @@ test_txid_does_not_reuse_after_reopen (test_core.CoreTest.test_txid_does_not_reu
 test_wal_crc_detects_changed_record (test_core.CoreTest.test_wal_crc_detects_changed_record) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.397s
+Ran 11 tests in 0.324s
 
 OK
 

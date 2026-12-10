@@ -51,11 +51,11 @@
         "nonblank_noncomment": 85
       },
       "experiments/e07_group_commit.py": {
-        "physical_lines": 137,
-        "nonblank_noncomment": 126
+        "physical_lines": 182,
+        "nonblank_noncomment": 159
       }
     },
-    "nonblank_noncomment_total": 858
+    "nonblank_noncomment_total": 891
   },
   "组员2": {
     "files": {
@@ -92,8 +92,8 @@
     "nonblank_noncomment_total": 483
   },
   "_summary": {
-    "total_nonblank_noncomment": 2306,
-    "core_nonblank_noncomment": 1823,
+    "total_nonblank_noncomment": 2339,
+    "core_nonblank_noncomment": 1856,
     "entry_and_tests": 483
   }
 }

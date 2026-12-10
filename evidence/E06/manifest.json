@@ -3,20 +3,20 @@
   "title": "AS OF 与日志推算对拍",
   "owner": "组员1",
   "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e06_time_travel.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E06\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E06\\result.json",
-  "local_start": "2026-12-08T15:33:45.939+08:00",
-  "local_end": "2026-12-08T15:33:46.200+08:00",
-  "duration_seconds": 0.26140359999772045,
+  "local_start": "2026-12-09T21:27:50.611+08:00",
+  "local_end": "2026-12-09T21:27:50.885+08:00",
+  "duration_seconds": 0.27363539999350905,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
   "sha256": {
-    "artifacts\\manual_derivation.md": "472247f4bb244ab3c1dbd1788cf9ae9caf235fdf46dcb9ec03c6e85825606fcd",
-    "artifacts\\wal.jsonl": "e2509e2ad0ee562c91cc0595fbd76e7b99cb3cbfda2fba2db7a8eeb557b65a4f",
+    "artifacts\\manual_derivation.md": "9ffa5e902ed05cea2147d8993e449328b9b5cfef6da816b17954c1d754ca11a4",
+    "artifacts\\wal.jsonl": "4e4b47fce77ee376a84d1ece16bb6ae1ea0fdf63c867b4a87fa527f57f3360ec",
     "command.txt": "460c14c6db600f97056420185550dbe67f9b52ed96ea4266bd3d0a24c3b5d9c4",
-    "output.log": "346cc9b6d06700503a99db1eb176ad4391ea56da04f342a97e33cdadd1b5c71a",
-    "result.json": "535952ef7f879ee8169533af0758c1705877a9db119090332526aaa3a83bfa09",
-    "screenshot.png": "6dc244daabc8925298473299621ddd14f3f1948cec825c84d17c83dbf92284e0",
-    "timestamp.txt": "d8d011bc514bddaf09de9c37fd63c80104763152d99568d15aeb1e1d6467d829"
+    "output.log": "f7b1da7fe5034d4d80ff8cf01d4a04d00edc771b4ce1b2a8c0b6be93f0cb5d83",
+    "result.json": "7483648365cd9caa895cf8e1461a407441be48c929e0db7ff8c438af8668278d",
+    "screenshot.png": "afcd2646ca73b8bbaba78b66ec1fc67257a10bddee10312fa6d1d41611a2f8b6",
+    "timestamp.txt": "4e9368d654489073469d302c8a54466b04eb5ea8959efac8615eba3e950a631d"
   },
   "criteria": {
     "pass": "AS OF 结果与独立 manual_replay 在全部截止点逐键一致"

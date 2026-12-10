@@ -8,19 +8,19 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
   "commit_points": [
     {
       "lsn": 3,
-      "ts": 1796715226.0249755
+      "ts": 1796822870.7217746
     },
     {
       "lsn": 6,
-      "ts": 1796715226.072263
+      "ts": 1796822870.7548888
     },
     {
       "lsn": 11,
-      "ts": 1796715226.106617
+      "ts": 1796822870.792243
     },
     {
       "lsn": 14,
-      "ts": 1796715226.1357284
+      "ts": 1796822870.8208497
     }
   ],
   "checks": [
@@ -92,7 +92,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
     },
     {
       "kind": "TIMESTAMP",
-      "cutoff": 1796715226.0249755,
+      "cutoff": 1796822870.7217746,
       "actual": {
         "k": "v1"
       },
@@ -106,7 +106,7 @@ $ D:\anaconda\python.exe C:\Users\zxt15\Desktop\dasanshang\Fri-M\dazuoye\方向�
     },
     {
       "kind": "TIMESTAMP",
-      "cutoff": 1796715226.106617,
+      "cutoff": 1796822870.792243,
       "actual": {
         "x": 10
       },

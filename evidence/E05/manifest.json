@@ -3,9 +3,9 @@
   "title": "CLR 与撤销中再崩溃",
   "owner": "组员1",
   "command": "D:\\anaconda\\python.exe C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\experiments\\e05_undo_recrash.py --artifacts C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\artifacts --result C:\\Users\\zxt15\\Desktop\\dasanshang\\Fri-M\\dazuoye\\方向三\\evidence\\E05\\result.json",
-  "local_start": "2026-12-08T15:33:45.587+08:00",
-  "local_end": "2026-12-08T15:33:45.849+08:00",
-  "duration_seconds": 0.26299049999943236,
+  "local_start": "2026-12-09T21:27:50.140+08:00",
+  "local_end": "2026-12-09T21:27:50.494+08:00",
+  "duration_seconds": 0.35403029998997226,
   "exit_code": 0,
   "timed_out": false,
   "passed": true,
@@ -13,13 +13,13 @@
     "artifacts\\ready_to_kill.json": "545001f082b99c818beea8157e02dbef6b0a2e83855a6fc73991db376700b838",
     "artifacts\\recovery_after_undo_crash.json": "f664174d809908d7acbc6d1ce9a20374017ecf216dfe13b36422831fd0914585",
     "artifacts\\recovery_repeated.json": "171527a4d563fcfd0a08c0d373b18c12cc9b65151e5a7c8f35ba0690b0d294d8",
-    "artifacts\\wal.jsonl": "88aa67dd9400846ecd9c4a44775f928f26ed4fb057122844f71f5bb803303f93",
+    "artifacts\\wal.jsonl": "d9c050d92594cfa5cd81694c67647225f5abb725f474bc6ffe7e7dc7eba7caca",
     "artifacts\\worker.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "command.txt": "28cad16dee514adb8cb9f2a9dea5877f70746c0bd8337ae360536bf708587aa6",
     "output.log": "ceb92dcac8353e938475ee4b966271f861fe5b7a8d3e1c6723d0164a3dc180f6",
     "result.json": "b664abf006bd5f177d7b8b04343cef203d6b04f78bea4e1d8b857f07be9c8ce3",
-    "screenshot.png": "7a0844af2ed4dcb8de3bc9cac2dadfe32fb1ce580eedc127ec07929658a15518",
-    "timestamp.txt": "1a3d511056be2e76b719f9fbcf4ae036aff9f597ba4052c9f65b291b5d3d62e5"
+    "screenshot.png": "ffaea868ea77e3d38367ea33368680f3b9d32b245995eab5289fa10b02344e48",
+    "timestamp.txt": "eeca959690f283d5498371231a37a0274009f0202a27457e3730e5a97b554127"
   },
   "criteria": {
     "pass": "首条 CLR 后重启跳过已撤销 UPDATE；不重复回滚；第三遍无恢复写"
